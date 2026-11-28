@@ -103,6 +103,7 @@ class InstrumentClusterV2 extends StatelessWidget {
         fuelLevel: fuelLevel,
         onGarage: onGarage,
         registerTutorialTargets: registerTutorialTargets,
+        accent: accent,
       );
     final color = rpm >= 6500 && engineAvailable
         ? const Color(0xFFFF6472)

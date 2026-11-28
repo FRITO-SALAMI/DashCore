@@ -19,6 +19,7 @@ class SportsCluster extends StatelessWidget {
     required this.engineAvailable,
     required this.reduceMotion,
     this.red = false,
+    this.accent = const Color(0xFF23CCFF),
     this.sourceLabel,
     this.fuelLevel,
     this.onGarage,
@@ -28,11 +29,12 @@ class SportsCluster extends StatelessWidget {
   final double voltage;
   final String speedUnit, tempUnit;
   final bool engineAvailable, reduceMotion, red;
+  final Color accent;
   final String? sourceLabel;
   final int? fuelLevel;
   final VoidCallback? onGarage;
   final bool registerTutorialTargets;
-  Color get color => red ? const Color(0xFFFF293F) : const Color(0xFF23CCFF);
+  Color get color => red ? const Color(0xFFFF293F) : accent;
   @override
   Widget build(BuildContext context) => ColoredBox(
     color: const Color(0xFF030A10),
