@@ -5,3 +5,10 @@ Copyright OpenStreetMap contributors, available under ODbL 1.0.
 https://www.openstreetmap.org/copyright
 https://opendatacommons.org/licenses/odbl/1-0/
 Map data contains gaps. Address search covers entries mapped in OpenStreetMap.
+
+Orbit globe geography
+Natural Earth 1:50m admin-0 country contours, public domain.
+https://www.naturalearthdata.com/about/terms-of-use/
+https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_admin_0_countries.geojson
+Simplified globally to 0.16 degrees; Dominican Republic, Haiti and Puerto Rico to 0.005 degrees.
+Coordinates remain longitude/latitude (WGS84). Decorative globe, separate from road navigation.

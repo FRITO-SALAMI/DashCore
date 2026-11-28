@@ -1,10 +1,9 @@
-import '../display_units.dart';
 import 'dart:convert';
+import '../display_units.dart';
 import 'dart:async';
 import 'package:geolocator/geolocator.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show rootBundle;
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../providers/dash_settings_provider.dart';
@@ -12,15 +11,15 @@ import '../../models/gadget_config.dart';
 import '../editable_gadget_wrapper.dart';
 import '../dashboard_background.dart';
 import '../../providers/obd_provider.dart';
+import '../../services/orbit_geography.dart';
 
 // ============================================================
 // VIEWBOX DEL SVG — NO CAMBIAR
 // ============================================================
 const double _kMapViewBoxWidth = 2000;
 const double _kMapViewBoxHeight = 857;
-const String _kMapAssetPath = 'assets/world_map.svg';
-const double _kMapLatNorth = 83.6;
-const double _kMapLatSouth = -71.4;
+const double _kMapLatNorth = 90;
+const double _kMapLatSouth = -90;
 
 // ============================================================
 // RENDIMIENTO (mismos valores que probamos en ORBIT)
@@ -30,7 +29,7 @@ const double _kDotStep = _kMapViewBoxWidth / 90;
 const double _kActiveNodeChance = 0.985;
 const Duration _kGlobeRotationPeriod = Duration(seconds: 56);
 const double _kGlobeTilt = 0.32;
-const double _dominicanRotation = .5 - 592.92 / _kMapViewBoxWidth;
+const double _dominicanRotation = 70.1627 / 360;
 
 // ============================================================
 // PALETA "MAPA REAL" — a diferencia del NEONWORLD (todo teñido
@@ -73,6 +72,7 @@ class OrbitWorldDashboard extends StatefulWidget {
   /// `profiles` o la futura tabla de DASHLEAGUE). Null = no se
   /// dibuja ningún pin todavía.
   final GlobeLiveStat? liveStat;
+  final bool preview;
 
   const OrbitWorldDashboard({
     super.key,
@@ -81,6 +81,7 @@ class OrbitWorldDashboard extends StatefulWidget {
     required this.coolantTemp,
     required this.voltage,
     this.liveStat,
+    this.preview = false,
   });
 
   @override
@@ -101,6 +102,7 @@ class _OrbitWorldDashboardState extends State<OrbitWorldDashboard>
   }
 
   void _syncLocation() {
+    if (widget.preview) return;
     final visible =
         _foreground &&
         TickerMode.of(context) &&
@@ -115,12 +117,24 @@ class _OrbitWorldDashboardState extends State<OrbitWorldDashboard>
     final provider = context.read<ObdProvider?>();
     if (provider == null || _locationOwner != null) return;
     _locationOwner = provider;
-    _location = provider.lastGpsPosition;
+    final last = provider.lastGpsPosition;
+    _location = last != null && _validPosition(last) ? last : null;
     _locationUpdates = provider.gpsPositions.listen((position) {
-      if (mounted) setState(() => _location = position);
+      if (mounted && _validPosition(position))
+        setState(() => _location = position);
     });
     unawaited(provider.acquireVisualLocation());
   }
+
+  bool _validPosition(Position p) =>
+      p.latitude.isFinite &&
+      p.longitude.isFinite &&
+      p.latitude.abs() <= 90 &&
+      p.longitude.abs() <= 180 &&
+      p.accuracy.isFinite &&
+      p.accuracy <= 100 &&
+      DateTime.now().difference(p.timestamp).abs() <=
+          const Duration(minutes: 2);
 
   late AnimationController _pulseController;
   late _ThrottledListenable _throttled;
@@ -239,11 +253,11 @@ class _OrbitWorldDashboardState extends State<OrbitWorldDashboard>
                 lowResource: lowResource,
                 pulse: _throttled,
                 liveStat: position == null
-                    ? null
+                    ? widget.liveStat
                     : GlobeLiveStat(
                         lat: position.latitude,
                         lon: position.longitude,
-                        label: 'TU',
+                        label: 'TÚ',
                         value: '',
                       ),
                 landColor: settings.needleColor,
@@ -531,7 +545,9 @@ class _LivingStarsPainter extends CustomPainter {
 class _MapRegion {
   final Path path;
   final double density;
-  const _MapRegion({required this.path, required this.density});
+  final Rect bounds;
+  _MapRegion({required this.path, required this.density})
+    : bounds = path.getBounds();
 }
 
 class _MapDot {
@@ -568,113 +584,31 @@ class _WorldMapData {
 
   static Future<void> load({required bool lowResource}) async {
     if (isReady) return;
-    final raw = await rootBundle.loadString(_kMapAssetPath);
-    final parsedRegions = _parseSvg(raw);
+    final countries = await OrbitGeography.load();
+    final parsedRegions = <_MapRegion>[];
+    globeRegions = <_RegionGlobe>[];
+    for (final country in countries) {
+      final path = Path();
+      for (final ring in country.rings) {
+        if (ring.isEmpty) continue;
+        for (var i = 0; i < ring.length; i++) {
+          final p = ring[i];
+          final x = (p.dx + 180) / 360 * _kMapViewBoxWidth,
+              y = (90 - p.dy) / 180 * _kMapViewBoxHeight;
+          if (i == 0)
+            path.moveTo(x, y);
+          else
+            path.lineTo(x, y);
+        }
+        path.close();
+      }
+      parsedRegions.add(
+        _MapRegion(path: path, density: _densityFor(country.name)),
+      );
+      globeRegions!.add(_RegionGlobe(country.rings));
+    }
     regions = parsedRegions;
     dots = _generateDots(parsedRegions);
-
-    final sampleStep = lowResource ? 14.0 : 7.0;
-    globeRegions = parsedRegions
-        .map((r) => _RegionGlobe(_extractLonLatContours(r.path, sampleStep)))
-        .toList();
-  }
-
-  static List<List<Offset>> _extractLonLatContours(Path path, double step) {
-    final out = <List<Offset>>[];
-    for (final metric in path.computeMetrics()) {
-      final pts = <Offset>[];
-      var d = 0.0;
-      while (d < metric.length) {
-        final tangent = metric.getTangentForOffset(d);
-        if (tangent != null) pts.add(_viewboxToLonLat(tangent.position));
-        d += step;
-      }
-      if (pts.length > 2) out.add(pts);
-    }
-    return out;
-  }
-
-  static final RegExp _pathTagRe = RegExp(r'<path\b([^>]*)/?>');
-  static final RegExp _dAttrRe = RegExp(r'\bd="([^"]*)"');
-  static final RegExp _nameAttrRe = RegExp(r'\bname="([^"]*)"');
-  static final RegExp _classAttrRe = RegExp(r'\bclass="([^"]*)"');
-
-  static List<_MapRegion> _parseSvg(String svg) {
-    final byCountry = <String, Path>{};
-    for (final match in _pathTagRe.allMatches(svg)) {
-      final attrs = match.group(1)!;
-      final dMatch = _dAttrRe.firstMatch(attrs);
-      if (dMatch == null) continue;
-      final name =
-          _nameAttrRe.firstMatch(attrs)?.group(1) ??
-          _classAttrRe.firstMatch(attrs)?.group(1) ??
-          'unknown';
-      final subPath = _parseSimplePathData(dMatch.group(1)!);
-      final path = byCountry.putIfAbsent(name, () => Path());
-      path.addPath(subPath, Offset.zero);
-    }
-    return byCountry.entries
-        .map((e) => _MapRegion(path: e.value, density: _densityFor(e.key)))
-        .toList();
-  }
-
-  static Path _parseSimplePathData(String d) {
-    final path = Path();
-    final tokens = RegExp(
-      r'[-+]?[0-9]*\.?[0-9]+(?:[eE][-+]?[0-9]+)?|[MmLlZz]',
-    ).allMatches(d).map((m) => m.group(0)!).toList();
-    int i = 0;
-    String cmd = 'M';
-    double x = 0, y = 0, startX = 0, startY = 0;
-    bool started = false;
-    double nextNum() => double.parse(tokens[i++]);
-
-    while (i < tokens.length) {
-      final t = tokens[i];
-      final isCmd = RegExp(r'^[MmLlZz]$').hasMatch(t);
-      if (isCmd) {
-        cmd = t;
-        i++;
-        continue;
-      }
-      switch (cmd) {
-        case 'M':
-        case 'm':
-          final nx = nextNum();
-          final ny = nextNum();
-          x = cmd == 'm' ? x + nx : nx;
-          y = cmd == 'm' ? y + ny : ny;
-          path.moveTo(x, y);
-          startX = x;
-          startY = y;
-          started = true;
-          cmd = cmd == 'm' ? 'l' : 'L';
-          break;
-        case 'L':
-        case 'l':
-          final nx = nextNum();
-          final ny = nextNum();
-          x = cmd == 'l' ? x + nx : nx;
-          y = cmd == 'l' ? y + ny : ny;
-          if (!started) {
-            path.moveTo(x, y);
-            started = true;
-          } else {
-            path.lineTo(x, y);
-          }
-          break;
-        case 'Z':
-        case 'z':
-          path.close();
-          x = startX;
-          y = startY;
-          i++;
-          break;
-        default:
-          i++;
-      }
-    }
-    return path;
   }
 
   static const _highDensity = {
@@ -752,7 +686,8 @@ class _WorldMapData {
         );
         _MapRegion? region;
         for (final candidate in regions) {
-          if (candidate.path.contains(point)) {
+          if (candidate.bounds.contains(point) &&
+              candidate.path.contains(point)) {
             region = candidate;
             break;
           }
@@ -784,27 +719,13 @@ Offset? _projectLonLat(
   double sinRotation,
   double cosRotation,
 ) {
-  final point = _spherePoints[lonLat] ??= _spherePoint(lonLat);
-  final x0 = point.$1 * cosRotation + point.$3 * sinRotation;
-  final z0 = point.$3 * cosRotation - point.$1 * sinRotation;
-  final y = point.$2 * _cosTilt - z0 * _sinTilt;
-  final z = point.$2 * _sinTilt + z0 * _cosTilt;
-  if (z < -0.05) return null;
-  return Offset(center.dx + radius * x0, center.dy - radius * y);
-}
-
-final _sinTilt = math.sin(_kGlobeTilt);
-final _cosTilt = math.cos(_kGlobeTilt);
-final _spherePoints = Expando<(double, double, double)>();
-
-(double, double, double) _spherePoint(Offset point) {
-  final longitude = point.dx * math.pi / 180;
-  final latitude = point.dy * math.pi / 180;
-  final cosLatitude = math.cos(latitude);
-  return (
-    cosLatitude * math.sin(longitude),
-    math.sin(latitude),
-    cosLatitude * math.cos(longitude),
+  return projectOrbitCoordinate(
+    lonLat,
+    center,
+    radius,
+    sinRotation,
+    cosRotation,
+    tilt: _kGlobeTilt,
   );
 }
 
@@ -1131,7 +1052,7 @@ class _GlobeDynamicPainter extends CustomPainter {
         cosRotation,
       );
 
-      if (pos != null) {
+      if (pos != null && (Offset.zero & size).deflate(8).contains(pos)) {
         final adjustedPos = pos;
         final pulse = (math.sin(pulseT * math.pi * 2) + 1) / 2;
 
@@ -1139,32 +1060,35 @@ class _GlobeDynamicPainter extends CustomPainter {
           ..color = accent.withOpacity(0.25 + pulse * 0.25)
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1.5;
-        canvas.drawCircle(adjustedPos, 6 + pulse * 6, ring);
+        canvas.drawCircle(adjustedPos, 3.5 + pulse * 3, ring);
 
         final glow = Paint()..color = accent.withOpacity(0.18 + pulse * .18);
-        canvas.drawCircle(adjustedPos, 4, glow);
+        canvas.drawCircle(adjustedPos, 3, glow);
 
         final dot = Paint()..color = Colors.white;
-        canvas.drawCircle(adjustedPos, 2.6, dot);
+        canvas.drawCircle(adjustedPos, 1.8, dot);
 
-        _drawLiveStatCallout(canvas, adjustedPos, stat, accent);
+        _drawLiveStatCallout(canvas, size, adjustedPos, stat, accent);
       }
     }
   }
 
   void _drawLiveStatCallout(
     Canvas canvas,
+    Size size,
     Offset pin,
     GlobeLiveStat stat,
     Color accent,
   ) {
     final labelStyle = TextStyle(
+      fontFamily: 'Inter',
       color: accent,
       fontSize: 9,
       fontWeight: FontWeight.w700,
       letterSpacing: 0.5,
     );
     final valueStyle = const TextStyle(
+      fontFamily: 'Inter',
       color: Colors.white,
       fontSize: 12,
       fontWeight: FontWeight.w800,
@@ -1180,8 +1104,12 @@ class _GlobeDynamicPainter extends CustomPainter {
     )..layout();
 
     final boxWidth = math.max(labelTp.width, valueTp.width) + 16;
-    final boxHeight = labelTp.height + valueTp.height + 10;
-    final boxOrigin = Offset(pin.dx + 10, pin.dy - boxHeight - 6);
+    final hasValue = stat.value.isNotEmpty;
+    final boxHeight = labelTp.height + (hasValue ? valueTp.height + 2 : 0) + 10;
+    final boxOrigin = Offset(
+      (pin.dx + 18).clamp(8.0, size.width - boxWidth - 8),
+      (pin.dy - boxHeight - 14).clamp(8.0, size.height - boxHeight - 8),
+    );
 
     final rect = RRect.fromRectAndRadius(
       Rect.fromLTWH(boxOrigin.dx, boxOrigin.dy, boxWidth, boxHeight),
@@ -1201,10 +1129,11 @@ class _GlobeDynamicPainter extends CustomPainter {
     );
 
     labelTp.paint(canvas, Offset(boxOrigin.dx + 8, boxOrigin.dy + 5));
-    valueTp.paint(
-      canvas,
-      Offset(boxOrigin.dx + 8, boxOrigin.dy + 5 + labelTp.height + 2),
-    );
+    if (hasValue)
+      valueTp.paint(
+        canvas,
+        Offset(boxOrigin.dx + 8, boxOrigin.dy + 5 + labelTp.height + 2),
+      );
 
     canvas.drawLine(
       pin,

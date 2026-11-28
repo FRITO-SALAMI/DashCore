@@ -1,7 +1,7 @@
 name: dashcore
 description: "DashCore - Open-source OBD2 dashboard app for real-time car data and diagnostics."
 homepage: https://github.com/iUnreallx/DashCore
-version: 1.0.1+6
+version: 1.0.1+7
 
 environment:
   sdk: ^3.10.4
@@ -52,6 +52,7 @@ flutter:
     - assets/icons/dashcore_v2.png
     - assets/tutorial/
     - assets/web/three/
+    - assets/maps/orbit_world.json.gz
     - assets/maps/santo_domingo.json.gz
     - assets/maps/NOTICE.txt
     - assets/vehicles/top/

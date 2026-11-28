@@ -15,11 +15,13 @@ class VehicleTopView extends StatefulWidget {
     this.vehicle,
     this.source = '',
     this.hoodOpen = false,
+    this.lightsOnOverride,
   });
   final String colorHex;
   final Vehicle? vehicle;
   final String source;
   final bool hoodOpen;
+  final bool? lightsOnOverride;
 
   @override
   State<VehicleTopView> createState() => _VehicleTopViewState();
@@ -117,11 +119,14 @@ class _VehicleTopViewState extends State<VehicleTopView>
       label: [
         if (vehicle != null) vehicle.name,
         'Vista superior',
-        if (_night) 'Luces nocturnas',
+        if (widget.lightsOnOverride ?? _night) 'Luces encendidas',
       ].join(' · '),
       child: RepaintBoundary(
         child: TweenAnimationBuilder<double>(
-          tween: Tween(begin: 0, end: _night ? 1 : 0),
+          tween: Tween(
+            begin: 0,
+            end: (widget.lightsOnOverride ?? _night) ? 1 : 0,
+          ),
           duration: reduced ? Duration.zero : const Duration(milliseconds: 650),
           curve: Curves.easeOutCubic,
           child: const SizedBox.expand(),

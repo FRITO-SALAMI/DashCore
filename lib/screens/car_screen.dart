@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../models/vehicle_model.dart';
+import '../models/local_vehicle_catalog.dart';
 import '../providers/dash_settings_provider.dart';
 import '../widget/vehicle_top_view.dart';
 import '../widget/workshop_diagnostics_panel.dart';
@@ -8,71 +8,16 @@ import 'manual_vehicle_screen.dart';
 import '../utils/vehicle_presentation.dart';
 import 'package:file_picker/file_picker.dart';
 
-class CarScreen extends StatelessWidget {
+class CarScreen extends StatefulWidget {
   const CarScreen({super.key, required this.onBack});
   final VoidCallback onBack;
-  static const _models = [
-    Vehicle(
-      id: 'local-generic',
-      name: 'Deportivo',
-      brand: 'Genérico',
-      backgroundImage: '',
-      modelPath: '',
-    ),
-    Vehicle(
-      id: 'local-k5',
-      name: 'K5 / Optima',
-      brand: 'Kia',
-      year: '2012',
-      backgroundImage: '',
-      modelPath: '',
-    ),
-    Vehicle(
-      id: 'local-optima',
-      name: 'Optima',
-      brand: 'Kia',
-      year: '2015',
-      backgroundImage: '',
-      modelPath: '',
-    ),
-    Vehicle(
-      id: 'local-sonata',
-      name: 'Sonata LF',
-      brand: 'Hyundai',
-      backgroundImage: '',
-      modelPath: '',
-    ),
-    Vehicle(
-      id: 'local-nline',
-      name: 'Sonata N Line',
-      brand: 'Hyundai',
-      backgroundImage: '',
-      modelPath: '',
-    ),
-    Vehicle(
-      id: 'local-y20',
-      name: 'Sonata Y20',
-      brand: 'Hyundai',
-      backgroundImage: '',
-      modelPath: '',
-    ),
-    Vehicle(
-      id: 'local-civic',
-      name: 'Civic',
-      brand: 'Honda',
-      year: '2016',
-      backgroundImage: '',
-      modelPath: '',
-    ),
-    Vehicle(
-      id: 'local-h1',
-      name: 'H1',
-      brand: 'Hyundai',
-      backgroundImage: '',
-      modelPath: '',
-    ),
-  ];
 
+  @override
+  State<CarScreen> createState() => _CarScreenState();
+}
+
+class _CarScreenState extends State<CarScreen> {
+  bool? _previewLights;
   Future<void> _time(
     BuildContext context,
     DashSettingsProvider settings,
@@ -103,7 +48,7 @@ class CarScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final settings = context.watch<DashSettingsProvider>();
     final vehicles = uniqueVehicleChoices(
-      _models,
+      localVehicleCatalog,
       settings.availableVehicles,
       settings.selectedVehicle,
     );
@@ -115,7 +60,7 @@ class CarScreen extends StatelessWidget {
       children: [
         DropdownButtonFormField<String>(
           isExpanded: true,
-          initialValue: current?.id ?? _models.first.id,
+          initialValue: current?.id ?? localVehicleCatalog.first.id,
           decoration: const InputDecoration(labelText: 'Tu vehículo'),
           items: [
             if (current != null && !vehicles.any((v) => v.id == current.id))
@@ -166,6 +111,21 @@ class CarScreen extends StatelessWidget {
             }
           },
         ),
+        DropdownButtonFormField<String>(
+          key: const ValueKey('garage-light-preview'),
+          initialValue: 'auto',
+          isExpanded: true,
+          decoration: const InputDecoration(labelText: 'Probar luces'),
+          items: const [
+            DropdownMenuItem(value: 'auto', child: Text('Horario automático')),
+            DropdownMenuItem(value: 'on', child: Text('Encendidas')),
+            DropdownMenuItem(value: 'off', child: Text('Apagadas')),
+          ],
+          onChanged: (value) => setState(
+            () => _previewLights = value == 'auto' ? null : value == 'on',
+          ),
+        ),
+        const SizedBox(height: 20),
         const Text('COLOR DE CARROCERÍA'),
         const SizedBox(height: 12),
         Wrap(
@@ -252,7 +212,7 @@ class CarScreen extends StatelessWidget {
       appBar: AppBar(
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
-          onPressed: onBack,
+          onPressed: widget.onBack,
         ),
         title: const Text('GARAJE'),
       ),
@@ -271,12 +231,14 @@ class CarScreen extends StatelessWidget {
                   colorHex: settings.vehicleColorHex,
                   vehicle: current,
                   hoodOpen: true,
+                  lightsOnOverride: _previewLights,
                 ),
               ),
             ),
           );
           return bounds.maxWidth >= 600
               ? Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Expanded(child: car),
                     Expanded(child: controls),

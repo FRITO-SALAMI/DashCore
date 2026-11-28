@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../providers/dash_settings_provider.dart';
 import '../providers/obd_provider.dart';
 import '../utils/app_localizations.dart';
+import '../widget/vehicle_selection_panel.dart';
 
 class OnboardingScreen extends StatefulWidget {
   final VoidCallback onFinish;
@@ -29,7 +30,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   void _nextPage() {
-    if (_currentPage == 3) {
+    if (_currentPage == 2) {
       _finishOnboarding();
     } else {
       _pageController.nextPage(
@@ -67,7 +68,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final themeColor = const Color(0xFF00E5FF);
     final settings = context.watch<DashSettingsProvider>();
     final obdProvider = context.read<ObdProvider>();
-    final isSpanish = loc.language == Language.spanish;
 
     return Scaffold(
       backgroundColor: const Color(0xFF050608),
@@ -80,20 +80,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             physics: const NeverScrollableScrollPhysics(),
             onPageChanged: (idx) => setState(() => _currentPage = idx),
             children: [
-              _buildWelcomePage(isSpanish, themeColor),
-              _buildModeSelectionPage(loc, themeColor, settings, obdProvider),
               _buildVehicleSelectionPage(loc, themeColor, settings),
+              _buildModeSelectionPage(loc, themeColor, settings, obdProvider),
               _buildLanguagePage(loc, themeColor, settings),
             ],
           ),
 
           Positioned(
-            bottom: 40,
+            bottom: 8,
             left: 0,
             right: 0,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(4, (i) => _buildDot(i, themeColor)),
+              children: List.generate(3, (i) => _buildDot(i, themeColor)),
             ),
           ),
         ],
@@ -113,45 +112,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  Widget _buildWelcomePage(bool isSpanish, Color accent) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Hero(
-            tag: 'logo',
-            child: Image.asset('assets/icons/dashcore_v2.png', width: 150),
-          ),
-          const SizedBox(height: 50),
-          const Text(
-            'DASHCORE',
-            style: TextStyle(
-              color: Colors.white,
-              fontSize: 32,
-              fontWeight: FontWeight.w900,
-              letterSpacing: 12,
-            ),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            isSpanish ? 'Comienza la experiencia' : 'The experience begins',
-            style: const TextStyle(
-              color: Colors.white54,
-              fontSize: 14,
-              fontWeight: FontWeight.bold,
-              letterSpacing: 2,
-            ),
-          ),
-          const SizedBox(height: 80),
-          _PremiumButton(
-            label: isSpanish ? 'COMENZAR TUTORIAL' : 'START TUTORIAL',
-            onTap: _nextPage,
-          ),
-        ],
-      ),
-    );
-  }
-
   Widget _buildModeSelectionPage(
     AppLocalizations loc,
     Color themeColor,
@@ -159,50 +119,55 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     ObdProvider obdProvider,
   ) {
     final isSpanish = loc.language == Language.spanish;
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(
-            Icons.settings_input_component_rounded,
-            color: themeColor,
-            size: 80,
+    return SafeArea(
+      child: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 20, 24, 36),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.settings_input_component_rounded,
+                color: themeColor,
+                size: 36,
+              ),
+              const SizedBox(height: 12),
+              Text(
+                isSpanish ? 'ELIGE TU MODO' : 'CHOOSE YOUR MODE',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 20,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+              const SizedBox(height: 18),
+              _SelectionCard(
+                label: 'OBD2',
+                icon: Icons.bluetooth_connected_rounded,
+                isSelected: !settings.isNoObdMode,
+                onTap: () {
+                  settings.toggleNoObdMode(false);
+                  obdProvider.stopGpsMode();
+                },
+              ),
+              const SizedBox(height: 10),
+              _SelectionCard(
+                label: 'GPS',
+                icon: Icons.location_on_rounded,
+                isSelected: settings.isNoObdMode,
+                onTap: () {
+                  settings.toggleNoObdMode(true);
+                  obdProvider.toggleGpsMode();
+                },
+              ),
+              const SizedBox(height: 20),
+              FilledButton(
+                onPressed: _nextPage,
+                child: Text(isSpanish ? 'CONTINUAR' : 'CONTINUE'),
+              ),
+            ],
           ),
-          const SizedBox(height: 30),
-          Text(
-            isSpanish ? 'ELIGE TU MODO' : 'CHOOSE YOUR MODE',
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 20,
-              fontWeight: FontWeight.w900,
-            ),
-          ),
-          const SizedBox(height: 40),
-          _SelectionCard(
-            label: 'OBD2',
-            icon: Icons.bluetooth_connected_rounded,
-            isSelected: !settings.isNoObdMode,
-            onTap: () {
-              settings.toggleNoObdMode(false);
-              obdProvider.stopGpsMode();
-            },
-          ),
-          const SizedBox(height: 12),
-          _SelectionCard(
-            label: 'GPS',
-            icon: Icons.location_on_rounded,
-            isSelected: settings.isNoObdMode,
-            onTap: () {
-              settings.toggleNoObdMode(true);
-              obdProvider.toggleGpsMode();
-            },
-          ),
-          const SizedBox(height: 60),
-          _PremiumButton(
-            label: isSpanish ? 'CONTINUAR' : 'CONTINUE',
-            onTap: _nextPage,
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -213,93 +178,44 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     DashSettingsProvider settings,
   ) {
     final isSpanish = loc.language == Language.spanish;
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Icon(Icons.directions_car_rounded, color: themeColor, size: 60),
-        const SizedBox(height: 20),
-        Text(
-          isSpanish ? 'SELECCIONA TU VEHÍCULO' : 'SELECT YOUR VEHICLE',
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 18,
-            fontWeight: FontWeight.w900,
-          ),
-        ),
-        const SizedBox(height: 30),
-        if (settings.vehiclesLoading)
-          const Padding(
-            padding: EdgeInsets.all(32),
-            child: CircularProgressIndicator(),
-          )
-        else if (settings.availableVehicles.isEmpty)
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 36, vertical: 24),
-            child: Text(
-              'NO SE PUDO CARGAR EL CATÁLOGO. VERIFICA INTERNET Y LA TABLA VEHICLES.',
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 14, 20, 32),
+        child: Column(
+          children: [
+            Text(
+              isSpanish ? 'ELIGE TU VEHÍCULO' : 'CHOOSE YOUR VEHICLE',
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 20,
+                fontWeight: FontWeight.w900,
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              isSpanish
+                  ? 'Incluidos en la app. Puedes cambiarlo después en Garaje.'
+                  : 'Included in the app. You can change it later in Garage.',
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.orangeAccent),
+              style: const TextStyle(color: Colors.white60, fontSize: 12),
             ),
-          )
-        else
-          SizedBox(
-            height: 200,
-            child: ListView.builder(
-              padding: const EdgeInsets.symmetric(horizontal: 40),
-              itemCount: settings.availableVehicles.length,
-              itemBuilder: (context, index) {
-                final v = settings.availableVehicles[index];
-                final isSelected = settings.selectedVehicle?.id == v.id;
-                return GestureDetector(
-                  onTap: () => settings.selectVehicle(v),
-                  child: Container(
-                    margin: const EdgeInsets.only(bottom: 12),
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: isSelected
-                          ? themeColor.withOpacity(0.1)
-                          : Colors.white.withOpacity(0.05),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: isSelected ? themeColor : Colors.white10,
-                      ),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(
-                          Icons.directions_car,
-                          color: isSelected ? themeColor : Colors.white24,
-                        ),
-                        const SizedBox(width: 15),
-                        Text(
-                          v.name,
-                          style: TextStyle(
-                            color: isSelected ? Colors.white : Colors.white54,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              },
+            const SizedBox(height: 12),
+            Expanded(
+              child: VehicleSelectionPanel(
+                selected: settings.selectedVehicle,
+                catalog: settings.availableVehicles,
+                onSelect: settings.selectVehicle,
+                colorHex: settings.vehicleColorHex,
+              ),
             ),
-          ),
-        const SizedBox(height: 40),
-        _PremiumButton(
-          label: isSpanish ? 'SIGUIENTE' : 'NEXT',
-          onTap: _nextPage,
+            const SizedBox(height: 12),
+            FilledButton(
+              onPressed: _nextPage,
+              child: Text(isSpanish ? 'CONTINUAR' : 'CONTINUE'),
+            ),
+          ],
         ),
-        const SizedBox(height: 10),
-        TextButton.icon(
-          onPressed: _nextPage,
-          icon: const Icon(Icons.schedule_rounded, size: 18),
-          label: Text(
-            isSpanish ? 'AGREGAR MÁS ADELANTE' : 'ADD LATER',
-            style: const TextStyle(fontWeight: FontWeight.w800),
-          ),
-        ),
-      ],
+      ),
     );
   }
 
@@ -309,38 +225,43 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     DashSettingsProvider settings,
   ) {
     final isSpanish = loc.language == Language.spanish;
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.language_rounded, color: themeColor, size: 80),
-          const SizedBox(height: 30),
-          Text(
-            isSpanish ? 'SELECCIONA TU IDIOMA' : 'SELECT YOUR LANGUAGE',
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 20,
-              fontWeight: FontWeight.w900,
-            ),
+    return SafeArea(
+      child: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 20, 24, 36),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.language_rounded, color: themeColor, size: 36),
+              const SizedBox(height: 12),
+              Text(
+                isSpanish ? 'SELECCIONA TU IDIOMA' : 'SELECT YOUR LANGUAGE',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 20,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+              const SizedBox(height: 18),
+              _LangOption(
+                label: 'ESPAÑOL',
+                isSelected: settings.language == Language.spanish,
+                onTap: () => settings.setLanguage(Language.spanish),
+              ),
+              const SizedBox(height: 10),
+              _LangOption(
+                label: 'ENGLISH',
+                isSelected: settings.language == Language.english,
+                onTap: () => settings.setLanguage(Language.english),
+              ),
+              const SizedBox(height: 20),
+              FilledButton(
+                onPressed: _nextPage,
+                child: Text(isSpanish ? 'COMENZAR' : 'START'),
+              ),
+            ],
           ),
-          const SizedBox(height: 40),
-          _LangOption(
-            label: 'ESPAÑOL',
-            isSelected: settings.language == Language.spanish,
-            onTap: () => settings.setLanguage(Language.spanish),
-          ),
-          const SizedBox(height: 12),
-          _LangOption(
-            label: 'ENGLISH',
-            isSelected: settings.language == Language.english,
-            onTap: () => settings.setLanguage(Language.english),
-          ),
-          const SizedBox(height: 60),
-          _PremiumButton(
-            label: isSpanish ? 'FINALIZAR' : 'FINISH',
-            onTap: _finishOnboarding,
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -555,42 +476,6 @@ class _PremiumBackgroundState extends State<_PremiumBackground>
             center: Alignment(_controller.value * 0.5, _controller.value * 0.2),
             radius: 2.0,
             colors: [widget.color.withOpacity(0.08), Colors.transparent],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _PremiumButton extends StatelessWidget {
-  final String label;
-  final VoidCallback onTap;
-  const _PremiumButton({required this.label, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 18),
-        decoration: BoxDecoration(
-          color: const Color(0xFF00E5FF),
-          borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(
-              color: const Color(0xFF00E5FF).withOpacity(0.3),
-              blurRadius: 20,
-              spreadRadius: -5,
-            ),
-          ],
-        ),
-        child: Text(
-          label,
-          style: const TextStyle(
-            color: Colors.black,
-            fontWeight: FontWeight.w900,
-            letterSpacing: 1.5,
-            fontSize: 12,
           ),
         ),
       ),

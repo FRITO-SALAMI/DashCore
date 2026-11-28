@@ -10,6 +10,7 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../models/vehicle_model.dart';
+import '../models/local_vehicle_catalog.dart';
 import '../models/obd_data.dart';
 import '../utils/display_format.dart';
 export '../utils/display_format.dart';
@@ -337,7 +338,7 @@ class DashSettingsProvider extends ChangeNotifier {
   Completer<void>? _localSettingsSaveCompleter;
   bool _disposed = false;
 
-  Vehicle? _selectedVehicle;
+  Vehicle? _selectedVehicle = defaultSportVehicle;
   String? _vehicleLogoPath;
   List<Vehicle> _availableVehicles = const [];
   bool _vehiclesLoading = true;
@@ -495,7 +496,7 @@ class DashSettingsProvider extends ChangeNotifier {
 
   bool get speedWarningEnabled => _speedWarningEnabled;
 
-  Vehicle? get selectedVehicle => _selectedVehicle;
+  Vehicle? get selectedVehicle => _selectedVehicle ?? defaultSportVehicle;
   String? get vehicleLogoPath => _vehicleLogoPath;
 
   bool get isTutorialActive => _isTutorialActive;
@@ -632,8 +633,10 @@ class DashSettingsProvider extends ChangeNotifier {
   }
 
   int _vehicleLoadGeneration = 0;
+  int _vehicleSelectionRevision = 0;
   Future<void> _loadRemoteVehicles() async {
     final generation = ++_vehicleLoadGeneration;
+    final selectionAtStart = _vehicleSelectionRevision;
     _vehiclesLoading = true;
     notifyListeners();
     try {
@@ -709,7 +712,7 @@ class DashSettingsProvider extends ChangeNotifier {
 
       final prefs = await SharedPreferences.getInstance();
       final selectedId = prefs.getString('selected_vehicle_id');
-      if (selectedId != null) {
+      if (selectedId != null && selectionAtStart == _vehicleSelectionRevision) {
         for (final vehicle in vehicles) {
           if (vehicle.id == selectedId) {
             _selectedVehicle = vehicle;
@@ -1614,6 +1617,7 @@ class DashSettingsProvider extends ChangeNotifier {
   }
 
   void selectVehicle(Vehicle vehicle) {
+    _vehicleSelectionRevision++;
     _useVehicle3d = false;
     unawaited(
       SharedPreferences.getInstance().then(

@@ -38,26 +38,35 @@ class _StylePreviewImageState extends State<StylePreviewImage> {
     ),
   );
   @override
-  Widget build(BuildContext context) => FutureBuilder<File?>(
-    future: _local,
-    builder: (context, snapshot) {
-      if (snapshot.connectionState != ConnectionState.done) return _fallback();
-      final file = snapshot.data;
-      if (file != null)
-        return Image.file(
-          file,
+  Widget build(BuildContext context) {
+    if (widget.fileName == 'Orbitpreview.png')
+      return Image.asset(
+        'assets/images/png/orbit_preview.png',
+        fit: BoxFit.cover,
+        cacheWidth: 480,
+      );
+    return FutureBuilder<File?>(
+      future: _local,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done)
+          return _fallback();
+        final file = snapshot.data;
+        if (file != null)
+          return Image.file(
+            file,
+            fit: BoxFit.cover,
+            cacheWidth: 480,
+            gaplessPlayback: true,
+            errorBuilder: (_, __, ___) => _fallback(),
+          );
+        return Image.network(
+          '${BackendConfig.storageUrl}/style-previews/preview_store/${widget.fileName}',
           fit: BoxFit.cover,
           cacheWidth: 480,
           gaplessPlayback: true,
           errorBuilder: (_, __, ___) => _fallback(),
         );
-      return Image.network(
-        '${BackendConfig.storageUrl}/style-previews/preview_store/${widget.fileName}',
-        fit: BoxFit.cover,
-        cacheWidth: 480,
-        gaplessPlayback: true,
-        errorBuilder: (_, __, ___) => _fallback(),
-      );
-    },
-  );
+      },
+    );
+  }
 }
