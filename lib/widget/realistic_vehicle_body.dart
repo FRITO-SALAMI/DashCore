@@ -9,10 +9,12 @@ class RealisticVehicleBody extends StatefulWidget {
     required this.lighting,
     required this.hoodOpen,
     this.lowResource = false,
+    this.runningLighting,
   });
   final String shape;
   final Color color;
   final double lighting;
+  final double? runningLighting;
   final bool hoodOpen, lowResource;
   @override
   State<RealisticVehicleBody> createState() => _RealisticVehicleBodyState();
@@ -87,6 +89,7 @@ class _RealisticVehicleBodyState extends State<RealisticVehicleBody> {
       widget.lighting,
       widget.hoodOpen,
       widget.shape,
+      widget.runningLighting,
     ),
   );
 }
@@ -99,6 +102,7 @@ class _VehicleArtwork extends CustomPainter {
     this.lighting,
     this.hoodOpen,
     this.shape,
+    this.runningLighting,
   );
   final ui.Image? image;
   final ui.FragmentShader? shader;
@@ -106,6 +110,7 @@ class _VehicleArtwork extends CustomPainter {
   final double lighting;
   final bool hoodOpen;
   final String shape;
+  final double? runningLighting;
   @override
   void paint(Canvas canvas, Size size) {
     final source = image;
@@ -144,7 +149,8 @@ class _VehicleArtwork extends CustomPainter {
       );
     }
     if (hoodOpen) _engine(canvas, w, h);
-    if (lighting > 0) {
+    final lampIntensity = runningLighting ?? lighting;
+    if (lampIntensity > 0) {
       final paint = Paint()
         ..style = PaintingStyle.stroke
         ..strokeCap = StrokeCap.round;
@@ -158,13 +164,13 @@ class _VehicleArtwork extends CustomPainter {
             h * .15,
           );
         paint
-          ..color = Color.fromRGBO(205, 235, 255, .12 * lighting)
+          ..color = Color.fromRGBO(205, 235, 255, .12 * lampIntensity)
           ..strokeWidth = w * .045;
         canvas.drawPath(head, paint);
         canvas.drawPath(
           head,
           paint
-            ..color = Color.fromRGBO(237, 249, 255, .92 * lighting)
+            ..color = Color.fromRGBO(237, 249, 255, .92 * lampIntensity)
             ..strokeWidth = w * .006,
         );
         final tail = Path()
@@ -178,13 +184,13 @@ class _VehicleArtwork extends CustomPainter {
         canvas.drawPath(
           tail,
           paint
-            ..color = Color.fromRGBO(255, 48, 28, .16 * lighting)
+            ..color = Color.fromRGBO(255, 48, 28, .16 * lampIntensity)
             ..strokeWidth = w * .04,
         );
         canvas.drawPath(
           tail,
           paint
-            ..color = Color.fromRGBO(255, 69, 42, .94 * lighting)
+            ..color = Color.fromRGBO(255, 69, 42, .94 * lampIntensity)
             ..strokeWidth = w * .009,
         );
       }
@@ -261,5 +267,6 @@ class _VehicleArtwork extends CustomPainter {
       old.color != color ||
       old.lighting != lighting ||
       old.hoodOpen != hoodOpen ||
-      old.shape != shape;
+      old.shape != shape ||
+      old.runningLighting != runningLighting;
 }

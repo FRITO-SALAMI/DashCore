@@ -66,18 +66,25 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     final state = WidgetsBinding.instance.lifecycleState;
-    _foreground = state == null || state == AppLifecycleState.resumed || state == AppLifecycleState.inactive;
-    _lifecycle = AppLifecycleListener(onStateChange: (state) {
-      final visible = state == AppLifecycleState.resumed || state == AppLifecycleState.inactive;
-      if (visible == _foreground) return;
-      setState(() => _foreground = visible);
-      if (visible) {
-        _onTelemetryChanged();
-      } else {
-        _telemetryFrameTimer?.cancel();
-        _telemetryFrameTimer = null;
-      }
-    });
+    _foreground =
+        state == null ||
+        state == AppLifecycleState.resumed ||
+        state == AppLifecycleState.inactive;
+    _lifecycle = AppLifecycleListener(
+      onStateChange: (state) {
+        final visible =
+            state == AppLifecycleState.resumed ||
+            state == AppLifecycleState.inactive;
+        if (visible == _foreground) return;
+        setState(() => _foreground = visible);
+        if (visible) {
+          _onTelemetryChanged();
+        } else {
+          _telemetryFrameTimer?.cancel();
+          _telemetryFrameTimer = null;
+        }
+      },
+    );
   }
 
   @override
@@ -107,7 +114,10 @@ class _HomeScreenState extends State<HomeScreen> {
     );
     _telemetryFrameTimer = Timer(frameDelay, () {
       _telemetryFrameTimer = null;
-      if (!mounted || !_rendersDashboard || !context.read<DashSettingsProvider>().isAppActive) return;
+      if (!mounted ||
+          !_rendersDashboard ||
+          !context.read<DashSettingsProvider>().isAppActive)
+        return;
       final latest = _obdProvider;
       if (latest == null || !_hasNewTelemetry(latest)) return;
       setState(() {
@@ -120,10 +130,14 @@ class _HomeScreenState extends State<HomeScreen> {
   bool _hasNewTelemetry(ObdProvider provider) {
     final current = provider.data;
     final old = _renderedData;
-    return _modeOf(provider) != _renderedMode || current.rpm != old.rpm ||
-        current.speed != old.speed || current.engineTemp != old.engineTemp ||
-        current.voltage != old.voltage || current.fuelLevel != old.fuelLevel ||
-        current.odometer != old.odometer || current.gear != old.gear;
+    return _modeOf(provider) != _renderedMode ||
+        current.rpm != old.rpm ||
+        current.speed != old.speed ||
+        current.engineTemp != old.engineTemp ||
+        current.voltage != old.voltage ||
+        current.fuelLevel != old.fuelLevel ||
+        current.odometer != old.odometer ||
+        current.gear != old.gear;
   }
 
   @override
@@ -149,8 +163,13 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             Positioned.fill(
               child: TickerMode(
-                enabled: settings.isAppActive && _rendersDashboard &&
+                enabled:
+                    settings.isAppActive &&
+                    _rendersDashboard &&
                     (settings.selectedStyle == DashboardStyle.orbitWorld ||
+                        settings.selectedStyle ==
+                            DashboardStyle.dashcorevideo ||
+                        settings.selectedStyle == DashboardStyle.mp4Player ||
                         !settings.reduceMotion),
                 child: RepaintBoundary(
                   child: Padding(
@@ -171,7 +190,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     color: settings.lightColor,
                     design: settings.lightDesign,
                     rpm: settings.lightDesign == 3 ? _renderedData.rpm : 0,
-                    animate: settings.isAppActive && _rendersDashboard && !settings.reduceMotion &&
+                    animate:
+                        settings.isAppActive &&
+                        _rendersDashboard &&
+                        !settings.reduceMotion &&
                         MediaQuery.maybeDisableAnimationsOf(context) != true,
                   ),
                 ),
@@ -512,7 +534,8 @@ class _HomeScreenState extends State<HomeScreen> {
       DashboardStyle.glowRed => ClusterDesign.glow,
       DashboardStyle.hellishRed => ClusterDesign.hellish,
       DashboardStyle.classicSport => ClusterDesign.classic,
-      DashboardStyle.racingHud || DashboardStyle.raceCluster => ClusterDesign.hud,
+      DashboardStyle.racingHud ||
+      DashboardStyle.raceCluster => ClusterDesign.hud,
       DashboardStyle.retroLcd => ClusterDesign.retro,
       DashboardStyle.evCluster => ClusterDesign.electric,
       _ => null,
@@ -520,19 +543,42 @@ class _HomeScreenState extends State<HomeScreen> {
     if (design != null) {
       final obd = context.read<ObdProvider>();
       return InstrumentClusterV2(
-        speed: obdData.speed, rpm: obdData.rpm, coolantTemp: temp,
-        voltage: obdData.voltage, design: design, accent: settings.accentColor,
-        speedUnit: settings.speedUnitLabel, tempUnit: unit,
+        speed: obdData.speed,
+        rpm: obdData.rpm,
+        coolantTemp: temp,
+        voltage: obdData.voltage,
+        design: design,
+        fuelLevel: fuel,
+        onGarage: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (routeContext) =>
+                CarScreen(onBack: () => Navigator.of(routeContext).pop()),
+          ),
+        ),
+        accent: settings.accentColor,
+        speedUnit: settings.speedUnitLabel,
+        tempUnit: unit,
         backgroundImage: settings.backgroundImage,
         isAssetBackground: settings.isAssetBackground,
-        reduceMotion: settings.reduceMotion || MediaQuery.disableAnimationsOf(context),
+        reduceMotion:
+            settings.reduceMotion || MediaQuery.disableAnimationsOf(context),
         rearArtwork: switch (design) {
-          ClusterDesign.electric || ClusterDesign.retro || ClusterDesign.classic =>
-            settings.selectedVehicle?.rearArtworkPath,
+          ClusterDesign.electric ||
+          ClusterDesign.retro ||
+          ClusterDesign.classic => settings.selectedVehicle?.rearArtworkPath,
           _ => null,
         },
-        engineAvailable: obd.isDemoMode || obd.isGpsMode || (obd.isRealMode && obd.state == ObdConnectionState.ready),
-        sourceLabel: obd.isGpsMode ? 'GPS + SIMULACIÓN' : obd.isDemoMode ? 'DEMO' : obd.isRealMode ? 'OBD II' : 'SIN CONEXIÓN',
+        engineAvailable:
+            obd.isDemoMode ||
+            obd.isGpsMode ||
+            (obd.isRealMode && obd.state == ObdConnectionState.ready),
+        sourceLabel: obd.isGpsMode
+            ? 'GPS + SIMULACIÓN'
+            : obd.isDemoMode
+            ? 'DEMO'
+            : obd.isRealMode
+            ? 'OBD II'
+            : 'SIN CONEXIÓN',
       );
     }
     switch (settings.selectedStyle) {
@@ -540,11 +586,18 @@ class _HomeScreenState extends State<HomeScreen> {
         final obd = context.read<ObdProvider>();
         return RoadAtlasDashboard(
           data: obdData,
-          source: obd.isDemoMode ? 'DEMO' : obd.isGpsMode ? 'GPS' :
-              obd.isRealMode && obd.state == ObdConnectionState.ready ? 'OBD II' : 'SIN CONEXIÓN',
+          source: obd.isDemoMode
+              ? 'DEMO'
+              : obd.isGpsMode
+              ? 'GPS'
+              : obd.isRealMode && obd.state == ObdConnectionState.ready
+              ? 'OBD II'
+              : 'SIN CONEXIÓN',
           onGarage: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(builder: (routeContext) =>
-              CarScreen(onBack: () => Navigator.of(routeContext).pop())),
+            MaterialPageRoute<void>(
+              builder: (routeContext) =>
+                  CarScreen(onBack: () => Navigator.of(routeContext).pop()),
+            ),
           ),
         );
       case DashboardStyle.apexGt:
@@ -554,22 +607,37 @@ class _HomeScreenState extends State<HomeScreen> {
           style: settings.selectedStyle,
           data: rawData,
           settings: settings,
-          engineAvailable: obd.isDemoMode || obd.isGpsMode ||
+          engineAvailable:
+              obd.isDemoMode ||
+              obd.isGpsMode ||
               (obd.isRealMode && obd.state == ObdConnectionState.ready),
-          sourceLabel: obd.isGpsMode ? 'GPS + SIMULACIÓN' : obd.isDemoMode ? 'DEMO' :
-              obd.isRealMode && obd.state == ObdConnectionState.ready ? 'OBD II' : 'SIN CONEXIÓN',
+          sourceLabel: obd.isGpsMode
+              ? 'GPS + SIMULACIÓN'
+              : obd.isDemoMode
+              ? 'DEMO'
+              : obd.isRealMode && obd.state == ObdConnectionState.ready
+              ? 'OBD II'
+              : 'SIN CONEXIÓN',
           onGarage: () => Navigator.of(context).push(
             MaterialPageRoute<void>(
-              builder: (routeContext) => CarScreen(
-                onBack: () => Navigator.of(routeContext).pop(),
-              ),
+              builder: (routeContext) =>
+                  CarScreen(onBack: () => Navigator.of(routeContext).pop()),
             ),
           ),
         );
       case DashboardStyle.nightDrive:
         final obd = context.read<ObdProvider>();
-        return NightDriveDashboard(data: rawData, settings: settings,
-          sourceLabel: obd.isGpsMode ? 'GPS + SIMULACIÓN' : obd.isDemoMode ? 'DEMO' : obd.isRealMode ? 'OBD II' : 'SIN CONEXIÓN');
+        return NightDriveDashboard(
+          data: rawData,
+          settings: settings,
+          sourceLabel: obd.isGpsMode
+              ? 'GPS + SIMULACIÓN'
+              : obd.isDemoMode
+              ? 'DEMO'
+              : obd.isRealMode
+              ? 'OBD II'
+              : 'SIN CONEXIÓN',
+        );
       case DashboardStyle.sporty:
         return SportyDashboard(
           speed: obdData.speed,

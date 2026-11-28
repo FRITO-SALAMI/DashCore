@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:dashcore/services/supabase_service.dart';
 import 'package:dashcore/services/sync_service.dart';
 import 'package:dashcore/widget/update_dialog.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -21,7 +20,7 @@ import '../core/app_colors.dart';
 import '../providers/obd_provider.dart';
 import '../utils/app_localizations.dart';
 import '../widget/tutorial/tutorial_keys.dart';
-import '../widget/animated_startup_splash.dart';
+import 'startup_settings_screen.dart';
 import 'auth_screen.dart';
 import 'privacy_policy_screen.dart';
 
@@ -772,16 +771,32 @@ Arquitectura: $architectureStr
                   padding: const EdgeInsets.symmetric(vertical: 12),
                   child: ListTile(
                     contentPadding: EdgeInsets.zero,
-                    leading: const Icon(Icons.speed_outlined, color: AppColors.accent),
-                    title: Text(isSpanish ? 'Unidades del tablero' : 'Dashboard units'),
-                    subtitle: Text(isSpanish ? 'Se aplica a todos los estilos' : 'Applies to every style'),
+                    leading: const Icon(
+                      Icons.speed_outlined,
+                      color: AppColors.accent,
+                    ),
+                    title: Text(
+                      isSpanish ? 'Unidades del tablero' : 'Dashboard units',
+                    ),
+                    subtitle: Text(
+                      isSpanish
+                          ? 'Se aplica a todos los estilos'
+                          : 'Applies to every style',
+                    ),
                     trailing: SegmentedButton<DistanceUnit>(
                       segments: const [
-                        ButtonSegment(value: DistanceUnit.kilometers, label: Text('km/h')),
-                        ButtonSegment(value: DistanceUnit.miles, label: Text('mph')),
+                        ButtonSegment(
+                          value: DistanceUnit.kilometers,
+                          label: Text('km/h'),
+                        ),
+                        ButtonSegment(
+                          value: DistanceUnit.miles,
+                          label: Text('mph'),
+                        ),
                       ],
                       selected: {settings.distanceUnit},
-                      onSelectionChanged: (value) => settings.setDistanceUnit(value.single),
+                      onSelectionChanged: (value) =>
+                          settings.setDistanceUnit(value.single),
                     ),
                   ),
                 ),
@@ -855,9 +870,7 @@ Arquitectura: $architectureStr
                 const SizedBox(height: 12),
                 _SettingsToggleTile(
                   icon: Icons.monitor_heart_outlined,
-                  label: isSpanish
-                      ? 'RENDIMIENTO LOCAL'
-                      : 'LOCAL PERFORMANCE',
+                  label: isSpanish ? 'RENDIMIENTO LOCAL' : 'LOCAL PERFORMANCE',
                   value: settings.performanceMonitoringEnabled
                       ? (isSpanish ? 'ACTIVADA' : 'ENABLED')
                       : (isSpanish ? 'DESACTIVADA' : 'DISABLED'),
@@ -1112,7 +1125,10 @@ Arquitectura: $architectureStr
           ),
         ),
         content: const SingleChildScrollView(
-          child: Text(PrivacyPolicyScreen.summary, style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.5)),
+          child: Text(
+            PrivacyPolicyScreen.summary,
+            style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.5),
+          ),
         ),
         actions: [
           TextButton(
@@ -1896,72 +1912,24 @@ class _SettingsSlider extends StatelessWidget {
 
 class _IgnitionSettingsTile extends StatelessWidget {
   const _IgnitionSettingsTile();
-
-  Future<void> _open(BuildContext context, String? brand) async {
-    final prefs = await SharedPreferences.getInstance();
-    if (!context.mounted) return;
-    var selection = prefs.getString('ignition_profile') ?? 'auto';
-    await showDialog<void>(
-      context: context,
-      builder: (context) => StatefulBuilder(
-        builder: (context, update) => AlertDialog(
-          title: const Text('Animación de encendido'),
-          content: SizedBox(
-            width: 430,
-            child: DropdownButton<String>(
-              value: selection,
-              isExpanded: true,
-              items: [
-                const DropdownMenuItem(value: 'auto', child: Text('Marca del vehículo')),
-                for (final profile in IgnitionProfile.values)
-                  DropdownMenuItem(value: profile.name, child: Text(profile.label)),
-                const DropdownMenuItem(value: 'off', child: Text('Desactivada')),
-              ],
-              onChanged: (value) {
-                if (value != null) update(() => selection = value);
-              },
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: selection == 'off' ? null : () => showDialog<void>(
-                context: context,
-                builder: (_) => Dialog(
-                  clipBehavior: Clip.hardEdge,
-                  child: SizedBox(
-                    width: 520, height: 220,
-                    child: AnimatedStartupSplash(
-                      profile: IgnitionProfile.forBrand(selection == 'auto' ? brand : selection),
-                      child: const Center(child: Text('Vista previa de encendido')),
-                    ),
-                  ),
-                ),
-              ),
-              child: const Text('Vista previa'),
-            ),
-            FilledButton(
-              onPressed: () async {
-                await prefs.setString('ignition_profile', selection);
-                if (context.mounted) Navigator.pop(context);
-              },
-              child: const Text('Guardar'),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    final brand = context.select((DashSettingsProvider settings) => settings.selectedVehicle?.brand);
+    final settings = context.watch<DashSettingsProvider>();
     return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: const Icon(Icons.power_settings_new, color: AppColors.accent),
-      title: const Text('Animación de encendido'),
-      subtitle: const Text('Marca, vista previa y opción de desactivar'),
+      title: const Text('Animaciones de arranque'),
+      subtitle: const Text('Diseños, vista previa y sonido opcional'),
       trailing: const Icon(Icons.chevron_right),
-      onTap: () => _open(context, brand),
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => StartupSettingsScreen(
+            vehicle: settings.selectedVehicle,
+            colorHex: settings.vehicleColorHex,
+            compact: settings.isLowResourceDevice,
+          ),
+        ),
+      ),
     );
   }
 }

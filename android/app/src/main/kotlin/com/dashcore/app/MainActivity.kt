@@ -25,6 +25,7 @@ class MainActivity: FlutterActivity() {
     private var screenOffReceiver: BroadcastReceiver? = null
     private var accReceiver: BroadcastReceiver? = null
     private var alertPlayer: MediaPlayer? = null
+    private var ignitionPlayer: MediaPlayer? = null
 
     override fun onResume() {
         super.onResume()
@@ -136,6 +137,39 @@ class MainActivity: FlutterActivity() {
                     alertPlayer = null
                     result.success(null)
                 }
+                else -> result.notImplemented()
+            }
+        }
+
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "io.dashcore.app/ignition_audio").setMethodCallHandler { call, result ->
+            when (call.method) {
+                "play" -> {
+                    val path = call.argument<String>("path")
+                    try {
+                        ignitionPlayer?.release()
+                        ignitionPlayer = MediaPlayer().apply {
+                            setDataSource(path ?: throw IllegalArgumentException("Missing ignition sound"))
+                            setAudioStreamType(AudioManager.STREAM_MUSIC)
+                            setVolume(0.45f, 0.45f)
+                            setOnCompletionListener { player ->
+                                if (ignitionPlayer === player) ignitionPlayer = null
+                                player.release()
+                            }
+                            setOnErrorListener { player, _, _ ->
+                                if (ignitionPlayer === player) ignitionPlayer = null
+                                player.release()
+                                true
+                            }
+                            setOnPreparedListener { it.start() }
+                            prepareAsync()
+                        }
+                        result.success(null)
+                    } catch (error: Exception) {
+                        ignitionPlayer?.release(); ignitionPlayer = null
+                        result.error("IGNITION_SOUND", error.message, null)
+                    }
+                }
+                "stop" -> { ignitionPlayer?.release(); ignitionPlayer = null; result.success(null) }
                 else -> result.notImplemented()
             }
         }
@@ -318,7 +352,15 @@ class MainActivity: FlutterActivity() {
         )
     }
 
+    override fun onStop() {
+        ignitionPlayer?.release()
+        ignitionPlayer = null
+        super.onStop()
+    }
+
     override fun onDestroy() {
+        ignitionPlayer?.release()
+        ignitionPlayer = null
         alertPlayer?.release()
         alertPlayer = null
         super.onDestroy()

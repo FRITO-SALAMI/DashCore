@@ -18,6 +18,8 @@ import 'core/app_themes.dart';
 import 'screens/root_screen.dart';
 import 'widget/reconnection_banner.dart';
 import 'widget/animated_startup_splash.dart';
+import 'widget/native_startup_splash.dart';
+import 'models/startup_configuration.dart';
 import 'utils/app_localizations.dart';
 
 void main() {
@@ -163,6 +165,8 @@ class _StartupDashboard extends StatelessWidget {
         ? context.select(
             (DashSettingsProvider settings) => (
               brand: settings.selectedVehicle?.brand,
+              vehicle: settings.selectedVehicle,
+              color: settings.vehicleColorHex,
               lowResource: settings.isLowResourceDevice,
               powerSaving: settings.reduceOrbitMotion,
             ),
@@ -174,11 +178,34 @@ class _StartupDashboard extends StatelessWidget {
     final profile = IgnitionProfile.forBrand(
       override ?? ignition?.brand ?? prefs?.getString('ignition_vehicle_brand'),
     );
+    final config = StartupConfiguration.load(prefs);
+    final content = dashboardReady
+        ? Stack(
+            fit: StackFit.expand,
+            children: [child, const _ConnectionStatusBanner()],
+          )
+        : const SizedBox.expand();
+    if (config.scene != StartupScene.current &&
+        config.scene != StartupScene.off) {
+      return NativeStartupSplash(
+        config: config,
+        vehicle: ignition?.vehicle,
+        colorHex: ignition?.color ?? '#FFFFFF',
+        ready: ready,
+        dashboardReady: dashboardReady,
+        accSleeping: sleeping,
+        compact:
+            ignition?.lowResource ??
+            (Platform.isAndroid && sizeOf<IntPtr>() == 4),
+        child: content,
+      );
+    }
     return AnimatedStartupSplash(
       profile: profile,
       ready: ready,
       dashboardReady: dashboardReady,
       enabled:
+          config.scene != StartupScene.off &&
           override != 'off' &&
           ignition?.powerSaving != true &&
           prefs?.getBool('is_power_saving_mode') != true &&

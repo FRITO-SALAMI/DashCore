@@ -457,7 +457,10 @@ class _RootScreenState extends State<RootScreen> with WidgetsBindingObserver {
                       if (!_showMenu) _openMenu();
                     }
                   : null,
-              child: _screens[_currentIndex],
+              child: TickerMode(
+                enabled: !_showMenu,
+                child: _screens[_currentIndex],
+              ),
             ),
 
             if (_showMenu)

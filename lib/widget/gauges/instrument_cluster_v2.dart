@@ -5,6 +5,7 @@ import '../dashboard_brand_mark.dart';
 import '../dashboard_background.dart';
 import '../tutorial/tutorial_keys.dart';
 import '../dashboard_vehicle.dart';
+import '../sports_cluster.dart';
 
 enum ClusterDesign {
   sport,
@@ -39,6 +40,8 @@ class InstrumentClusterV2 extends StatelessWidget {
     this.registerTutorialTargets = true,
     this.reduceMotion = true,
     this.rearArtwork,
+    this.fuelLevel,
+    this.onGarage,
   });
   final int speed, rpm, coolantTemp;
   final double voltage;
@@ -51,6 +54,8 @@ class InstrumentClusterV2 extends StatelessWidget {
   final bool registerTutorialTargets;
   final bool reduceMotion;
   final String? rearArtwork;
+  final int? fuelLevel;
+  final VoidCallback? onGarage;
 
   int get _dialLimit => speedUnit.toUpperCase() == 'MPH' ? 160 : 240;
   double get _dialProgress => speed.clamp(0, _dialLimit) / _dialLimit;
@@ -78,6 +83,27 @@ class InstrumentClusterV2 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if ({
+      ClusterDesign.sport,
+      ClusterDesign.glow,
+      ClusterDesign.hellish,
+      ClusterDesign.classic,
+    }.contains(design))
+      return SportsCluster(
+        speed: speed,
+        rpm: rpm,
+        temperature: coolantTemp,
+        voltage: voltage,
+        speedUnit: speedUnit,
+        tempUnit: tempUnit,
+        engineAvailable: engineAvailable,
+        reduceMotion: reduceMotion,
+        red: design == ClusterDesign.glow || design == ClusterDesign.hellish,
+        sourceLabel: sourceLabel,
+        fuelLevel: fuelLevel,
+        onGarage: onGarage,
+        registerTutorialTargets: registerTutorialTargets,
+      );
     final color = rpm >= 6500 && engineAvailable
         ? const Color(0xFFFF6472)
         : _color;

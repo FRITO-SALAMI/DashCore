@@ -39,6 +39,7 @@ dev_dependencies:
     sdk: flutter
   flutter_launcher_icons: ^0.14.4
   flutter_lints: ^6.0.0
+  video_player_platform_interface: ^6.9.0
 
 flutter:
   uses-material-design: true
@@ -56,6 +57,7 @@ flutter:
     - assets/maps/santo_domingo.json.gz
     - assets/maps/NOTICE.txt
     - assets/vehicles/top/
+    - assets/audio/ignition.wav
     - assets/videos/road_loop.mp4
     - assets/videos/road_poster.jpg
     - assets/world_map.svg
@@ -105,3 +107,4 @@ flutter_native_splash:
     color: "#080B10"
     image: assets/icons/dashcore_v2.png
     icon_background_color: "#080B10"
+

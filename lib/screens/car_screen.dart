@@ -5,6 +5,7 @@ import '../providers/dash_settings_provider.dart';
 import '../widget/vehicle_top_view.dart';
 import '../widget/workshop_diagnostics_panel.dart';
 import 'manual_vehicle_screen.dart';
+import 'startup_settings_screen.dart';
 import '../utils/vehicle_presentation.dart';
 import 'package:file_picker/file_picker.dart';
 
@@ -184,6 +185,23 @@ class _CarScreenState extends State<CarScreen> {
           subtitle: Text(hour(settings.vehicleLightsOff)),
           onTap: () => _time(context, settings, false),
         ),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.auto_awesome_outlined),
+          title: const Text('Animaciones de arranque'),
+          subtitle: const Text('Diseños, logo, duración y sonido opcional'),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => StartupSettingsScreen(
+                vehicle: settings.selectedVehicle,
+                colorHex: settings.vehicleColorHex,
+                compact: settings.isLowResourceDevice,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
         FilledButton.tonalIcon(
           icon: const Icon(Icons.monitor_heart_outlined),
           label: const Text('Diagnóstico OBD2'),

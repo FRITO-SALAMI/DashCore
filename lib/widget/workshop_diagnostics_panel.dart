@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../core/app_colors.dart';
+import 'dashboard_brand_mark.dart';
 import '../providers/obd_provider.dart';
 import '../providers/dash_settings_provider.dart';
 import '../services/workshop_diagnostics.dart';
@@ -100,97 +101,164 @@ class _WorkshopDiagnosticsPanelState extends State<WorkshopDiagnosticsPanel> {
           obd.isDeviceConnected &&
           obd.state == ObdConnectionState.ready,
     );
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
-      children: [
-        Text(
-          'Diagnóstico OBD II',
-          style: Theme.of(context).textTheme.headlineSmall,
-        ),
-        const SizedBox(height: 6),
-        const Text(
-          'Motor y emisiones · la disponibilidad depende de la centralita y del adaptador.',
-          style: TextStyle(color: AppColors.textSecondaryColor),
-        ),
-        const SizedBox(height: 14),
-        Wrap(
-          spacing: 10,
-          runSpacing: 8,
-          children: [
-            FilledButton.icon(
-              onPressed: !connected || _busy ? null : () => _run(),
-              icon: const Icon(Icons.monitor_heart_outlined),
-              label: const Text('Leer códigos'),
+    final results = <Widget>[
+      Row(
+        children: [
+          const Icon(Icons.warning_amber_rounded, color: Color(0xFF56D5FF)),
+          const SizedBox(width: 10),
+          const Expanded(
+            child: Text(
+              'Códigos de falla (DTC)',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
             ),
-            OutlinedButton.icon(
-              onPressed: !connected || _busy || report?.confirmed == null
-                  ? null
-                  : () => _run(clear: true),
-              icon: const Icon(Icons.delete_outline),
-              label: const Text('Borrar códigos'),
-            ),
-            OutlinedButton.icon(
-              onPressed: !connected || _busy ? null : _readFreeze,
-              icon: const Icon(Icons.camera_outlined),
-              label: const Text('Captura de la falla'),
-            ),
-          ],
-        ),
-        if (!connected)
-          const Padding(
-            padding: EdgeInsets.only(top: 12),
-            child: Text('Conecta el ELM en modo OBD II.'),
           ),
-        if (_busy)
-          const Padding(
-            padding: EdgeInsets.symmetric(vertical: 12),
-            child: LinearProgressIndicator(),
-          ),
-        if (_status != null)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12),
-            child: Text(_status!),
-          ),
-        if (freeze != null) ...[
-          const Divider(height: 22),
-          const Text(
-            'Datos congelados',
-            style: TextStyle(fontWeight: FontWeight.w700),
-          ),
-          if (freeze.rpm == null &&
-              freeze.speedKmh == null &&
-              freeze.coolantC == null)
-            const Text('La centralita no devolvió una captura.')
-          else ...[
-            if (freeze.rpm != null) Text('Motor: ${freeze.rpm} rpm'),
-            if (freeze.speedKmh != null)
-              Text(
-                'Velocidad: ${settings.displaySpeed(freeze.speedKmh!).round()} ${settings.speedUnitLabel}',
-              ),
-            if (freeze.coolantC != null)
-              Text(
-                'Refrigerante: ${settings.convertTemp(freeze.coolantC!).round()} ${settings.tempUnit == TemperatureUnit.celsius ? '°C' : '°F'}',
-              ),
-          ],
-        ],
-        if (report != null) ...[
-          const Divider(height: 24),
-          if (report.adapter != null) Text(report.adapter!),
           Text(
-            'Luz de motor: ${switch (report.mil) {
-              true => 'encendida',
-              false => 'apagada',
-              null => 'sin lectura',
-            }}',
+            report?.confirmed == null
+                ? 'Sin lectura'
+                : '${report!.confirmed!.length} confirmados',
+            style: const TextStyle(
+              color: Color(0xFF56D5FF),
+              fontWeight: FontWeight.w700,
+            ),
           ),
-          Text('Monitores pendientes: ${report.notReady ?? 'sin lectura'}'),
-          if (report.supportedPids != null)
-            Text('PIDs estándar disponibles (01–20): ${report.supportedPids}'),
-          _Codes('Confirmados', report.confirmed),
-          _Codes('Pendientes', report.pending),
-          _Codes('Permanentes', report.permanent),
         ],
+      ),
+      const Divider(height: 24),
+      if (_busy) const LinearProgressIndicator(),
+      if (_status != null)
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          child: Text(_status!),
+        ),
+      if (report == null && !_busy)
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 24),
+          child: Column(
+            children: [
+              Icon(
+                Icons.car_repair_outlined,
+                size: 60,
+                color: connected ? const Color(0xFF56D5FF) : Colors.white24,
+              ),
+              const SizedBox(height: 12),
+              Text(
+                connected
+                    ? 'Listo para leer la centralita'
+                    : 'Conecta el adaptador ELM en modo OBD II',
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 16, color: Colors.white70),
+              ),
+            ],
+          ),
+        ),
+      if (report != null) ...[
+        if (report.adapter != null)
+          Text(
+            report.adapter!,
+            style: const TextStyle(color: Colors.white54, fontSize: 12),
+          ),
+        Text(
+          'Luz de motor: ${switch (report.mil) {
+            true => 'encendida',
+            false => 'apagada',
+            null => 'sin lectura',
+          }}',
+        ),
+        Text('Monitores pendientes: ${report.notReady ?? 'sin lectura'}'),
+        if (report.supportedPids != null)
+          Text('PIDs estándar disponibles: ${report.supportedPids}'),
+        _Codes('Confirmados', report.confirmed),
+        _Codes('Pendientes', report.pending),
+        _Codes('Permanentes', report.permanent),
       ],
+      if (freeze != null) ...[
+        const Divider(height: 24),
+        const Text(
+          'Captura de la falla',
+          style: TextStyle(fontWeight: FontWeight.w800),
+        ),
+        if (freeze.rpm == null &&
+            freeze.speedKmh == null &&
+            freeze.coolantC == null)
+          const Text('La centralita no devolvió una captura.'),
+        if (freeze.rpm != null) Text('Motor: ${freeze.rpm} rpm'),
+        if (freeze.speedKmh != null)
+          Text(
+            'Velocidad: ${settings.displaySpeed(freeze.speedKmh!).round()} ${settings.speedUnitLabel}',
+          ),
+        if (freeze.coolantC != null)
+          Text(
+            'Refrigerante: ${settings.convertTemp(freeze.coolantC!).round()} ${settings.tempUnit == TemperatureUnit.celsius ? '°C' : '°F'}',
+          ),
+      ],
+    ];
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              const DashboardBrandMark(width: 42),
+              const SizedBox(width: 12),
+              const Expanded(
+                child: Text(
+                  'DIAGNÓSTICO OBD II',
+                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
+                ),
+              ),
+              Icon(
+                Icons.circle,
+                size: 9,
+                color: connected ? Colors.greenAccent : Colors.redAccent,
+              ),
+              const SizedBox(width: 6),
+              Text(
+                connected ? 'Listo' : 'Sin conexión',
+                style: const TextStyle(fontSize: 12),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Expanded(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: const Color(0xFF08141E),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: const Color(0xFF1C4054)),
+              ),
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+                children: results,
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 10,
+            runSpacing: 8,
+            alignment: WrapAlignment.center,
+            children: [
+              FilledButton.icon(
+                onPressed: !connected || _busy ? null : () => _run(),
+                icon: const Icon(Icons.search),
+                label: const Text('Leer códigos'),
+              ),
+              OutlinedButton.icon(
+                onPressed: !connected || _busy || report?.confirmed == null
+                    ? null
+                    : () => _run(clear: true),
+                icon: const Icon(Icons.delete_outline),
+                label: const Text('Borrar códigos'),
+              ),
+              OutlinedButton.icon(
+                onPressed: !connected || _busy ? null : _readFreeze,
+                icon: const Icon(Icons.camera_outlined),
+                label: const Text('Captura de la falla'),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

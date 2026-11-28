@@ -547,6 +547,7 @@ class DashSettingsProvider extends ChangeNotifier {
   void setVideoStyleSource(String path) {
     _selectedVideoPath = path;
     notifyListeners();
+    unawaited(_saveLocalSettings());
     _saveLocalSettings();
   }
 

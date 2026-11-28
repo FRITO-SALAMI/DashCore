@@ -1,534 +1,506 @@
 import 'dart:async';
 import 'dart:io';
-
+import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import '../dashboard_brand_mark.dart';
 import 'package:provider/provider.dart';
 import 'package:video_player/video_player.dart';
-
-import '../../models/gadget_config.dart';
-import '../music_hub.dart';
 import '../../models/obd_data.dart';
 import '../../providers/dash_settings_provider.dart';
+import '../dashboard_brand_mark.dart';
+import '../music_hub.dart';
 import '../display_units.dart';
-import '../editable_gadget_wrapper.dart';
 
-class PremiumDashboard extends StatelessWidget {
+class PremiumDashboard extends StatefulWidget {
   const PremiumDashboard({
     super.key,
     required this.data,
     required this.fuelLevel,
   });
-
   final ObdData data;
   final double fuelLevel;
+  @override
+  State<PremiumDashboard> createState() => _PremiumDashboardState();
+}
 
+class _PremiumDashboardState extends State<PremiumDashboard> {
+  bool _fullscreen = false;
   @override
   Widget build(BuildContext context) {
-    final settings = context.watch<DashSettingsProvider>();
-    final accent = settings.accentColor;
+    final settings = context.watch<DashSettingsProvider>(),
+        accent = settings.accentColor;
     return ColoredBox(
-      color: const Color(0xFF050E15),
-      child: Row(
-        children: [
-          Expanded(
-            flex: 4,
-            child: LayoutBuilder(
-              builder: (context, size) {
-                return Center(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: SizedBox(
-                      width: 245,
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const DashboardBrandMark(width: 62),
-                          const SizedBox(height: 8),
-                          Text(
-                            '${data.speed}',
-                            style: const TextStyle(
-                              color: Colors.white,
-                              height: 1,
-                              fontSize: 96,
-                              fontStyle: FontStyle.italic,
-                              fontWeight: FontWeight.w800,
-                            ),
-                          ),
-                          SpeedUnitLabel(
-                            style: TextStyle(
-                              color: accent,
-                              fontSize: 17,
-                              letterSpacing: 2,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          const SizedBox(height: 16),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              _roadReading(
-                                Icons.thermostat_outlined,
-                                '${settings.convertTemp(data.engineTemp).round()} ${settings.tempUnit == TemperatureUnit.celsius ? '°C' : '°F'}',
-                                accent,
+      color: const Color(0xFF040B12),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (!_fullscreen)
+              Expanded(
+                flex: 3,
+                child: LayoutBuilder(
+                  builder: (context, bounds) => SingleChildScrollView(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(minHeight: bounds.maxHeight),
+                      child: Padding(
+                        padding: const EdgeInsets.only(right: 18),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const DashboardBrandMark(width: 100),
+                            const SizedBox(height: 24),
+                            Text(
+                              '${widget.data.speed}',
+                              style: const TextStyle(
+                                fontFamily: 'Inter',
+                                fontSize: 72,
+                                height: 1,
+                                fontWeight: FontWeight.w800,
+                                fontStyle: FontStyle.italic,
                               ),
-                              _roadReading(
-                                Icons.bolt_outlined,
-                                '${data.voltage.toStringAsFixed(1)} V',
-                                accent,
+                            ),
+                            SpeedUnitLabel(
+                              style: TextStyle(
+                                color: accent,
+                                fontWeight: FontWeight.w700,
+                                fontSize: 16,
                               ),
-                              const MusicHub(compact: true),
-                            ],
-                          ),
-                        ],
+                            ),
+                            const SizedBox(height: 18),
+                            Wrap(
+                              alignment: WrapAlignment.center,
+                              spacing: 18,
+                              runSpacing: 8,
+                              children: [
+                                _reading(
+                                  Icons.thermostat_outlined,
+                                  '${settings.convertTemp(widget.data.engineTemp).round()} ${settings.tempUnit == TemperatureUnit.celsius ? '°C' : '°F'}',
+                                  accent,
+                                ),
+                                _reading(
+                                  Icons.bolt_outlined,
+                                  '${widget.data.voltage.toStringAsFixed(1)} V',
+                                  accent,
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 20),
+                            const MusicHub(compact: true),
+                            const SizedBox(height: 12),
+                            TextButton.icon(
+                              onPressed: () => _pick(settings),
+                              icon: const Icon(Icons.video_library_outlined),
+                              label: const Text('Elegir video local'),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                );
-              },
-            ),
-          ),
-          Expanded(
-            flex: 7,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
-              child: DecoratedBox(
-                position: DecorationPosition.foreground,
-                decoration: BoxDecoration(
+                ),
+              ),
+            Expanded(
+              key: const ValueKey('native-video-panel'),
+              flex: 7,
+              child: RepaintBoundary(
+                child: ClipRRect(
                   borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: accent.withValues(alpha: .28)),
-                ),
-                child: const ClipRRect(
-                  borderRadius: BorderRadius.all(Radius.circular(18)),
-                  child: _LocalRoadVideo(),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _roadReading(IconData icon, String value, Color accent) => Row(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Icon(icon, color: accent, size: 16),
-      const SizedBox(width: 4),
-      Text(value, style: const TextStyle(fontWeight: FontWeight.w700)),
-    ],
-  );
-}
-
-class _LocalRoadVideo extends StatefulWidget {
-  const _LocalRoadVideo();
-
-  @override
-  State<_LocalRoadVideo> createState() => _LocalRoadVideoState();
-}
-
-class _LocalRoadVideoState extends State<_LocalRoadVideo> {
-  static const _poster = 'assets/videos/road_poster.jpg';
-  VideoPlayerController? _controller;
-  late final AppLifecycleListener _lifecycle;
-  bool _play = false;
-  bool _ready = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _lifecycle = AppLifecycleListener(onStateChange: (_) => _syncPlayback());
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final settings = context.watch<DashSettingsProvider>();
-    _play =
-        Platform.isAndroid &&
-        (ModalRoute.isCurrentOf(context) ?? true) &&
-        settings.isAppActive &&
-        !settings.reduceOrbitMotion &&
-        !MediaQuery.disableAnimationsOf(context);
-    _syncPlayback();
-  }
-
-  void _syncPlayback() {
-    final state = WidgetsBinding.instance.lifecycleState;
-    if (!_play || (state != null && state != AppLifecycleState.resumed)) {
-      final previous = _controller;
-      _controller = null;
-      if (_ready) setState(() => _ready = false);
-      if (previous != null) unawaited(previous.dispose());
-    } else if (_controller == null) {
-      final controller = VideoPlayerController.asset(
-        'assets/videos/road_loop.mp4',
-        videoPlayerOptions: VideoPlayerOptions(mixWithOthers: true),
-      );
-      _controller = controller;
-      unawaited(_prepare(controller));
-    }
-  }
-
-  Future<void> _prepare(VideoPlayerController controller) async {
-    try {
-      await controller.initialize().timeout(const Duration(seconds: 5));
-      if (!mounted || !identical(controller, _controller)) return;
-      await controller.setVolume(0);
-      await controller.setLooping(true);
-      if (!mounted || !identical(controller, _controller)) return;
-      await controller.play();
-      if (mounted && identical(controller, _controller))
-        setState(() => _ready = true);
-    } catch (_) {
-      if (!identical(controller, _controller)) return;
-      _controller = null;
-      await controller.dispose();
-    }
-  }
-
-  @override
-  void dispose() {
-    _lifecycle.dispose();
-    final previous = _controller;
-    _controller = null;
-    if (previous != null) unawaited(previous.dispose());
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final controller = _controller;
-    if (!_ready || controller == null) {
-      return Image.asset(
-        _poster,
-        fit: BoxFit.cover,
-        excludeFromSemantics: true,
-      );
-    }
-    return FittedBox(
-      fit: BoxFit.cover,
-      clipBehavior: Clip.hardEdge,
-      child: SizedBox.fromSize(
-        size: controller.value.size,
-        child: VideoPlayer(controller),
-      ),
-    );
-  }
-}
-
-/// Video is isolated in this dashboard so its decoder never competes with a
-/// GLB renderer or an animated background on low-memory/32-bit devices.
-class Mp4Dashboard extends StatefulWidget {
-  const Mp4Dashboard({super.key, required this.data, required this.fuelLevel});
-
-  final ObdData data;
-  final double fuelLevel;
-
-  @override
-  State<Mp4Dashboard> createState() => _Mp4DashboardState();
-}
-
-class _Mp4DashboardState extends State<Mp4Dashboard> {
-  static const _maxLoopDuration = Duration(seconds: 30);
-  VideoPlayerController? _video;
-  String? _loadedPath;
-  String? _videoError;
-  int _videoGeneration = 0;
-  Future<void> _videoWork = Future.value();
-  bool _restartingVideo = false;
-
-  final Map<String, GadgetConfig> _gadgets = {
-    'speed': GadgetConfig(
-      id: 'speed',
-      label: 'VELOCIDAD',
-      relativeX: .03,
-      relativeY: .08,
-      relativeWidth: .30,
-      relativeHeight: .48,
-    ),
-    'sensors': GadgetConfig(
-      id: 'sensors',
-      label: 'TEMP / VOLT',
-      relativeX: .03,
-      relativeY: .60,
-      relativeWidth: .30,
-      relativeHeight: .25,
-    ),
-    'video': GadgetConfig(
-      id: 'video',
-      label: 'VIDEO',
-      relativeX: .37,
-      relativeY: .06,
-      relativeWidth: .60,
-      relativeHeight: .82,
-    ),
-  };
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final settings = Provider.of<DashSettingsProvider>(context);
-    final path = settings.isAppActive ? settings.selectedVideoPath : null;
-    if (path == _loadedPath) return;
-    _loadedPath = path;
-    final generation = ++_videoGeneration;
-    _videoWork = _videoWork.then((_) => _loadVideo(path, generation));
-  }
-
-  bool _current(int generation) => mounted && generation == _videoGeneration;
-
-  Future<void> _loadVideo(String? path, int generation) async {
-    if (!_current(generation)) return;
-    final previous = _video;
-    if (previous != null) {
-      previous.removeListener(_limitPlayback);
-      setState(() => _video = null);
-    }
-    VideoPlayerController? pending;
-    try {
-      await previous?.dispose();
-      if (!_current(generation)) return;
-      if (path == null || path.isEmpty || !await File(path).exists()) {
-        if (_current(generation)) {
-          setState(() => _videoError = 'SELECCIONA UN VIDEO EN LA TIENDA');
-        }
-        return;
-      }
-      if (!_current(generation)) return;
-      final controller = VideoPlayerController.file(
-        File(path),
-        videoPlayerOptions: VideoPlayerOptions(mixWithOthers: true),
-      );
-      pending = controller;
-      await controller.initialize().timeout(const Duration(seconds: 8));
-      if (!_current(generation)) return;
-      await controller.setVolume(0);
-      await controller.setLooping(false);
-      if (!_current(generation)) return;
-      await controller.play();
-      if (!_current(generation)) return;
-      controller.addListener(_limitPlayback);
-      setState(() {
-        _video = controller;
-        _videoError = null;
-      });
-      pending = null;
-    } catch (_) {
-      if (_current(generation)) {
-        setState(() => _videoError = 'MP4 NO COMPATIBLE. USA H.264 · 720P');
-      }
-    } finally {
-      try {
-        await pending?.dispose();
-      } catch (_) {}
-    }
-  }
-
-  Future<void> _limitPlayback() async {
-    final controller = _video;
-    if (_restartingVideo ||
-        controller == null ||
-        !controller.value.isInitialized)
-      return;
-    final duration = controller.value.duration < _maxLoopDuration
-        ? controller.value.duration
-        : _maxLoopDuration;
-    if (duration > Duration.zero && controller.value.position >= duration) {
-      _restartingVideo = true;
-      try {
-        await controller.seekTo(Duration.zero);
-        if (mounted && identical(_video, controller)) await controller.play();
-      } catch (_) {
-        // The player can be disposed while a seek is in flight.
-      } finally {
-        _restartingVideo = false;
-      }
-    }
-  }
-
-  @override
-  void dispose() {
-    _videoGeneration++;
-    _video?.removeListener(_limitPlayback);
-    _video?.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final settings = context.watch<DashSettingsProvider>();
-    final accent = settings.accentColor;
-    return ColoredBox(
-      color: const Color(0xFF020408),
-      child: LayoutBuilder(
-        builder: (context, bounds) => Stack(
-          children: _gadgets.values.map((config) {
-            return Positioned(
-              left: config.relativeX * bounds.maxWidth,
-              top: config.relativeY * bounds.maxHeight,
-              width: config.relativeWidth * bounds.maxWidth,
-              height: config.relativeHeight * bounds.maxHeight,
-              child: EditableGadgetWrapper(
-                config: config,
-                isEditMode: settings.isEditMode,
-                parentSize: Size(bounds.maxWidth, bounds.maxHeight),
-                onTapEdit: () {},
-                onConfigChanged: (updated) =>
-                    setState(() => _gadgets[updated.id] = updated),
-                child: _panel(config.id, accent, settings),
-              ),
-            );
-          }).toList(),
-        ),
-      ),
-    );
-  }
-
-  Widget _panel(String id, Color accent, DashSettingsProvider settings) {
-    switch (id) {
-      case 'speed':
-        return _glass(
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  '${widget.data.speed}',
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 120,
-                    fontWeight: FontWeight.w900,
+                  child: LocalRoadVideo(
+                    path: settings.selectedVideoPath,
+                    onFullscreen: () =>
+                        setState(() => _fullscreen = !_fullscreen),
+                    fullscreen: _fullscreen,
                   ),
                 ),
-                SpeedUnitLabel(
-                  style: TextStyle(
-                    color: accent,
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 5,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      case 'sensors':
-        return _glass(
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              _metric(
-                Icons.thermostat_rounded,
-                '${widget.data.engineTemp}°C',
-                'TEMP',
-                accent,
               ),
-              _metric(
-                Icons.bolt_rounded,
-                '${widget.data.voltage.toStringAsFixed(1)}V',
-                'VOLT',
-                Colors.orangeAccent,
-              ),
-            ],
-          ),
-        );
-      default:
-        return _videoPanel(accent, settings);
-    }
-  }
-
-  Widget _videoPanel(Color accent, DashSettingsProvider settings) {
-    final controller = _video;
-    return _glass(
-      padding: 0,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          if (controller != null && controller.value.isInitialized)
-            Center(
-              child: AspectRatio(
-                aspectRatio: controller.value.aspectRatio,
-                child: VideoPlayer(controller),
-              ),
-            )
-          else
-            Center(
-              child: Text(
-                _videoError ?? 'PREPARANDO VIDEO…',
-                style: const TextStyle(
-                  color: Colors.white54,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-          Positioned(
-            left: 8,
-            right: 8,
-            bottom: 6,
-            child: Row(
-              children: [
-                IconButton(
-                  onPressed: controller == null
-                      ? null
-                      : () => setState(() {
-                          controller.value.isPlaying
-                              ? controller.pause()
-                              : controller.play();
-                        }),
-                  icon: Icon(
-                    controller?.value.isPlaying == true
-                        ? Icons.pause_rounded
-                        : Icons.play_arrow_rounded,
-                  ),
-                ),
-                const Text(
-                  'CICLO OPTIMIZADO · MÁX. 30 S',
-                  style: TextStyle(
-                    color: Colors.white38,
-                    fontSize: 9,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const Spacer(),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _glass({required Widget child, double padding = 12}) => Container(
-    padding: EdgeInsets.all(padding),
-    decoration: BoxDecoration(
-      color: const Color(0xFF080D14),
-      borderRadius: BorderRadius.circular(18),
-      border: Border.all(color: Colors.white12),
-    ),
-    child: child,
-  );
-
-  Widget _metric(IconData icon, String value, String label, Color color) =>
-      FittedBox(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(icon, color: color, size: 22),
-            Text(
-              value,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 25,
-                fontWeight: FontWeight.w900,
-              ),
-            ),
-            Text(
-              label,
-              style: const TextStyle(color: Colors.white38, fontSize: 9),
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _reading(IconData icon, String value, Color color) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Icon(icon, color: color, size: 18),
+      const SizedBox(width: 5),
+      Text(value, style: const TextStyle(fontWeight: FontWeight.w700)),
+    ],
+  );
+  Future<void> _pick(DashSettingsProvider settings) async {
+    try {
+      final files = await FilePicker.platform.pickFiles(
+        type: FileType.video,
+        withData: false,
       );
+      final path = files?.files.single.path;
+      if (path != null && mounted) settings.setVideoStyleSource(path);
+    } catch (_) {
+      if (mounted)
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('No se pudo abrir ese video.')),
+        );
+    }
+  }
+}
+
+class Mp4Dashboard extends StatelessWidget {
+  const Mp4Dashboard({super.key, required this.data, required this.fuelLevel});
+  final ObdData data;
+  final double fuelLevel;
+  @override
+  Widget build(BuildContext context) =>
+      PremiumDashboard(data: data, fuelLevel: fuelLevel);
+}
+
+/// A single decoder, only while this dashboard is visible and the app is resumed.
+class LocalRoadVideo extends StatefulWidget {
+  const LocalRoadVideo({
+    super.key,
+    this.path,
+    this.onFullscreen,
+    this.fullscreen = false,
+  });
+  final String? path;
+  final VoidCallback? onFullscreen;
+  final bool fullscreen;
+  @override
+  State<LocalRoadVideo> createState() => _LocalRoadVideoState();
+}
+
+class _LocalRoadVideoState extends State<LocalRoadVideo>
+    with WidgetsBindingObserver {
+  VideoPlayerController? _controller;
+  int _generation = 0;
+  Future<void> _work = Future.value();
+  bool _visible = false, _ready = false, _paused = false, _loop = true;
+  String? _error;
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _sync();
+  }
+
+  @override
+  void didUpdateWidget(covariant LocalRoadVideo old) {
+    super.didUpdateWidget(old);
+    if (old.path != widget.path) {
+      _release();
+      _error = null;
+      _paused = false;
+    }
+    _sync();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (mounted) setState(_sync);
+  }
+
+  void _sync() {
+    final settings = context.read<DashSettingsProvider?>();
+    final lifecycle = WidgetsBinding.instance.lifecycleState;
+    final active =
+        TickerMode.of(context) &&
+        (ModalRoute.isCurrentOf(context) ?? true) &&
+        (settings?.isAppActive ?? true) &&
+        (lifecycle == null || lifecycle == AppLifecycleState.resumed);
+    _visible = active;
+    if (!active) {
+      _release();
+      return;
+    }
+    if (_controller != null || _error != null) return;
+    final generation = ++_generation;
+    _work = _work.then((_) => _load(generation));
+  }
+
+  void _release() {
+    ++_generation;
+    final old = _controller;
+    _controller = null;
+    _ready = false;
+    if (old != null) _work = _work.then((_) => _close(old));
+  }
+
+  Future<void> _close(VideoPlayerController controller) async {
+    try {
+      await controller.dispose();
+    } catch (_) {
+      /* A detached surface may already be released by Android. */
+    }
+  }
+
+  bool _current(int generation) =>
+      mounted && _visible && generation == _generation;
+  Future<void> _load(int generation) async {
+    if (!_current(generation)) return;
+    final path = widget.path;
+    final controller = path == null || path.isEmpty
+        ? VideoPlayerController.asset(
+            'assets/videos/road_loop.mp4',
+            videoPlayerOptions: VideoPlayerOptions(
+              mixWithOthers: true,
+              allowBackgroundPlayback: false,
+            ),
+          )
+        : VideoPlayerController.file(
+            File(path),
+            videoPlayerOptions: VideoPlayerOptions(
+              mixWithOthers: true,
+              allowBackgroundPlayback: false,
+            ),
+          );
+    _controller = controller;
+    try {
+      await controller.initialize().timeout(const Duration(seconds: 12));
+      if (!_current(generation) || !identical(_controller, controller)) return;
+      await controller.setVolume(0);
+      await controller.setLooping(_loop);
+      if (!_current(generation) || !identical(_controller, controller)) return;
+      if (!_paused) await controller.play();
+      if (_current(generation)) setState(() => _ready = true);
+    } catch (_) {
+      if (_current(generation)) {
+        _controller = null;
+        await _close(controller);
+        if (_current(generation))
+          setState(() => _error = 'No se pudo reproducir el video.');
+      }
+    }
+  }
+
+  void _retry() {
+    _release();
+    setState(() => _error = null);
+    _sync();
+  }
+
+  Future<void> _toggle() async {
+    final controller = _controller;
+    if (controller == null || !_ready) return;
+    final paused = controller.value.isPlaying;
+    setState(() => _paused = paused);
+    try {
+      if (paused) {
+        await controller.pause();
+      } else {
+        if (controller.value.position >= controller.value.duration)
+          await controller.seekTo(Duration.zero);
+        await controller.play();
+      }
+    } catch (_) {
+      if (mounted && identical(_controller, controller))
+        setState(() => _error = 'No se pudo continuar el video.');
+    }
+  }
+
+  Future<void> _seek(
+    VideoPlayerController controller,
+    Duration position,
+  ) async {
+    try {
+      await controller.seekTo(position);
+    } catch (_) {
+      /* Ignore a seek completed after leaving the dashboard. */
+    }
+  }
+
+  Future<void> _toggleLoop(VideoPlayerController controller) async {
+    setState(() => _loop = !_loop);
+    try {
+      await controller.setLooping(_loop);
+    } catch (_) {
+      if (mounted && identical(_controller, controller))
+        setState(() => _error = 'No se pudo cambiar el bucle.');
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _visible = false;
+    _release();
+    super.dispose();
+  }
+
+  String _time(Duration value) =>
+      '${value.inMinutes}:${(value.inSeconds % 60).toString().padLeft(2, '0')}';
+  @override
+  Widget build(BuildContext context) {
+    final controller = _controller;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border.all(color: const Color(0xFF168BB7)),
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          if (!_ready || controller == null)
+            Image.asset('assets/videos/road_poster.jpg', fit: BoxFit.cover),
+          if (_ready && controller != null)
+            FittedBox(
+              fit: BoxFit.cover,
+              clipBehavior: Clip.hardEdge,
+              child: SizedBox.fromSize(
+                size: controller.value.size,
+                child: VideoPlayer(controller),
+              ),
+            ),
+          if (_error != null) _failure(_error!),
+          if (_visible && !_ready && _error == null)
+            const Center(child: CircularProgressIndicator()),
+          if (_ready && controller != null)
+            ValueListenableBuilder<VideoPlayerValue>(
+              valueListenable: controller,
+              builder: (context, value, _) => value.hasError
+                  ? _failure('No se pudo continuar el video.')
+                  : _controls(controller, value),
+            ),
+          const Positioned(
+            left: 14,
+            top: 12,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: Color(0xC0061019),
+                borderRadius: BorderRadius.all(Radius.circular(8)),
+              ),
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                child: Text(
+                  'VIDEO LOCAL',
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 1.2,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _failure(String message) => Center(
+    child: Card(
+      color: const Color(0xEE08131D),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(message),
+            const SizedBox(height: 8),
+            FilledButton.icon(
+              onPressed: _retry,
+              icon: const Icon(Icons.refresh),
+              label: const Text('Reintentar'),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+
+  Widget _controls(VideoPlayerController controller, VideoPlayerValue value) {
+    final maximum = value.duration.inMilliseconds.toDouble().clamp(
+      1.0,
+      double.infinity,
+    );
+    return Stack(
+      children: [
+        if (!value.isPlaying)
+          Center(
+            child: IconButton.filledTonal(
+              iconSize: 46,
+              tooltip: 'Reproducir video',
+              onPressed: _toggle,
+              icon: const Icon(Icons.play_arrow_rounded),
+            ),
+          ),
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          child: DecoratedBox(
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Colors.transparent, Color(0xF5081019)],
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(8, 20, 8, 6),
+              child: Row(
+                children: [
+                  IconButton(
+                    tooltip: value.isPlaying
+                        ? 'Pausar video'
+                        : 'Reproducir video',
+                    onPressed: _toggle,
+                    icon: Icon(
+                      value.isPlaying
+                          ? Icons.pause_rounded
+                          : Icons.play_arrow_rounded,
+                    ),
+                  ),
+                  Text(
+                    _time(value.position),
+                    style: const TextStyle(fontSize: 12),
+                  ),
+                  Expanded(
+                    child: Slider(
+                      min: 0,
+                      max: maximum,
+                      value: value.position.inMilliseconds.toDouble().clamp(
+                        0.0,
+                        maximum,
+                      ),
+                      onChanged: (v) =>
+                          _seek(controller, Duration(milliseconds: v.round())),
+                    ),
+                  ),
+                  Text(
+                    _time(value.duration),
+                    style: const TextStyle(fontSize: 12),
+                  ),
+                  IconButton(
+                    tooltip: _loop ? 'Desactivar bucle' : 'Activar bucle',
+                    isSelected: _loop,
+                    onPressed: () {
+                      _toggleLoop(controller);
+                    },
+                    icon: const Icon(Icons.repeat),
+                  ),
+                  IconButton(
+                    tooltip: widget.fullscreen
+                        ? 'Salir de pantalla completa'
+                        : 'Pantalla completa',
+                    onPressed: widget.onFullscreen,
+                    icon: Icon(
+                      widget.fullscreen
+                          ? Icons.fullscreen_exit
+                          : Icons.fullscreen,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 }
