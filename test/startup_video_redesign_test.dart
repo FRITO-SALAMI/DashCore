@@ -354,7 +354,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 500));
       expect(find.byType(NativeStartupSplash), findsOneWidget);
-      expect(find.text('KIA'), findsWidgets);
+      expect(find.byType(KiaStartupMark), findsWidgets);
       await tester.tap(find.byTooltip('Cerrar vista previa'));
       await tester.pumpAndSettle();
       expect(find.byType(NativeStartupSplash), findsNothing);
@@ -442,6 +442,10 @@ void main() {
           ),
         ),
       );
+      await tester.pumpAndSettle();
+      expect(find.text('Necesitas un adaptador OBD2'), findsOneWidget);
+      await tester.tap(find.text('Entendido'));
+      await tester.pumpAndSettle();
       expect(find.text('Sin lectura'), findsOneWidget);
       expect(find.text('Sin conexión'), findsOneWidget);
       expect(find.text('Sin códigos registrados'), findsNothing);

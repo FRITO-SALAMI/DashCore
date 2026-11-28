@@ -1,3 +1,6 @@
+import '../widget/gauges/orbit_world_dashboard.dart';
+import '../widget/gauges/neon_world_dashboard.dart';
+import '../widget/driver_panels.dart';
 import '../widget/gauges/night_drive_dashboard.dart';
 import '../widget/gauges/velocity_dashboard.dart';
 import '../widget/gauges/road_atlas_dashboard.dart';
@@ -33,11 +36,54 @@ class _StylesScreenState extends State<StylesScreen> {
   }
 
   Widget _buildStylePreview(DashboardStyle style) {
+    if (style == DashboardStyle.neonWorld ||
+        style == DashboardStyle.orbitWorld) {
+      return FittedBox(
+        child: SizedBox(
+          width: 1200,
+          height: 540,
+          child: style == DashboardStyle.neonWorld
+              ? const NeonWorldDashboard(
+                  speed: 86,
+                  rpm: 2800,
+                  coolantTemp: 91,
+                  voltage: 13.8,
+                  preview: true,
+                )
+              : const OrbitWorldDashboard(
+                  speed: 86,
+                  rpm: 2800,
+                  coolantTemp: 91,
+                  voltage: 13.8,
+                  preview: true,
+                ),
+        ),
+      );
+    }
+
+    if (style == DashboardStyle.teslaStyle)
+      return DriverPanels(
+        speed: 86,
+        rpm: 2800,
+        temperature: 91,
+        voltage: 13.8,
+        accent: context.read<DashSettingsProvider>().accentColor,
+        speedUnit: context.read<DashSettingsProvider>().speedUnitLabel,
+        tempUnit: '°C',
+        design: DriverPanelDesign.tesla,
+        registerTargets: false,
+      );
     if (style == DashboardStyle.roadAtlas) {
-      return const RoadAtlasDashboard(
-        data: ObdData(speed: 48),
-        source: 'VISTA PREVIA',
-        preview: true,
+      return const FittedBox(
+        child: SizedBox(
+          width: 1000,
+          height: 450,
+          child: RoadAtlasDashboard(
+            data: ObdData(speed: 48),
+            source: '',
+            preview: true,
+          ),
+        ),
       );
     }
     if (style == DashboardStyle.apexGt || style == DashboardStyle.carbonPulse) {
@@ -66,6 +112,7 @@ class _StylesScreenState extends State<StylesScreen> {
         coolantTemp: 91,
         voltage: 13.8,
         design: design,
+        accent: context.read<DashSettingsProvider>().accentColor,
         registerTutorialTargets: false,
       );
     String imagePath = 'defaultpreview.jpeg';
@@ -145,7 +192,7 @@ class _StylesScreenState extends State<StylesScreen> {
       DashboardStyle.nightDrive,
       DashboardStyle.sporty,
       ...settings.downloadedStyles,
-    }.toList();
+    }.where((style) => !retiredDashboardStyles.contains(style)).toList();
     final tutorialStyle = styles.firstWhere(
       (s) => s != DashboardStyle.sporty && s != DashboardStyle.nightDrive,
       orElse: () => DashboardStyle.nightDrive,
@@ -161,7 +208,7 @@ class _StylesScreenState extends State<StylesScreen> {
         itemBuilder: (context, index) {
           final style = styles[index];
           final title = switch (style) {
-            DashboardStyle.nightDrive => 'NIGHT DRIVE 2.0',
+            DashboardStyle.nightDrive => 'NIGHT DRIVE',
             DashboardStyle.apexGt => 'APEX GT',
             DashboardStyle.carbonPulse => 'CARBON PULSE',
             DashboardStyle.roadAtlas => 'ROAD ATLAS',

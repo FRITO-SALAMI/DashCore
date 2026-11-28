@@ -2,7 +2,6 @@ import '../display_units.dart';
 import '../compatible_vehicle_model.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
-import '../dashboard_brand_mark.dart';
 import 'package:provider/provider.dart';
 import '../../models/gadget_config.dart';
 import '../editable_gadget_wrapper.dart';
@@ -142,7 +141,6 @@ class _DashcoreDashboardState extends State<DashcoreDashboard> {
     height: 46,
     child: Row(
       children: [
-        const DashboardBrandMark(width: 46),
         const SizedBox(width: 10),
         Expanded(
           child: DecoratedBox(

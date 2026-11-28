@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import '../services/obd_reconnect_loop.dart';
 import 'dart:developer' as developer;
 import 'package:flutter/foundation.dart';
@@ -8,7 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../models/obd_data.dart';
 import '../services/obd_connection.dart';
 import '../services/demo_data_generator.dart';
-import '../services/gps_simulation.dart';
+import '../services/gps_speed_filter.dart';
 import '../services/sync_service.dart';
 
 import '../services/resource_service.dart';
@@ -32,7 +33,28 @@ class ObdProvider extends ChangeNotifier {
   bool get isDeviceConnected => _connection.isConnected;
 
   final DemoDataGenerator _demoGenerator = DemoDataGenerator();
-  final GpsSimulation _gpsSimulation = GpsSimulation();
+  final GpsSpeedFilter _gpsSpeedFilter = GpsSpeedFilter();
+  Timer? _gpsFreshnessTimer;
+  bool _gpsFixAvailable = false;
+  bool get gpsFixAvailable => _gpsFixAvailable;
+
+  void _watchGpsFreshness() {
+    _gpsFreshnessTimer?.cancel();
+    _gpsFreshnessTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (_disposed || !_isGpsMode || _accSleeping) {
+        timer.cancel();
+        return;
+      }
+      if (_gpsFixAvailable &&
+          (_lastPosition == null ||
+              DateTime.now().difference(_lastPosition!.timestamp).inSeconds >
+                  5)) {
+        _gpsFixAvailable = false;
+        _data = const ObdData();
+        notifyListeners();
+      }
+    });
+  }
 
   StreamSubscription<String>? _rxSubscription;
   StreamSubscription<Position>? _gpsSubscription;
@@ -178,55 +200,84 @@ class ObdProvider extends ChangeNotifier {
 
   void releaseVisualLocation() {
     if (_visualLocationConsumers > 0) _visualLocationConsumers--;
-    if (_visualLocationConsumers == 0 && !_isGpsMode && !_isRealMode) _stopGpsTracking();
+    if (_visualLocationConsumers == 0 && !_isGpsMode && !_isRealMode)
+      _stopGpsTracking();
   }
 
   void _stopGpsTracking() {
+    _gpsFreshnessTimer?.cancel();
+    _gpsSpeedFilter.reset();
+    _gpsFixAvailable = false;
     _gpsSubscription?.cancel();
     _gpsSubscription = null;
     _lastPosition = null;
   }
 
   Future<void> _initGlobalGpsTracking() async {
-    if (_accSleeping || _gpsSubscription != null || (!_isGpsMode && !_isRealMode && _visualLocationConsumers == 0)) return;
+    if (_accSleeping ||
+        _gpsSubscription != null ||
+        (!_isGpsMode && !_isRealMode && _visualLocationConsumers == 0))
+      return;
     try {
       if (!await Geolocator.isLocationServiceEnabled()) {
-        _errorEventController.add('Activa la ubicación para utilizar GPS local');
+        _errorEventController.add(
+          'Activa la ubicación para utilizar GPS local',
+        );
         return;
       }
       var permission = await Geolocator.checkPermission();
-      if (permission == LocationPermission.denied) permission = await Geolocator.requestPermission();
-      if (_accSleeping || (permission != LocationPermission.always && permission != LocationPermission.whileInUse)) return;
-      if (_disposed || _gpsSubscription != null ||
-          (!_isGpsMode && !_isRealMode && _visualLocationConsumers == 0)) return;
-      _gpsSubscription = Geolocator.getPositionStream(
-        locationSettings: const LocationSettings(accuracy: LocationAccuracy.high, distanceFilter: 3),
-      ).listen((position) {
-        if (_accSleeping || !position.latitude.isFinite || !position.longitude.isFinite || position.accuracy > 50) return;
-        final previous = _lastPosition;
-        final kmh = position.speed.isFinite ? (position.speed * 3.6).clamp(0, 300).round() : 0;
-        double distanceDelta = 0;
-        if (previous != null) {
-          final seconds = position.timestamp.difference(previous.timestamp).inMilliseconds / 1000;
-          final meters = Geolocator.distanceBetween(previous.latitude, previous.longitude, position.latitude, position.longitude);
-          // Discard GPS jumps and long gaps rather than awarding false distance.
-          if (seconds > 0 && seconds < 60 && meters / seconds < 85) distanceDelta = meters / 1000;
-        }
-        _lastPosition = position;
-        _gpsPositionController.add(position);
-        if (_isDemoMode) return;
-        if (_isGpsMode || _isRealMode) onStatsUpdate?.call(kmh.toDouble(), distanceDelta);
-        if (!_isGpsMode) return;
-        _data = _gpsSimulation.sample(kmh, position.timestamp);
-        notifyListeners();
-      }, onError: (Object error) {
-        _errorEventController.add('No se pudo leer GPS: $error');
-        _stopGpsTracking();
-      });
+      if (permission == LocationPermission.denied)
+        permission = await Geolocator.requestPermission();
+      if (_accSleeping ||
+          (permission != LocationPermission.always &&
+              permission != LocationPermission.whileInUse))
+        return;
+      if (_disposed ||
+          _gpsSubscription != null ||
+          (!_isGpsMode && !_isRealMode && _visualLocationConsumers == 0))
+        return;
+      _gpsSubscription =
+          Geolocator.getPositionStream(
+            locationSettings: Platform.isAndroid
+                ? AndroidSettings(
+                    accuracy: LocationAccuracy.bestForNavigation,
+                    distanceFilter: 0,
+                    intervalDuration: const Duration(seconds: 1),
+                  )
+                : const LocationSettings(
+                    accuracy: LocationAccuracy.bestForNavigation,
+                    distanceFilter: 0,
+                  ),
+          ).listen(
+            (position) {
+              if (_accSleeping) return;
+              final fix = _gpsSpeedFilter.accept(position, DateTime.now());
+              if (fix == null) return;
+              _lastPosition = fix.position;
+              _gpsFixAvailable = fix.speedAvailable;
+              _gpsPositionController.add(fix.position);
+              if (_isDemoMode) return;
+              if (_isGpsMode || _isRealMode)
+                onStatsUpdate?.call(fix.kmh, fix.distanceKm);
+              if (!_isGpsMode) return;
+              _data = ObdData(speed: fix.kmh.round());
+              notifyListeners();
+            },
+            onError: (Object error) {
+              _errorEventController.add('No se pudo leer GPS: $error');
+              _stopGpsTracking();
+              if (_isGpsMode && !_disposed) {
+                _data = const ObdData();
+                notifyListeners();
+              }
+            },
+          );
+      if (_isGpsMode) _watchGpsFreshness();
     } catch (error) {
       _errorEventController.add('No se pudo iniciar GPS local: $error');
     }
   }
+
   Future<void> _checkAutoStart() async {
     final prefs = await SharedPreferences.getInstance();
     if (_accSleeping) return;
@@ -552,13 +603,20 @@ class ObdProvider extends ChangeNotifier {
     required bool Function() isActive,
   }) {
     if (!_canRunWorkshop(_pollGeneration) ||
-        _workshopRequest != null || _workshopRunning) {
-      return Future.error(StateError('Conecta el adaptador en modo OBD II o espera el diagnóstico actual.'));
+        _workshopRequest != null ||
+        _workshopRunning) {
+      return Future.error(
+        StateError(
+          'Conecta el adaptador en modo OBD II o espera el diagnóstico actual.',
+        ),
+      );
     }
     final result = Completer<T>();
     final timeout = Timer(const Duration(seconds: 14), () {
       _workshopRequest = null;
-      result.completeError(StateError('El adaptador no liberó el canal de diagnóstico.'));
+      result.completeError(
+        StateError('El adaptador no liberó el canal de diagnóstico.'),
+      );
     });
     _workshopRequest = (generation) async {
       timeout.cancel();
@@ -569,8 +627,12 @@ class ObdProvider extends ChangeNotifier {
             throw StateError('Se interrumpió la conexión de diagnóstico.');
           }
           final response = await _sendAndWait(command);
-          if (!isActive() || !_canRunWorkshop(generation) || !response.contains('>')) {
-            throw StateError('El adaptador dejó de responder durante el diagnóstico.');
+          if (!isActive() ||
+              !_canRunWorkshop(generation) ||
+              !response.contains('>')) {
+            throw StateError(
+              'El adaptador dejó de responder durante el diagnóstico.',
+            );
           }
           return response;
         });
@@ -585,9 +647,15 @@ class ObdProvider extends ChangeNotifier {
   }
 
   bool _canRunWorkshop(int generation) =>
-      !_disposed && !_accSleeping && _foreground && !_recovering &&
-      _isRealMode && _connection.isConnected && !_connection.isReconnecting &&
-      state == ObdConnectionState.ready && generation == _pollGeneration;
+      !_disposed &&
+      !_accSleeping &&
+      _foreground &&
+      !_recovering &&
+      _isRealMode &&
+      _connection.isConnected &&
+      !_connection.isReconnecting &&
+      state == ObdConnectionState.ready &&
+      generation == _pollGeneration;
 
   void stopRealData() {
     if (state == ObdConnectionState.disconnected) return;
@@ -617,6 +685,9 @@ class ObdProvider extends ChangeNotifier {
     notifyListeners();
 
     await SyncService.instance.setAccSleeping(true);
+    _gpsFreshnessTimer?.cancel();
+    _gpsFixAvailable = false;
+    _gpsSpeedFilter.reset();
     await _gpsSubscription?.cancel();
     _gpsSubscription = null;
     if (_commandCompleter?.isCompleted == false) {
@@ -736,10 +807,15 @@ class ObdProvider extends ChangeNotifier {
 
     if (_isDemoMode) stopDemoMode();
 
-    _gpsSimulation.reset();
+    _gpsSpeedFilter.reset();
+    _gpsFixAvailable = false;
     _isGpsMode = true;
+    _watchGpsFreshness();
     await _initGlobalGpsTracking();
-    if (_gpsSubscription == null) { _isGpsMode = false; return; }
+    if (_gpsSubscription == null) {
+      _isGpsMode = false;
+      return;
+    }
     await prefs.setBool('last_was_gps_mode', true);
     state = ObdConnectionState.ready;
     _initMessage = "GPS ACTIVE";
@@ -750,6 +826,8 @@ class ObdProvider extends ChangeNotifier {
   }
 
   void stopGpsMode() {
+    _gpsFreshnessTimer?.cancel();
+    _gpsFixAvailable = false;
     _isGpsMode = false;
     if (_visualLocationConsumers == 0) _stopGpsTracking();
     _data = const ObdData();
@@ -825,6 +903,7 @@ class ObdProvider extends ChangeNotifier {
     _isRealMode = false;
     _demoGenerator.stop();
     _gpsSubscription?.cancel();
+    _gpsFreshnessTimer?.cancel();
     _gpsPositionController.close();
     _errorEventController.close();
     _rxSubscription?.cancel();

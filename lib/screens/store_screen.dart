@@ -1,3 +1,7 @@
+import '../widget/gauges/orbit_world_dashboard.dart';
+import '../widget/gauges/neon_world_dashboard.dart';
+import '../widget/driver_panels.dart';
+import '../widget/map_packs_panel.dart';
 import '../widget/gauges/night_drive_dashboard.dart';
 import '../widget/gauges/velocity_dashboard.dart';
 import '../widget/gauges/road_atlas_dashboard.dart';
@@ -269,6 +273,43 @@ class _StoreScreenState extends State<StoreScreen> {
   }
 
   Widget _buildStylePreview(DashboardStyle style) {
+    if (style == DashboardStyle.neonWorld ||
+        style == DashboardStyle.orbitWorld) {
+      return FittedBox(
+        child: SizedBox(
+          width: 1200,
+          height: 540,
+          child: style == DashboardStyle.neonWorld
+              ? const NeonWorldDashboard(
+                  speed: 86,
+                  rpm: 2800,
+                  coolantTemp: 91,
+                  voltage: 13.8,
+                  preview: true,
+                )
+              : const OrbitWorldDashboard(
+                  speed: 86,
+                  rpm: 2800,
+                  coolantTemp: 91,
+                  voltage: 13.8,
+                  preview: true,
+                ),
+        ),
+      );
+    }
+
+    if (style == DashboardStyle.teslaStyle)
+      return DriverPanels(
+        speed: 86,
+        rpm: 2800,
+        temperature: 91,
+        voltage: 13.8,
+        accent: context.read<DashSettingsProvider>().accentColor,
+        speedUnit: context.read<DashSettingsProvider>().speedUnitLabel,
+        tempUnit: '°C',
+        design: DriverPanelDesign.tesla,
+        registerTargets: false,
+      );
     final design = switch (style) {
       DashboardStyle.sporty => ClusterDesign.sport,
       DashboardStyle.racing => ClusterDesign.racing,
@@ -289,6 +330,7 @@ class _StoreScreenState extends State<StoreScreen> {
         coolantTemp: 91,
         voltage: 13.8,
         design: design,
+        accent: context.read<DashSettingsProvider>().accentColor,
         registerTutorialTargets: false,
       );
     String imagePath = 'defaultpreview.jpeg';
@@ -304,10 +346,16 @@ class _StoreScreenState extends State<StoreScreen> {
           context.read<DashSettingsProvider>(),
         );
       case DashboardStyle.roadAtlas:
-        return const RoadAtlasDashboard(
-          data: ObdData(speed: 48),
-          source: 'VISTA PREVIA',
-          preview: true,
+        return const FittedBox(
+          child: SizedBox(
+            width: 1000,
+            height: 450,
+            child: RoadAtlasDashboard(
+              data: ObdData(speed: 48),
+              source: '',
+              preview: true,
+            ),
+          ),
         );
       case DashboardStyle.racing:
         imagePath = 'sporty.png';
@@ -382,8 +430,8 @@ class _StoreScreenState extends State<StoreScreen> {
     final availableStyles = [
       {
         'style': DashboardStyle.nightDrive,
-        'title': 'NIGHT DRIVE 2.0',
-        'desc': 'Velocidad, temperatura y voltaje · tu vehículo 3D',
+        'title': 'NIGHT DRIVE',
+        'desc': 'Velocidad, temperatura y voltaje · tu vehículo cenital',
         'cat': 'free',
       },
       {
@@ -479,7 +527,7 @@ class _StoreScreenState extends State<StoreScreen> {
       {
         'style': DashboardStyle.retroLcd,
         'title': 'RETRO LCD',
-        'desc': '90s style',
+        'desc': 'Instrumentos clásicos de los 60–70',
         'cat': 'free',
       },
       {
@@ -515,7 +563,11 @@ class _StoreScreenState extends State<StoreScreen> {
     ];
 
     final filteredStyles = availableStyles
-        .where((s) => s['cat'] == _selectedCategoryKey)
+        .where(
+          (s) =>
+              s['cat'] == _selectedCategoryKey &&
+              !retiredDashboardStyles.contains(s['style']),
+        )
         .toList();
 
     return Scaffold(
@@ -526,36 +578,39 @@ class _StoreScreenState extends State<StoreScreen> {
             width: 180,
             color: Colors.black.withOpacity(0.3),
             padding: const EdgeInsets.symmetric(vertical: 40),
-            child: Column(
-              children: [
-                IconButton(
-                  icon: const Icon(
-                    Icons.arrow_back_ios_new_rounded,
-                    color: Colors.white,
-                    size: 20,
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  IconButton(
+                    icon: const Icon(
+                      Icons.arrow_back_ios_new_rounded,
+                      color: Colors.white,
+                      size: 20,
+                    ),
+                    onPressed: widget.onBack,
                   ),
-                  onPressed: widget.onBack,
-                ),
-                const SizedBox(height: 40),
-                _buildSidebarItem(loc.translate('purchases'), 'purchases'),
-                _buildSidebarItem('PREMIUM', 'premium'),
-                _buildSidebarItem(
-                  loc.translate('free'),
-                  'free',
-                  keyWidget: TutorialKeys.freeCategoryKey,
-                ),
-                _buildSidebarItem('GIF ANIMADOS', 'GIF'),
-                _buildSidebarItem('VIDEOS', 'VIDEOS'),
-                const Spacer(),
-                const Text(
-                  'STORE v2.0',
-                  style: TextStyle(
-                    color: Colors.white10,
-                    fontSize: 10,
-                    fontWeight: FontWeight.bold,
+                  const SizedBox(height: 40),
+                  _buildSidebarItem(loc.translate('purchases'), 'purchases'),
+                  _buildSidebarItem('PREMIUM', 'premium'),
+                  _buildSidebarItem(
+                    loc.translate('free'),
+                    'free',
+                    keyWidget: TutorialKeys.freeCategoryKey,
                   ),
-                ),
-              ],
+                  _buildSidebarItem('GIF ANIMADOS', 'GIF'),
+                  _buildSidebarItem('VIDEOS', 'VIDEOS'),
+                  _buildSidebarItem('MAPAS', 'maps'),
+                  const SizedBox(height: 20),
+                  const Text(
+                    'ESTILOS',
+                    style: TextStyle(
+                      color: Colors.white10,
+                      fontSize: 10,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           Expanded(
@@ -593,7 +648,9 @@ class _StoreScreenState extends State<StoreScreen> {
                   ),
                   const SizedBox(height: 30),
                   Expanded(
-                    child: _selectedCategoryKey == 'purchases'
+                    child: _selectedCategoryKey == 'maps'
+                        ? const MapPacksPanel()
+                        : _selectedCategoryKey == 'purchases'
                         ? _buildPurchasesSection(loc)
                         : _selectedCategoryKey == 'GIF'
                         ? _buildGifSection(settings)
@@ -745,7 +802,7 @@ class _StoreScreenState extends State<StoreScreen> {
                                                 TextButton(
                                                   key:
                                                       style ==
-                                                          DashboardStyle.racing
+                                                          DashboardStyle.modern
                                                       ? TutorialKeys
                                                             .freeStyleDownloadKey
                                                       : null,
@@ -1084,6 +1141,7 @@ class _StoreScreenState extends State<StoreScreen> {
       return loc.translate('free').toUpperCase();
     if (_selectedCategoryKey == 'GIF') return 'GIF ANIMADOS';
     if (_selectedCategoryKey == 'VIDEOS') return 'VIDEOS';
+    if (_selectedCategoryKey == 'maps') return 'MAPAS';
     return _selectedCategoryKey.toUpperCase();
   }
 

@@ -1,4 +1,5 @@
 import 'dart:ui' as ui;
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 class RealisticVehicleBody extends StatefulWidget {
@@ -10,7 +11,10 @@ class RealisticVehicleBody extends StatefulWidget {
     required this.hoodOpen,
     this.lowResource = false,
     this.runningLighting,
+    this.headlightColor = const Color(0xFFDAF1FF),
+    this.taillightColor = const Color(0xFFFF3028),
   });
+  final Color headlightColor, taillightColor;
   final String shape;
   final Color color;
   final double lighting;
@@ -23,6 +27,8 @@ class RealisticVehicleBody extends StatefulWidget {
 class _RealisticVehicleBodyState extends State<RealisticVehicleBody> {
   static ui.FragmentProgram? _program;
   ui.FragmentShader? _shader;
+  int _decodeWidth = 0;
+  String? _loadedShape;
   ImageStream? _stream;
   ImageInfo? _image;
   late final ImageStreamListener _listener;
@@ -49,26 +55,46 @@ class _RealisticVehicleBodyState extends State<RealisticVehicleBody> {
     }
   }
 
-  void _load() {
+  void _load(int width) {
+    if (!mounted || (_decodeWidth == width && _loadedShape == widget.shape))
+      return;
+    _decodeWidth = width;
+    _loadedShape = widget.shape;
     _stream?.removeListener(_listener);
     _stream = ResizeImage(
       AssetImage('assets/vehicles/top/${widget.shape}.png'),
-      width: widget.lowResource ? 320 : 512,
+      width: width,
     ).resolve(createLocalImageConfiguration(context));
     _stream!.addListener(_listener);
   }
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _load();
+  void _decodeForDisplay(Size bounds, double pixelRatio) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final box = context.findRenderObject();
+      if (box is! RenderBox || !box.attached) return;
+      final transform = box.getTransformTo(null).storage;
+      final scale = math.sqrt(
+        transform[0] * transform[0] + transform[1] * transform[1],
+      );
+      // FittedBox and editor zoom alter the real on-screen size. Decoding only
+      // from local constraints caused blurred large cars and jagged thumbnails.
+      final physical =
+          math.min(bounds.width * .94, bounds.height * .43) *
+          scale *
+          pixelRatio;
+      final width = ((physical * 1.15 / 64).ceil() * 64).clamp(64, 887);
+      _load(width);
+    });
   }
 
   @override
   void didUpdateWidget(covariant RealisticVehicleBody old) {
     super.didUpdateWidget(old);
     if (old.shape != widget.shape || old.lowResource != widget.lowResource)
-      _load();
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => _load(_decodeWidth == 0 ? 512 : _decodeWidth),
+      );
   }
 
   @override
@@ -80,17 +106,24 @@ class _RealisticVehicleBodyState extends State<RealisticVehicleBody> {
   }
 
   @override
-  Widget build(BuildContext context) => CustomPaint(
-    child: const SizedBox.expand(),
-    painter: _VehicleArtwork(
-      _image?.image,
-      _shader,
-      widget.color,
-      widget.lighting,
-      widget.hoodOpen,
-      widget.shape,
-      widget.runningLighting,
-    ),
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, bounds) {
+      _decodeForDisplay(bounds.biggest, MediaQuery.devicePixelRatioOf(context));
+      return CustomPaint(
+        child: const SizedBox.expand(),
+        painter: _VehicleArtwork(
+          _image?.image,
+          _shader,
+          widget.color,
+          widget.lighting,
+          widget.hoodOpen,
+          widget.shape,
+          widget.runningLighting,
+          widget.headlightColor,
+          widget.taillightColor,
+        ),
+      );
+    },
   );
 }
 
@@ -103,7 +136,10 @@ class _VehicleArtwork extends CustomPainter {
     this.hoodOpen,
     this.shape,
     this.runningLighting,
+    this.headlightColor,
+    this.taillightColor,
   );
+  final Color headlightColor, taillightColor;
   final ui.Image? image;
   final ui.FragmentShader? shader;
   final Color color;
@@ -135,7 +171,13 @@ class _VehicleArtwork extends CustomPainter {
         ..setFloat(3, color.g)
         ..setFloat(4, color.b)
         ..setFloat(5, lighting)
-        ..setImageSampler(0, source);
+        ..setFloat(6, headlightColor.r)
+        ..setFloat(7, headlightColor.g)
+        ..setFloat(8, headlightColor.b)
+        ..setFloat(9, taillightColor.r)
+        ..setFloat(10, taillightColor.g)
+        ..setFloat(11, taillightColor.b)
+        ..setImageSampler(0, source, filterQuality:ui.FilterQuality.high);
       canvas.drawRect(
         Rect.fromLTRB(-w * .2, -h * .32, w * 1.2, h * 1.12),
         Paint()..shader = effect,
@@ -145,7 +187,7 @@ class _VehicleArtwork extends CustomPainter {
         source,
         Rect.fromLTWH(0, 0, source.width.toDouble(), source.height.toDouble()),
         Rect.fromLTWH(0, 0, w, h),
-        Paint()..filterQuality = FilterQuality.medium,
+        Paint()..filterQuality = FilterQuality.high,
       );
     }
     if (hoodOpen) _engine(canvas, w, h);
@@ -164,13 +206,13 @@ class _VehicleArtwork extends CustomPainter {
             h * .15,
           );
         paint
-          ..color = Color.fromRGBO(205, 235, 255, .12 * lampIntensity)
+          ..color = headlightColor.withValues(alpha: .12 * lampIntensity)
           ..strokeWidth = w * .045;
         canvas.drawPath(head, paint);
         canvas.drawPath(
           head,
           paint
-            ..color = Color.fromRGBO(237, 249, 255, .92 * lampIntensity)
+            ..color = headlightColor.withValues(alpha: .92 * lampIntensity)
             ..strokeWidth = w * .006,
         );
         final tail = Path()
@@ -184,13 +226,13 @@ class _VehicleArtwork extends CustomPainter {
         canvas.drawPath(
           tail,
           paint
-            ..color = Color.fromRGBO(255, 48, 28, .16 * lampIntensity)
+            ..color = taillightColor.withValues(alpha: .16 * lampIntensity)
             ..strokeWidth = w * .04,
         );
         canvas.drawPath(
           tail,
           paint
-            ..color = Color.fromRGBO(255, 69, 42, .94 * lampIntensity)
+            ..color = taillightColor.withValues(alpha: .94 * lampIntensity)
             ..strokeWidth = w * .009,
         );
       }
@@ -262,6 +304,8 @@ class _VehicleArtwork extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _VehicleArtwork old) =>
+      old.headlightColor != headlightColor ||
+      old.taillightColor != taillightColor ||
       old.image != image ||
       old.shader != shader ||
       old.color != color ||

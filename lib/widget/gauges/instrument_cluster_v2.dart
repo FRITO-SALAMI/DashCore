@@ -1,7 +1,9 @@
+import '../telemetry_presentation.dart';
+import '../driver_panels.dart';
+import '../dashboard_safety.dart';
 import 'dart:math' as math;
 import 'dart:ui' show FontFeature;
 import 'package:flutter/material.dart';
-import '../dashboard_brand_mark.dart';
 import '../dashboard_background.dart';
 import '../tutorial/tutorial_keys.dart';
 import '../dashboard_vehicle.dart';
@@ -60,14 +62,6 @@ class InstrumentClusterV2 extends StatelessWidget {
   int get _dialLimit => speedUnit.toUpperCase() == 'MPH' ? 160 : 240;
   double get _dialProgress => speed.clamp(0, _dialLimit) / _dialLimit;
 
-  Color get _color => switch (design) {
-    ClusterDesign.glow => const Color(0xFFFF4966),
-    ClusterDesign.hellish => const Color(0xFFFF733D),
-    ClusterDesign.retro => const Color(0xFFEBC26B),
-    ClusterDesign.purple => const Color(0xFFB7A1FF),
-    ClusterDesign.electric => const Color(0xFF60E6C0),
-    _ => accent,
-  };
   String get _name => switch (design) {
     ClusterDesign.sport => 'SPORT',
     ClusterDesign.modern => 'MODERN',
@@ -83,6 +77,24 @@ class InstrumentClusterV2 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final alertColor = DashboardSafety.of(context)?.accent(accent) ?? accent;
+    if (design == ClusterDesign.electric || design == ClusterDesign.retro) {
+      return DriverPanels(
+        speed: speed,
+        rpm: rpm,
+        temperature: coolantTemp,
+        voltage: voltage,
+        accent: alertColor,
+        speedUnit: speedUnit,
+        tempUnit: tempUnit,
+        available: engineAvailable,
+        registerTargets: registerTutorialTargets,
+        reduceMotion: reduceMotion,
+        design: design == ClusterDesign.retro
+            ? DriverPanelDesign.retro
+            : DriverPanelDesign.electric,
+      );
+    }
     if ({
       ClusterDesign.sport,
       ClusterDesign.glow,
@@ -103,11 +115,11 @@ class InstrumentClusterV2 extends StatelessWidget {
         fuelLevel: fuelLevel,
         onGarage: onGarage,
         registerTutorialTargets: registerTutorialTargets,
-        accent: accent,
+        accent: alertColor,
       );
     final color = rpm >= 6500 && engineAvailable
         ? const Color(0xFFFF6472)
-        : _color;
+        : alertColor;
     final digital = {
       ClusterDesign.modern,
       ClusterDesign.racing,
@@ -118,7 +130,7 @@ class InstrumentClusterV2 extends StatelessWidget {
     final gauges = digital ? _digital(color) : _analog(color);
     return Semantics(
       label: 'DashCore $_name',
-      child: ColoredBox(
+      child: DashboardCanvas(
         color: const Color(0xFF070B10),
         child: LayoutBuilder(
           builder: (context, constraints) {
@@ -180,7 +192,6 @@ class InstrumentClusterV2 extends StatelessWidget {
     children: [
       Container(width: 4, height: 24, color: color),
       const SizedBox(width: 12),
-      const DashboardBrandMark(width: 38),
     ],
   );
 
@@ -351,36 +362,42 @@ class InstrumentClusterV2 extends StatelessWidget {
     ],
   );
 
-  Widget _speed(Color color, {required double size}) => KeyedSubtree(
-    key: registerTutorialTargets ? TutorialKeys.speedGaugeKey : null,
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(
-          '$speed',
-          style: TextStyle(
-            color: design == ClusterDesign.retro
-                ? color
-                : const Color(0xFFF1F5FA),
-            fontFamily: design == ClusterDesign.retro ? 'monospace' : 'Inter',
-            fontSize: size,
-            fontWeight: FontWeight.w800,
-            height: 1.05,
-            letterSpacing: -5,
-            fontFeatures: const [FontFeature.tabularFigures()],
+  Widget _speed(Color color, {required double size}) => Builder(
+    builder: (context) => KeyedSubtree(
+      key: registerTutorialTargets ? TutorialKeys.speedGaugeKey : null,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          WarningReading(
+            child: Text(
+              TelemetryPresentation.speedLabel(context, speed),
+              style: TextStyle(
+                color: design == ClusterDesign.retro
+                    ? color
+                    : const Color(0xFFF1F5FA),
+                fontFamily: design == ClusterDesign.retro
+                    ? 'monospace'
+                    : 'Inter',
+                fontSize: size,
+                fontWeight: FontWeight.w800,
+                height: 1.05,
+                letterSpacing: -5,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
           ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          speedUnit,
-          style: const TextStyle(
-            color: Color(0xFF92A2B5),
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 3,
+          const SizedBox(height: 4),
+          Text(
+            speedUnit,
+            style: const TextStyle(
+              color: Color(0xFF92A2B5),
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              letterSpacing: 3,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     ),
   );
 
@@ -392,29 +409,32 @@ class InstrumentClusterV2 extends StatelessWidget {
     Color color, {
     bool horizontal = false,
   }) {
-    final reading = FittedBox(
-      fit: BoxFit.scaleDown,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.baseline,
-        textBaseline: TextBaseline.alphabetic,
-        children: [
-          Text(
-            value,
-            style: const TextStyle(
-              color: Color(0xFFEDF2F8),
-              fontSize: 38,
-              fontWeight: FontWeight.w700,
-              height: 1.1,
-              fontFeatures: [FontFeature.tabularFigures()],
+    final reading = WarningReading(
+      temperature: label == 'COOLANT',
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.baseline,
+          textBaseline: TextBaseline.alphabetic,
+          children: [
+            Text(
+              value,
+              style: const TextStyle(
+                color: Color(0xFFEDF2F8),
+                fontSize: 46,
+                fontWeight: FontWeight.w700,
+                height: 1.1,
+                fontFeatures: [FontFeature.tabularFigures()],
+              ),
             ),
-          ),
-          const SizedBox(width: 8),
-          Text(
-            unit,
-            style: const TextStyle(color: Color(0xFF92A2B5), fontSize: 15),
-          ),
-        ],
+            const SizedBox(width: 8),
+            Text(
+              unit,
+              style: const TextStyle(color: Color(0xFF92A2B5), fontSize: 15),
+            ),
+          ],
+        ),
       ),
     );
     final title = Row(
@@ -425,7 +445,7 @@ class InstrumentClusterV2 extends StatelessWidget {
         Text(
           label,
           style: const TextStyle(
-            fontSize: 11,
+            fontSize: 15,
             letterSpacing: 1.8,
             color: Color(0xFF92A2B5),
           ),
@@ -455,36 +475,38 @@ class InstrumentClusterV2 extends StatelessWidget {
     ),
   );
 
-  Widget _rpm(Color color) => KeyedSubtree(
-    key: registerTutorialTargets ? TutorialKeys.rpmGaugeKey : null,
-    child: Row(
-      children: [
-        Text(
-          engineAvailable ? '$rpm' : '—',
-          style: TextStyle(
-            color: color,
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
-            fontFeatures: const [FontFeature.tabularFigures()],
+  Widget _rpm(Color color) => RpmOnly(
+    child: KeyedSubtree(
+      key: registerTutorialTargets ? TutorialKeys.rpmGaugeKey : null,
+      child: Row(
+        children: [
+          Text(
+            engineAvailable ? '$rpm' : '—',
+            style: TextStyle(
+              color: color,
+              fontSize: 24,
+              fontWeight: FontWeight.w700,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
           ),
-        ),
-        const SizedBox(width: 8),
-        const Text(
-          'RPM',
-          style: TextStyle(
-            color: Color(0xFF92A2B5),
-            fontSize: 10,
-            letterSpacing: 1.5,
+          const SizedBox(width: 8),
+          const Text(
+            'RPM',
+            style: TextStyle(
+              color: Color(0xFF92A2B5),
+              fontSize: 10,
+              letterSpacing: 1.5,
+            ),
           ),
-        ),
-        const SizedBox(width: 20),
-        Expanded(child: _bar(engineAvailable ? rpm / 8000 : 0, color)),
-        const SizedBox(width: 12),
-        const Text(
-          '8',
-          style: TextStyle(color: Color(0xFF92A2B5), fontSize: 12),
-        ),
-      ],
+          const SizedBox(width: 20),
+          Expanded(child: _bar(engineAvailable ? rpm / 8000 : 0, color)),
+          const SizedBox(width: 12),
+          const Text(
+            '8',
+            style: TextStyle(color: Color(0xFF92A2B5), fontSize: 12),
+          ),
+        ],
+      ),
     ),
   );
 
@@ -494,22 +516,6 @@ class InstrumentClusterV2 extends StatelessWidget {
       const SizedBox(height: 14),
       Row(
         children: [
-          Icon(
-            engineAvailable ? Icons.sensors_rounded : Icons.gps_fixed_rounded,
-            color: color,
-            size: 16,
-          ),
-          const SizedBox(width: 8),
-          Text(
-            sourceLabel ??
-                (engineAvailable ? 'VEHICLE INSTRUMENTS' : 'GPS · LOCAL'),
-            style: const TextStyle(
-              color: Color(0xFF92A2B5),
-              fontSize: 10,
-              letterSpacing: 1.8,
-            ),
-          ),
-          const SizedBox(width: 36),
           if (design != ClusterDesign.racing && design != ClusterDesign.hud)
             Expanded(child: _rpm(color))
           else
@@ -569,7 +575,7 @@ class _DialPainter extends CustomPainter {
         final label = TextPainter(
           text: TextSpan(
             text: '${i * limit ~/ 48}',
-            style: const TextStyle(fontSize: 11, color: Color(0xFFA7B6C7)),
+            style: const TextStyle(fontSize: 15, color: Color(0xFFA7B6C7)),
           ),
           textDirection: TextDirection.ltr,
         )..layout();

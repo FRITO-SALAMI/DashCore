@@ -21,6 +21,34 @@ class _WorkshopDiagnosticsPanelState extends State<WorkshopDiagnosticsPanel> {
   String? _status;
   bool _busy = false;
 
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final obd = context.read<ObdProvider>();
+      if (obd.isRealMode &&
+          obd.isDeviceConnected &&
+          obd.state == ObdConnectionState.ready)
+        return;
+      showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Necesitas un adaptador OBD2'),
+          content: const Text(
+            'Para leer o borrar códigos y consultar los sensores, conecta tu adaptador ELM al puerto OBD2 del vehículo y enlázalo con DashCore. El GPS solo mide el movimiento; no permite diagnosticar el motor.',
+          ),
+          actions: [
+            FilledButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Entendido'),
+            ),
+          ],
+        ),
+      );
+    });
+  }
+
   Future<void> _readFreeze() async {
     if (_busy) return;
     final diagnostics = WorkshopDiagnostics(context.read<ObdProvider>());
@@ -123,6 +151,32 @@ class _WorkshopDiagnosticsPanelState extends State<WorkshopDiagnosticsPanel> {
           ),
         ],
       ),
+      const Material(
+        color: Colors.transparent,
+        child: ExpansionTile(
+          tilePadding: EdgeInsets.zero,
+          title: Text('Entender el diagnóstico'),
+          childrenPadding: EdgeInsets.only(bottom: 16),
+          children: [
+            Text(
+              'PID significa identificador de un dato: velocidad, revoluciones, temperatura, etc. Tener PIDs disponibles es normal; no son fallas.',
+              style: TextStyle(fontSize: 15),
+            ),
+            SizedBox(height: 12),
+            Text(
+              'DTC es un código de falla. Confirmado: la centralita registró el problema. Pendiente: todavía lo está comprobando. Permanente: solo se elimina cuando el vehículo verifica que la reparación funciona.',
+            ),
+            SizedBox(height: 12),
+            Text(
+              'Los monitores son pruebas internas de emisiones. Pueden quedar sin completar después de borrar códigos o desconectar la batería; por sí solos no confirman una avería.',
+            ),
+            SizedBox(height: 12),
+            Text(
+              'La captura de la falla guarda valores del momento en que apareció el problema. Sin lectura significa que ese dato no respondió; no significa que todo esté bien. El ELM lee los sistemas que el vehículo expone mediante OBD estándar; ABS y airbags pueden requerir diagnóstico específico.',
+            ),
+          ],
+        ),
+      ),
       const Divider(height: 24),
       if (_busy) const LinearProgressIndicator(),
       if (_status != null)
@@ -164,9 +218,11 @@ class _WorkshopDiagnosticsPanelState extends State<WorkshopDiagnosticsPanel> {
             null => 'sin lectura',
           }}',
         ),
-        Text('Monitores pendientes: ${report.notReady ?? 'sin lectura'}'),
+        Text(
+          'Comprobaciones de emisiones sin completar: ${report.notReady ?? 'sin lectura'}',
+        ),
         if (report.supportedPids != null)
-          Text('PIDs estándar disponibles: ${report.supportedPids}'),
+          Text('Datos de sensores disponibles: ${report.supportedPids}'),
         _Codes('Confirmados', report.confirmed),
         _Codes('Pendientes', report.pending),
         _Codes('Permanentes', report.permanent),
@@ -299,7 +355,7 @@ class _Codes extends StatelessWidget {
             for (final code in values)
               Text(
                 descriptions[code] == null
-                    ? code
+                    ? '$code · Consulta la definición para tu marca y año; este código no identifica por sí solo una pieza dañada.'
                     : '$code · ${descriptions[code]}',
               ),
         ],

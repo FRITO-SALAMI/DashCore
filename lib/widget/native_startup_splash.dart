@@ -231,7 +231,9 @@ class StartupArtwork extends StatelessWidget {
                   widthFactor: showCar ? .24 : .37,
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
-                    child: brand == 'dashcore'
+                    child: brand == 'kia'
+                        ? KiaStartupMark(modern: config.kiaLogo != 'classic')
+                        : brand == 'dashcore'
                         ? const _MetallicDashMark(width: 200)
                         : Text(
                             brand.toUpperCase(),
@@ -385,14 +387,20 @@ class _StartupPainter extends CustomPainter {
               ..strokeWidth = i % 4 == 0 ? 2 : 1,
           );
         }
-        _instrument(
-          canvas,
-          center.translate(0, h * .15),
-          h * .35,
-          paint,
-          sweep,
-          false,
-        );
+        // Acceleration tunnel instead of repeating a tachometer.
+        for (var side in [-1.0, 1.0]) {
+          for (var i = 0; i < 9; i++) {
+            final q = ((t * 2 + i / 9) % 1), depth = q * q;
+            final x = w * (.5 + side * .45 * depth);
+            canvas.drawLine(
+              Offset(w * .5 + side * 12, h * .42),
+              Offset(x, h * (.42 + .48 * depth)),
+              paint
+                ..color = color.withValues(alpha: .1 + depth * .4)
+                ..strokeWidth = 1 + 2 * depth,
+            );
+          }
+        }
         text(
           canvas,
           '${(sweep * 240).round()}',
@@ -509,14 +517,25 @@ class _StartupPainter extends CustomPainter {
             ..color = Colors.white.withValues(alpha: .22)
             ..strokeWidth = 2,
         );
-        _instrument(
-          canvas,
-          center.translate(0, h * .15),
-          h * .34,
-          paint,
-          sweep,
-          false,
-        );
+        // Titanium panels wake left-to-right under a moving inspection light.
+        for (var i = 0; i < 6; i++) {
+          final rect = Rect.fromLTWH(
+            w * (.19 + i * .105),
+            h * .76,
+            w * .085,
+            h * .055,
+          );
+          canvas.drawRRect(
+            RRect.fromRectAndRadius(rect, const Radius.circular(3)),
+            Paint()
+              ..shader = LinearGradient(
+                colors: [
+                  color.withValues(alpha: t > .15 + i * .07 ? .6 : .06),
+                  const Color(0xFF11151B),
+                ],
+              ).createShader(rect),
+          );
+        }
         break;
       case StartupScene.track:
         for (var i = 0; i < 12; i++) {
@@ -548,8 +567,43 @@ class _StartupPainter extends CustomPainter {
             );
         }
         break;
-      case StartupScene.night:
       case StartupScene.phantom:
+        for (var i = 0; i < 5; i++) {
+          final y = h * (.17 + i * .14);
+          canvas.drawLine(
+            Offset(0, y),
+            Offset(w * range(.05 + i * .03, .7), y),
+            paint
+              ..color = color.withValues(alpha: .04 + i * .018)
+              ..strokeWidth = 1,
+          );
+        }
+        final scan = h * range(.05, .75);
+        canvas.drawRect(
+          Rect.fromLTWH(0, scan - h * .10, w, h * .20),
+          Paint()
+            ..shader = LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Colors.transparent,
+                color.withValues(alpha: .15),
+                Colors.transparent,
+              ],
+            ).createShader(Rect.fromLTWH(0, scan - h * .10, w, h * .20)),
+        );
+        for (var side in [-1.0, 1.0])
+          canvas.drawPath(
+            Path()
+              ..moveTo(w * (.5 + side * .42), h)
+              ..lineTo(w * (.5 + side * .28), h * .55)
+              ..lineTo(w * (.5 + side * .42), 0),
+            paint
+              ..color = color.withValues(alpha: .25 * reveal)
+              ..strokeWidth = 2,
+          );
+        break;
+      case StartupScene.night:
         canvas.drawOval(
           Rect.fromCenter(
             center: Offset(w * .5, h * .82),
@@ -712,4 +766,68 @@ class _AngularStartupExit extends CustomClipper<Path> {
   @override
   bool shouldReclip(covariant _AngularStartupExit old) =>
       old.progress != progress;
+}
+
+class KiaStartupMark extends StatelessWidget {
+  const KiaStartupMark({super.key, required this.modern});
+  final bool modern;
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: 220,
+    height: 90,
+    child: modern
+        ? CustomPaint(painter: const _KiaModernMark())
+        : DecoratedBox(
+            decoration: BoxDecoration(
+              border: Border.all(color: const Color(0xFFE5ECF2), width: 4),
+              borderRadius: BorderRadius.circular(100),
+            ),
+            child: const Center(
+              child: Text(
+                'KIA',
+                style: TextStyle(
+                  fontFamily: 'Inter',
+                  fontSize: 65,
+                  fontWeight: FontWeight.w800,
+                  fontStyle: FontStyle.italic,
+                  color: Color(0xFFE5ECF2),
+                  letterSpacing: 8,
+                ),
+              ),
+            ),
+          ),
+  );
+}
+
+class _KiaModernMark extends CustomPainter {
+  const _KiaModernMark();
+  @override
+  void paint(Canvas c, Size s) {
+    c.save();
+    c.scale(s.width, s.height);
+    final path = Path()
+      ..moveTo(.06, .19)
+      ..lineTo(.06, .8)
+      ..lineTo(.32, .19)
+      ..lineTo(.32, .8)
+      ..lineTo(.51, .19)
+      ..lineTo(.51, .8)
+      ..lineTo(.90, .19)
+      ..lineTo(.90, .8);
+    c.drawPath(
+      path,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeJoin = StrokeJoin.bevel
+        ..strokeCap = StrokeCap.square
+        ..strokeWidth = .037
+        ..shader = const LinearGradient(
+          colors: [Color(0xFFFFFFFF), Color(0xFFAFC0CE), Color(0xFFF4F7FA)],
+        ).createShader(const Rect.fromLTWH(0, 0, 1, 1)),
+    );
+    c.restore();
+  }
+
+  @override
+  bool shouldRepaint(_KiaModernMark old) => false;
 }

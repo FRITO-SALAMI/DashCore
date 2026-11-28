@@ -31,6 +31,9 @@ class _VehicleTopViewState extends State<VehicleTopView>
     with WidgetsBindingObserver {
   Timer? _transition;
   bool _night = false;
+  bool? _override;
+  Color _headlight = const Color(0xFFDAF1FF),
+      _taillight = const Color(0xFFFF3028);
   bool _foreground = true;
   int _on = 19 * 60, _off = 7 * 60;
 
@@ -38,6 +41,11 @@ class _VehicleTopViewState extends State<VehicleTopView>
   void didChangeDependencies() {
     super.didChangeDependencies();
     final settings = context.watch<DashSettingsProvider?>();
+    if (settings != null) {
+      _override = settings.vehicleLightsOverride;
+      _headlight = settings.vehicleHeadlightColor;
+      _taillight = settings.vehicleTaillightColor;
+    }
     _on = settings?.vehicleLightsOn ?? 19 * 60;
     _off = settings?.vehicleLightsOff ?? 7 * 60;
     _updateNight();
@@ -119,19 +127,21 @@ class _VehicleTopViewState extends State<VehicleTopView>
       label: [
         if (vehicle != null) vehicle.name,
         'Vista superior',
-        if (widget.lightsOnOverride ?? _night) 'Luces encendidas',
+        if (widget.lightsOnOverride ?? _override ?? _night) 'Luces encendidas',
       ].join(' · '),
       child: RepaintBoundary(
         child: TweenAnimationBuilder<double>(
           tween: Tween(
             begin: 0,
-            end: (widget.lightsOnOverride ?? _night) ? 1 : 0,
+            end: (widget.lightsOnOverride ?? _override ?? _night) ? 1 : 0,
           ),
           duration: reduced ? Duration.zero : const Duration(milliseconds: 650),
           curve: Curves.easeOutCubic,
           child: const SizedBox.expand(),
           builder: (context, lighting, child) => RealisticVehicleBody(
             color: color,
+            headlightColor: _headlight,
+            taillightColor: _taillight,
             shape: shape,
             lighting: lighting,
             hoodOpen: widget.hoodOpen,

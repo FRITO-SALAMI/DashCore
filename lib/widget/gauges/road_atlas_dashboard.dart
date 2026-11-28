@@ -1,20 +1,18 @@
+import '../telemetry_presentation.dart';
+import '../dashboard_background.dart';
+import '../dashboard_safety.dart';
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import '../dashboard_brand_mark.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:provider/provider.dart';
-import 'package:usb_serial/usb_serial.dart';
 
 import '../../core/app_colors.dart';
 import '../../models/obd_data.dart';
 import '../../providers/dash_settings_provider.dart';
 import '../../providers/obd_provider.dart';
-import '../../services/usb_gnss_reader.dart';
 import '../dashboard_vehicle.dart';
 import '../display_units.dart';
-import '../vehicle_stage.dart';
 import 'local_position_view.dart';
 import 'offline_navigator.dart';
 
@@ -37,7 +35,10 @@ class RoadAtlasDashboard extends StatelessWidget {
   Widget build(BuildContext context) {
     final settings = context.watch<DashSettingsProvider>();
     final vehicle = settings.selectedVehicle;
-    return ColoredBox(
+    final accent =
+        DashboardSafety.of(context)?.accent(settings.accentColor) ??
+        settings.accentColor;
+    return DashboardCanvas(
       color: AppColors.background,
       child: LayoutBuilder(
         builder: (context, constraints) {
@@ -60,16 +61,27 @@ class RoadAtlasDashboard extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          const DashboardBrandMark(width: 38),
                           const Spacer(),
-                          if (onGarage != null)
+                          if (!preview)
                             IconButton(
-                              tooltip: 'Abrir garaje',
-                              onPressed: onGarage,
+                              tooltip: 'Encender o apagar luces',
+                              onPressed: () {
+                                final now = TimeOfDay.now();
+                                final minutes = now.hour * 60 + now.minute;
+                                final on = settings.vehicleLightsOn,
+                                    off = settings.vehicleLightsOff;
+                                final scheduled = on < off
+                                    ? minutes >= on && minutes < off
+                                    : minutes >= on || minutes < off;
+                                settings.setVehicleLightsOverride(
+                                  !(settings.vehicleLightsOverride ??
+                                      scheduled),
+                                );
+                              },
                               visualDensity: VisualDensity.compact,
                               icon: const Icon(
                                 Icons.directions_car_outlined,
-                                size: 20,
+                                size: 26,
                               ),
                             ),
                         ],
@@ -95,34 +107,27 @@ class RoadAtlasDashboard extends StatelessWidget {
                           Flexible(
                             child: FittedBox(
                               fit: BoxFit.scaleDown,
-                              child: Text(
-                                '${data.speed}',
-                                style: TextStyle(
-                                  height: 1,
-                                  fontSize: compact ? 38 : 69,
-                                  fontWeight: FontWeight.w800,
-                                  fontStyle: FontStyle.italic,
+                              child: WarningReading(
+                                child: Text(
+                                  TelemetryPresentation.speedLabel(
+                                    context,
+                                    data.speed,
+                                  ),
+                                  style: TextStyle(
+                                    height: 1,
+                                    fontSize: compact ? 38 : 69,
+                                    fontWeight: FontWeight.w800,
+                                    fontStyle: FontStyle.italic,
+                                  ),
                                 ),
                               ),
                             ),
                           ),
                           const SizedBox(width: 6),
-                          const SpeedUnitLabel(
-                            style: TextStyle(
-                              color: AppColors.accent,
-                              fontSize: 11,
-                            ),
+                          SpeedUnitLabel(
+                            style: TextStyle(color: accent, fontSize: 17),
                           ),
                         ],
-                      ),
-                      Text(
-                        source,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 10,
-                          color: AppColors.textSecondaryColor,
-                        ),
                       ),
                     ],
                   ),
@@ -146,17 +151,20 @@ class RoadAtlasDashboard extends StatelessWidget {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
-                        _SideReading(
-                          Icons.speed_rounded,
-                          'RPM',
-                          data.rpm == 0 && source == 'SIN CONEXIÓN'
-                              ? '—'
-                              : '${data.rpm} rpm',
-                        ),
+                        if (TelemetryPresentation.showRpm(context))
+                          _SideReading(
+                            Icons.speed_rounded,
+                            'RPM',
+                            data.rpm == 0 && source == 'SIN CONEXIÓN'
+                                ? '—'
+                                : '${data.rpm} rpm',
+                          ),
                         _SideReading(
                           Icons.thermostat_outlined,
                           'TEMPERATURA',
-                          data.engineTemp == 0 && source == 'SIN CONEXIÓN'
+                          !TelemetryPresentation.showRpm(context) ||
+                                  data.engineTemp == 0 &&
+                                      source == 'SIN CONEXIÓN'
                               ? '—'
                               : '${settings.convertTemp(data.engineTemp).round()} ${settings.tempUnit == TemperatureUnit.celsius ? '°C' : '°F'}',
                         ),
@@ -189,20 +197,31 @@ class _SideReading extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     mainAxisSize: MainAxisSize.min,
     children: [
-      Icon(icon, color: AppColors.accent, size: 18),
+      Icon(
+        icon,
+        color:
+            DashboardSafety.of(
+              context,
+            )?.accent(context.watch<DashSettingsProvider>().accentColor) ??
+            context.watch<DashSettingsProvider>().accentColor,
+        size: 24,
+      ),
       Text(
         label,
         maxLines: 1,
         style: const TextStyle(
-          fontSize: 10,
+          fontSize: 13,
           color: AppColors.textSecondaryColor,
         ),
       ),
-      FittedBox(
-        fit: BoxFit.scaleDown,
-        child: Text(
-          value,
-          style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
+      WarningReading(
+        temperature: label == 'TEMPERATURA',
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            value,
+            style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w700),
+          ),
         ),
       ),
     ],
@@ -225,7 +244,7 @@ class _RoadPanel extends StatelessWidget {
       gradient: const LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
-        colors: [Color(0xFF122731), Color(0xFF091219)],
+        colors: [Color(0xB3122731), Color(0xB3091219)],
       ),
       borderRadius: BorderRadius.circular(14),
       border: Border.all(color: const Color(0xFF254B5A)),
@@ -268,13 +287,10 @@ class _RoadMap extends StatefulWidget {
 class _RoadMapState extends State<_RoadMap> with WidgetsBindingObserver {
   Object? _locationSession;
   StreamSubscription<Position>? _positions;
-  StreamSubscription<UsbEvent>? _usbEvents;
-  UsbGnssReader? _usbReader;
-  (UsbDevice, int)? _usbSource;
   String? _sourceError;
   ObdProvider? _obd;
   Position? _position;
-  bool _enabled = false;
+  bool _enabled = true;
   bool _isForeground = true;
   bool _isCurrent = true;
   bool _appActive = true;
@@ -306,37 +322,8 @@ class _RoadMapState extends State<_RoadMap> with WidgetsBindingObserver {
       _stop();
       return;
     }
-    if (_positions != null || _usbReader != null) return;
+    if (_positions != null) return;
     _locationSession = Object();
-    final usb = _usbSource;
-    if (usb != null) {
-      final reader = UsbGnssReader();
-      _usbReader = reader;
-      _usbEvents = UsbSerial.usbEventStream?.listen((event) {
-        if (event.event == UsbEvent.ACTION_USB_DETACHED &&
-            event.device?.deviceName == usb.$1.deviceName) {
-          _usbFailed(reader, 'El receptor GPS USB se desconectó.');
-        }
-      });
-      unawaited(
-        reader
-            .start(
-              usb.$1,
-              usb.$2,
-              _onPosition,
-              () => _usbFailed(reader, 'Se perdió la señal del puerto USB.'),
-            )
-            .catchError((Object error) {
-              _usbFailed(
-                reader,
-                error is StateError
-                    ? error.message
-                    : 'No se pudo abrir el GPS USB.',
-              );
-            }),
-      );
-      return;
-    }
     final obd = context.read<ObdProvider>();
     _obd = obd;
     _positions = obd.gpsPositions.listen(_onPosition);
@@ -361,97 +348,9 @@ class _RoadMapState extends State<_RoadMap> with WidgetsBindingObserver {
     );
   }
 
-  void _usbFailed(UsbGnssReader reader, String message) {
-    if (!mounted || !identical(_usbReader, reader)) return;
-    _stop();
-    setState(() {
-      _enabled = false;
-      _sourceError = message;
-    });
-  }
-
-  Future<void> _selectUsb() async {
-    try {
-      final devices = await UsbSerial.listDevices();
-      if (!mounted) return;
-      if (devices.isEmpty) {
-        setState(() => _sourceError = 'Conecta un receptor GPS NMEA por USB.');
-        return;
-      }
-      UsbDevice device = devices.first;
-      var baud = 9600;
-      final selection = await showDialog<(UsbDevice, int)>(
-        context: context,
-        builder: (context) => StatefulBuilder(
-          builder: (context, update) => AlertDialog(
-            title: const Text('GPS USB'),
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                DropdownButton<UsbDevice>(
-                  isExpanded: true,
-                  value: device,
-                  items: devices
-                      .map(
-                        (value) => DropdownMenuItem(
-                          value: value,
-                          child: Text(
-                            value.productName ?? value.deviceName,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      )
-                      .toList(),
-                  onChanged: (value) {
-                    if (value != null) update(() => device = value);
-                  },
-                ),
-                DropdownButton<int>(
-                  value: baud,
-                  items: [4800, 9600, 38400, 115200]
-                      .map(
-                        (value) => DropdownMenuItem(
-                          value: value,
-                          child: Text('$value baudios'),
-                        ),
-                      )
-                      .toList(),
-                  onChanged: (value) {
-                    if (value != null) update(() => baud = value);
-                  },
-                ),
-              ],
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(context),
-                child: const Text('Cancelar'),
-              ),
-              FilledButton(
-                onPressed: () => Navigator.pop(context, (device, baud)),
-                child: const Text('Conectar'),
-              ),
-            ],
-          ),
-        ),
-      );
-      if (!mounted || selection == null) return;
-      _stop();
-      setState(() {
-        _usbSource = selection;
-        _sourceError = null;
-        _enabled = true;
-      });
-      _updateActivity();
-    } catch (_) {
-      if (mounted)
-        setState(() => _sourceError = 'No se pudo consultar el puerto USB.');
-    }
-  }
-
   void _onPosition(Position position) {
     if (!mounted ||
-        (_positions == null && _usbReader == null) ||
+        _positions == null ||
         !position.latitude.isFinite ||
         position.latitude.abs() > 90 ||
         !position.longitude.isFinite ||
@@ -463,10 +362,6 @@ class _RoadMapState extends State<_RoadMap> with WidgetsBindingObserver {
   }
 
   void _stop() {
-    unawaited(_usbEvents?.cancel());
-    _usbEvents = null;
-    unawaited(_usbReader?.close());
-    _usbReader = null;
     unawaited(_positions?.cancel());
     _positions = null;
     _obd?.releaseVisualLocation();
@@ -483,20 +378,26 @@ class _RoadMapState extends State<_RoadMap> with WidgetsBindingObserver {
   }
 
   @override
-  Widget build(BuildContext context) => OfflineNavigator(
-    position: _position,
-    sourceError: _sourceError,
-    enabled: _enabled,
-    onGps: () {
-      if (_enabled && _usbSource == null && _positions != null) return;
-      _stop();
-      setState(() {
-        _enabled = true;
-        _usbSource = null;
-        _sourceError = null;
-      });
-      _updateActivity();
-    },
-    onUsb: _selectUsb,
-  );
+  Widget build(BuildContext context) {
+    final fix = context.select<ObdProvider, (bool, bool)>(
+      (o) => (o.isGpsMode, o.gpsFixAvailable),
+    );
+    final fresh = !fix.$1 || fix.$2;
+    return OfflineNavigator(
+      accent: context.watch<DashSettingsProvider>().accentColor,
+      position: _position,
+      sourceError:
+          _sourceError ?? (!fresh ? 'Buscando señal GPS fiable…' : null),
+      positionFresh: fresh,
+      enabled: _enabled,
+      onGps: () {
+        _stop();
+        setState(() {
+          _enabled = true;
+          _sourceError = null;
+        });
+        _updateActivity();
+      },
+    );
+  }
 }

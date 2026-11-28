@@ -1,7 +1,9 @@
+import 'telemetry_presentation.dart';
+import 'dashboard_background.dart';
+import 'dashboard_safety.dart';
 import 'dart:math' as math;
 import 'dart:ui' show FontFeature;
 import 'package:flutter/material.dart';
-import 'dashboard_brand_mark.dart';
 import 'dashboard_vehicle.dart';
 import 'display_units.dart';
 import 'music_hub.dart';
@@ -34,9 +36,9 @@ class SportsCluster extends StatelessWidget {
   final int? fuelLevel;
   final VoidCallback? onGarage;
   final bool registerTutorialTargets;
-  Color get color => red ? const Color(0xFFFF293F) : accent;
+  Color get color => accent;
   @override
-  Widget build(BuildContext context) => ColoredBox(
+  Widget build(BuildContext context) => DashboardCanvas(
     color: const Color(0xFF030A10),
     child: Center(
       child: FittedBox(
@@ -52,36 +54,7 @@ class SportsCluster extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      const DashboardBrandMark(width: 65),
-                      const SizedBox(width: 20),
-                      Expanded(
-                        child: Align(
-                          alignment: Alignment.center,
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 24,
-                              vertical: 7,
-                            ),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(24),
-                              border: Border.all(
-                                color: color.withValues(alpha: .45),
-                              ),
-                            ),
-                            child: Text(
-                              sourceLabel ??
-                                  (engineAvailable ? 'OBD II' : 'GPS · LOCAL'),
-                              style: const TextStyle(
-                                fontWeight: FontWeight.w700,
-                                fontSize: 13,
-                                color: Colors.white,
-                                letterSpacing: 1,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 20),
+                      const Spacer(),
                       const DashboardClock(
                         style: TextStyle(
                           fontFamily: 'Inter',
@@ -101,7 +74,11 @@ class SportsCluster extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 6),
-                  Expanded(child: red ? _redInstruments() : _blueInstruments()),
+                  Expanded(
+                    child: red
+                        ? _redInstruments(context)
+                        : _blueInstruments(context),
+                  ),
                   const SizedBox(height: 8),
                   Container(
                     padding: const EdgeInsets.symmetric(
@@ -116,12 +93,15 @@ class SportsCluster extends StatelessWidget {
                     child: Row(
                       children: [
                         Expanded(
-                          child: _metric(
-                            Icons.thermostat_outlined,
-                            'TEMP. MOTOR',
-                            engineAvailable ? '$temperature' : '—',
-                            tempUnit,
-                            temperature / (tempUnit == '°F' ? 260 : 130),
+                          child: WarningReading(
+                            temperature: true,
+                            child: _metric(
+                              Icons.thermostat_outlined,
+                              'TEMP. MOTOR',
+                              engineAvailable ? '$temperature' : '—',
+                              tempUnit,
+                              temperature / (tempUnit == '°F' ? 260 : 130),
+                            ),
                           ),
                         ),
                         const SizedBox(width: 28),
@@ -157,7 +137,7 @@ class SportsCluster extends StatelessWidget {
       ),
     ),
   );
-  Widget _blueInstruments() => Row(
+  Widget _blueInstruments(BuildContext context) => Row(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       Expanded(
@@ -181,19 +161,21 @@ class SportsCluster extends StatelessWidget {
           ],
         ),
       ),
-      Expanded(
-        flex: 4,
-        child: _dial(engineAvailable ? rpm / 1000 : 0, 8, false),
-      ),
+      if (TelemetryPresentation.showRpm(context))
+        Expanded(
+          flex: 4,
+          child: _dial(engineAvailable ? rpm / 1000 : 0, 8, false),
+        ),
     ],
   );
-  Widget _redInstruments() => Row(
+  Widget _redInstruments(BuildContext context) => Row(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      Expanded(
-        flex: 35,
-        child: _dial(engineAvailable ? rpm / 1000 : 0, 8, false),
-      ),
+      if (TelemetryPresentation.showRpm(context))
+        Expanded(
+          flex: 35,
+          child: _dial(engineAvailable ? rpm / 1000 : 0, 8, false),
+        ),
       Expanded(
         flex: 40,
         child: _dial(speed.toDouble(), speedUnit == 'MPH' ? 160 : 240, true),
@@ -211,63 +193,67 @@ class SportsCluster extends StatelessWidget {
       ),
     ],
   );
-  Widget _dial(double value, double maximum, bool isSpeed) => Stack(
-    fit: StackFit.expand,
-    children: [
-      RepaintBoundary(
-        child: CustomPaint(painter: _SportsScale(color, maximum, isSpeed)),
-      ),
-      RepaintBoundary(
-        child: reduceMotion
-            ? CustomPaint(
-                painter: _SportsNeedle(color, (value / maximum).clamp(0, 1)),
-              )
-            : TweenAnimationBuilder<double>(
-                tween: Tween(end: (value / maximum).clamp(0.0, 1.0)),
-                duration: const Duration(milliseconds: 130),
-                curve: Curves.easeOutCubic,
-                builder: (context, p, _) =>
-                    CustomPaint(painter: _SportsNeedle(color, p)),
-              ),
-      ),
-      Align(
-        alignment: const Alignment(0, .25),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              key: isSpeed && registerTutorialTargets
-                  ? TutorialKeys.speedGaugeKey
-                  : null,
-              isSpeed
-                  ? '$speed'
-                  : engineAvailable
-                  ? (rpm / 1000).toStringAsFixed(1)
-                  : '—',
-              style: TextStyle(
-                fontFamily: 'Inter',
-                color: const Color(0xFFF1F7FC),
-                fontSize: isSpeed ? 69 : 38,
-                height: 1.02,
-                fontWeight: FontWeight.w800,
-                fontStyle: FontStyle.italic,
-                fontFeatures: const [FontFeature.tabularFigures()],
-              ),
-            ),
-            const SizedBox(height: 8),
-            Text(
-              isSpeed ? speedUnit : 'RPM ×1000',
-              style: TextStyle(
-                fontFamily: 'Inter',
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
-                color: color,
-              ),
-            ),
-          ],
+  Widget _dial(double value, double maximum, bool isSpeed) => Builder(
+    builder: (context) => Stack(
+      fit: StackFit.expand,
+      children: [
+        RepaintBoundary(
+          child: CustomPaint(painter: _SportsScale(color, maximum, isSpeed)),
         ),
-      ),
-    ],
+        RepaintBoundary(
+          child: reduceMotion
+              ? CustomPaint(
+                  painter: _SportsNeedle(color, (value / maximum).clamp(0, 1)),
+                )
+              : TweenAnimationBuilder<double>(
+                  tween: Tween(end: (value / maximum).clamp(0.0, 1.0)),
+                  duration: const Duration(milliseconds: 130),
+                  curve: Curves.easeOutCubic,
+                  builder: (context, p, _) =>
+                      CustomPaint(painter: _SportsNeedle(color, p)),
+                ),
+        ),
+        Align(
+          alignment: const Alignment(0, .25),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              WarningReading(
+                child: Text(
+                  key: isSpeed && registerTutorialTargets
+                      ? TutorialKeys.speedGaugeKey
+                      : null,
+                  isSpeed
+                      ? TelemetryPresentation.speedLabel(context, speed)
+                      : engineAvailable
+                      ? (rpm / 1000).toStringAsFixed(1)
+                      : '—',
+                  style: TextStyle(
+                    fontFamily: 'Inter',
+                    color: const Color(0xFFF1F7FC),
+                    fontSize: isSpeed ? 82 : 51,
+                    height: 1.02,
+                    fontWeight: FontWeight.w800,
+                    fontStyle: FontStyle.italic,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                isSpeed ? speedUnit : 'RPM ×1000',
+                style: TextStyle(
+                  fontFamily: 'Inter',
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
+                  color: color,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
   );
   Widget _metric(
     IconData icon,
@@ -294,7 +280,7 @@ class SportsCluster extends StatelessWidget {
             Text(
               label,
               style: const TextStyle(
-                fontSize: 10,
+                fontSize: 15,
                 color: Color(0xFF9EB7C6),
                 fontWeight: FontWeight.w700,
               ),
@@ -308,7 +294,7 @@ class SportsCluster extends StatelessWidget {
                   value,
                   style: const TextStyle(
                     fontFamily: 'Inter',
-                    fontSize: 27,
+                    fontSize: 36,
                     color: Color(0xFFF1F7FC),
                     height: 1.1,
                     fontWeight: FontWeight.w700,
@@ -318,7 +304,7 @@ class SportsCluster extends StatelessWidget {
                 const SizedBox(width: 6),
                 Text(
                   unit,
-                  style: const TextStyle(fontSize: 13, color: Colors.white60),
+                  style: const TextStyle(fontSize: 17, color: Colors.white60),
                 ),
               ],
             ),

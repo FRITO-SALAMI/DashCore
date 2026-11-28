@@ -25,7 +25,9 @@ class MainActivity: FlutterActivity() {
     private var screenOffReceiver: BroadcastReceiver? = null
     private var accReceiver: BroadcastReceiver? = null
     private var alertPlayer: MediaPlayer? = null
+    private var dashMixBridge: DashMixBridge? = null
     private var ignitionPlayer: MediaPlayer? = null
+    private var offlineMaps: OfflineMapDatabase? = null
 
     override fun onResume() {
         super.onResume()
@@ -44,7 +46,9 @@ class MainActivity: FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        offlineMaps = OfflineMapDatabase(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
         LocalVehicleArt.register(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
+        dashMixBridge = DashMixBridge(applicationContext, flutterEngine.dartExecutor.binaryMessenger)
 
         // Launcher channel
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL).setMethodCallHandler { call, result ->
@@ -359,6 +363,10 @@ class MainActivity: FlutterActivity() {
     }
 
     override fun onDestroy() {
+        offlineMaps?.dispose()
+        offlineMaps = null
+        dashMixBridge?.close()
+        dashMixBridge = null
         ignitionPlayer?.release()
         ignitionPlayer = null
         alertPlayer?.release()

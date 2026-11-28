@@ -1,3 +1,5 @@
+import '../widget/telemetry_presentation.dart';
+import '../widget/dashboard_safety.dart';
 import '../widget/display_units.dart';
 import 'dart:async';
 import '../widget/dashboard_limit_alerts.dart';
@@ -52,15 +54,20 @@ class _HomeScreenState extends State<HomeScreen> {
   ObdProvider? _obdProvider;
   ObdData _renderedData = const ObdData();
   Timer? _telemetryFrameTimer;
-  (bool, bool, bool, ObdConnectionState)? _renderedMode;
+  (bool, bool, bool, ObdConnectionState, bool)? _renderedMode;
   bool _dashboardIsVisible = true;
   bool _foreground = true;
   late final AppLifecycleListener _lifecycle;
 
   bool get _rendersDashboard => _dashboardIsVisible && _foreground;
 
-  (bool, bool, bool, ObdConnectionState) _modeOf(ObdProvider obd) =>
-      (obd.isRealMode, obd.isGpsMode, obd.isDemoMode, obd.state);
+  (bool, bool, bool, ObdConnectionState, bool) _modeOf(ObdProvider obd) => (
+    obd.isRealMode,
+    obd.isGpsMode,
+    obd.isDemoMode,
+    obd.state,
+    obd.gpsFixAvailable,
+  );
 
   @override
   void initState() {
@@ -176,7 +183,20 @@ class _HomeScreenState extends State<HomeScreen> {
                     padding: const EdgeInsets.all(12),
                     child: KeyedSubtree(
                       key: ValueKey<DashboardStyle>(settings.selectedStyle),
-                      child: _buildSelectedDashboard(settings, _renderedData),
+                      child: DashboardSafetyScope(
+                        data: _renderedData,
+                        settings: settings,
+                        child: TelemetryPresentation(
+                          gpsMode: _obdProvider?.isGpsMode ?? false,
+                          speedAvailable:
+                              _obdProvider?.isGpsMode != true ||
+                              _obdProvider?.gpsFixAvailable == true,
+                          child: _buildSelectedDashboard(
+                            settings,
+                            _renderedData,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -199,7 +219,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
 
-            ...settings.customGauges.map((config) {
+            ...settings.customGauges.where((config)=>_obdProvider?.isGpsMode!=true || !config.type.toLowerCase().contains('rpm')).map((config) {
               final isEditing = _editingGaugeId == config.id;
               return Positioned(
                 left: config.position.dx,
@@ -570,10 +590,9 @@ class _HomeScreenState extends State<HomeScreen> {
         },
         engineAvailable:
             obd.isDemoMode ||
-            obd.isGpsMode ||
             (obd.isRealMode && obd.state == ObdConnectionState.ready),
         sourceLabel: obd.isGpsMode
-            ? 'GPS + SIMULACIÓN'
+            ? 'GPS'
             : obd.isDemoMode
             ? 'DEMO'
             : obd.isRealMode
@@ -609,10 +628,9 @@ class _HomeScreenState extends State<HomeScreen> {
           settings: settings,
           engineAvailable:
               obd.isDemoMode ||
-              obd.isGpsMode ||
               (obd.isRealMode && obd.state == ObdConnectionState.ready),
           sourceLabel: obd.isGpsMode
-              ? 'GPS + SIMULACIÓN'
+              ? 'GPS'
               : obd.isDemoMode
               ? 'DEMO'
               : obd.isRealMode && obd.state == ObdConnectionState.ready
@@ -631,7 +649,7 @@ class _HomeScreenState extends State<HomeScreen> {
           data: rawData,
           settings: settings,
           sourceLabel: obd.isGpsMode
-              ? 'GPS + SIMULACIÓN'
+              ? 'GPS'
               : obd.isDemoMode
               ? 'DEMO'
               : obd.isRealMode

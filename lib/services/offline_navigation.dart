@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'offline_map_packs.dart';
 
 double localMeters(num a, num b, num c, num d) {
   final y = (a - c) * 111320;
@@ -11,14 +12,47 @@ double localMeters(num a, num b, num c, num d) {
 }
 
 class OfflineMapData {
-  OfflineMapData(this.raw);
+  OfflineMapData(this.raw, {this.databasePath, this.metadata = const {}});
   final Map<String, dynamic> raw;
+  final String? databasePath;
+  final Map<String, dynamic> metadata;
+  List<dynamic> get center => metadata['center'] ?? const [18.4861, -69.9312];
+  String get regionName => metadata['name'] ?? 'Santo Domingo';
   List<dynamic> get nodes => raw['nodes'];
   List<dynamic> get roads => raw['roads'];
   List<dynamic> get places => raw['places'];
-  bool contains(double lat, double lon) =>
-      lat >= 18.39 && lat <= 18.62 && lon >= -70.08 && lon <= -69.76;
-  static Future<OfflineMapData> load() async {
+  bool contains(double lat, double lon) {
+    final b = metadata['bounds'] ?? const [18.39, -70.08, 18.62, -69.76];
+    return lat >= b[0] && lat <= b[2] && lon >= b[1] && lon <= b[3];
+  }
+
+  static Future<OfflineMapData> load({
+    double? latitude,
+    double? longitude,
+    double span = 1700,
+  }) async {
+    final packs = OfflineMapPacks.instance;
+    if(Platform.isAndroid) await packs.initialize();
+    final path = Platform.isAndroid ? packs.activePath : null;
+    if (path != null) {
+      final metadata = Map<String, dynamic>.from(
+        await OfflineMapPacks.channel.invokeMethod<Map>('metadata', {
+              'path': path,
+            }) ??
+            {},
+      );
+      final center = metadata['center'] as List;
+      final data = OfflineMapData(
+        {'nodes': [], 'roads': [], 'places': []},
+        databasePath: path,
+        metadata: metadata,
+      );
+      return data.viewport(
+        latitude ?? (center[0] as num).toDouble(),
+        longitude ?? (center[1] as num).toDouble(),
+        span,
+      );
+    }
     final bytes = await rootBundle.load('assets/maps/santo_domingo.json.gz');
     final data = await compute(
       _decodeMap,
@@ -27,20 +61,101 @@ class OfflineMapData {
     return OfflineMapData(data);
   }
 
+  Future<OfflineMapData> viewport(double lat, double lon, double span) async {
+    if (databasePath == null) return this;
+    final raw = Map<String, dynamic>.from(
+      await OfflineMapPacks.channel.invokeMethod<Map>('viewport', {
+            'path': databasePath,
+            'lat': lat,
+            'lon': lon,
+            'span': span * 1.6,
+          }) ??
+          {},
+    );
+    return OfflineMapData(
+      _indexMap(raw),
+      databasePath: databasePath,
+      metadata: metadata,
+    );
+  }
+
+  Future<List<List<dynamic>>> searchAsync(String text) async {
+    if (text.trim().length < 3) return [];
+    if (databasePath == null) return search(text);
+    final matches = await OfflineMapPacks.channel.invokeMethod<List>('search', {
+      'path': databasePath,
+      'query': text,
+    });
+    return (matches ?? []).map((p) => List<dynamic>.from(p)).toList();
+  }
+
+  Future<List<List<double>>> plan(
+    double lat,
+    double lon,
+    List<dynamic> target,
+  ) async {
+    if (databasePath == null) {
+      final ids = await route(lat, lon, target);
+      return ids
+          .map(
+            (i) =>
+                (nodes[i] as List).map((v) => (v as num).toDouble()).toList(),
+          )
+          .toList();
+    }
+    final points = await OfflineMapPacks.channel.invokeMethod<List>('route', {
+      'path': databasePath,
+      'start': [lat, lon],
+      'target': [(target[1] as num).toDouble(), (target[2] as num).toDouble()],
+    });
+    return (points ?? [])
+        .map((p) => (p as List).map((v) => (v as num).toDouble()).toList())
+        .toList();
+  }
+
+  Iterable<int> visibleRoads(
+    double south,
+    double west,
+    double north,
+    double east,
+  ) sync* {
+    final grid = raw['roadGrid'] as Map<String, dynamic>?;
+    if (grid == null) {
+      yield* Iterable<int>.generate(roads.length);
+      return;
+    }
+    final found = <int>{};
+    for (var y = (south * 100).floor(); y <= (north * 100).floor(); y++) {
+      for (var x = (west * 100).floor(); x <= (east * 100).floor(); x++) {
+        for (final i in (grid['$y:$x'] as List?) ?? const []) {
+          if (found.add(i as int)) yield i;
+        }
+      }
+    }
+  }
+
   List<List<dynamic>> search(String text) {
     final query = _normalize(text);
     if (query.length < 3) return [];
     final words = query.split(' ').where((s) => s.isNotEmpty);
-    return places
-        .where((p) => words.every((w) => _normalize(p[0]).contains(w)))
-        .take(25)
-        .map((p) => List<dynamic>.from(p))
-        .toList();
+    final normalized = raw['placeIndex'] as List?;
+    final matches = <List<dynamic>>[];
+    for (var i = 0; i < places.length; i++) {
+      final name = normalized?[i] as String? ?? _normalize(places[i][0]);
+      if (words.every((w) => name.contains(w)))
+        matches.add(List<dynamic>.from(places[i]));
+      if (matches.length == 25) break;
+    }
+    return matches;
   }
 
   Future<List<int>> route(double lat, double lon, List<dynamic> target) =>
       compute(_route, {
-        'map': raw,
+        'map': {
+          'nodes': nodes,
+          'roads': roads,
+          'restrictions': raw['restrictions'] ?? const [],
+        },
         'start': [lat, lon],
         'target': [target[1], target[2]],
       });
@@ -60,6 +175,10 @@ String _normalize(String value) {
 Map<String, dynamic> _decodeMap(Uint8List bytes) {
   final data =
       jsonDecode(utf8.decode(gzip.decode(bytes))) as Map<String, dynamic>;
+  return _indexMap(data);
+}
+
+Map<String, dynamic> _indexMap(Map<String, dynamic> data) {
   final nodes = data['nodes'] as List;
   data['roadBounds'] = (data['roads'] as List).map((road) {
     double south = 90, west = 180, north = -90, east = -180;
@@ -72,6 +191,20 @@ Map<String, dynamic> _decodeMap(Uint8List bytes) {
     }
     return [south, west, north, east];
   }).toList();
+  final grid = <String, List<int>>{};
+  final bounds = data['roadBounds'] as List;
+  for (var i = 0; i < bounds.length; i++) {
+    final b = bounds[i];
+    for (var y = (b[0] * 100).floor(); y <= (b[2] * 100).floor(); y++) {
+      for (var x = (b[1] * 100).floor(); x <= (b[3] * 100).floor(); x++) {
+        (grid['$y:$x'] ??= []).add(i);
+      }
+    }
+  }
+  data['roadGrid'] = grid;
+  data['placeIndex'] = (data['places'] as List)
+      .map((p) => _normalize(p[0]))
+      .toList();
   return data;
 }
 

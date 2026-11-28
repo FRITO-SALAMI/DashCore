@@ -51,7 +51,16 @@ void main() {
         isTrue,
       );
       expect(find.text('GARAJE'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Encender luces'),
+        180,
+        scrollable: find.byType(Scrollable).last,
+      );
       expect(find.text('Encender luces'), findsOneWidget);
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 250)),
+      );
+      await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
       await tester.runAsync(() async {
         final image =

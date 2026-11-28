@@ -52,11 +52,33 @@ enum DashboardStyle {
   roadAtlas,
 }
 
+// Keep enum positions stable for existing installations; retire only the catalog.
+const retiredDashboardStyles = {
+  DashboardStyle.apexGt,
+  DashboardStyle.carbonPulse,
+  DashboardStyle.freeDashboard,
+  DashboardStyle.racing,
+  DashboardStyle.vehicle3D,
+  DashboardStyle.purpleMaps,
+  DashboardStyle.racingHud,
+  DashboardStyle.hellishRed,
+  DashboardStyle.raceCluster,
+  DashboardStyle.dashcore,
+  DashboardStyle.teslaRoad,
+  DashboardStyle.teslaModel,
+};
+DashboardStyle canonicalDashboardStyle(DashboardStyle style) => switch (style) {
+  DashboardStyle.purpleMaps => DashboardStyle.roadAtlas,
+  DashboardStyle.vehicle3D ||
+  DashboardStyle.freeDashboard => DashboardStyle.nightDrive,
+  DashboardStyle.hellishRed => DashboardStyle.glowRed,
+  DashboardStyle.teslaRoad ||
+  DashboardStyle.teslaModel => DashboardStyle.teslaStyle,
+  _ => retiredDashboardStyles.contains(style) ? DashboardStyle.sporty : style,
+};
 const builtInDashboardStyles = {
   DashboardStyle.sporty,
   DashboardStyle.nightDrive,
-  DashboardStyle.apexGt,
-  DashboardStyle.carbonPulse,
   DashboardStyle.roadAtlas,
 };
 
@@ -202,6 +224,31 @@ class DashSettingsProvider extends ChangeNotifier {
 
   String _modelPath = '';
   String _vehicleColorHex = '#FFFFFF';
+  bool? _vehicleLightsOverride;
+  Color _vehicleHeadlightColor = const Color(0xFFDAF1FF);
+  Color _vehicleTaillightColor = const Color(0xFFFF3028);
+  bool? get vehicleLightsOverride => _vehicleLightsOverride;
+  Color get vehicleHeadlightColor => _vehicleHeadlightColor;
+  Color get vehicleTaillightColor => _vehicleTaillightColor;
+  void setVehicleLightsOverride(bool? value) {
+    _vehicleLightsOverride = value;
+    notifyListeners();
+  }
+
+  Future<void> setVehicleLampColor(Color color, {bool rear = false}) async {
+    if (rear) {
+      _vehicleTaillightColor = color;
+    } else {
+      _vehicleHeadlightColor = color;
+    }
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(
+      rear ? 'vehicle_tail_color' : 'vehicle_head_color',
+      color.toARGB32(),
+    );
+  }
+
   int _vehicleLightsOn = 19 * 60;
   int _vehicleLightsOff = 7 * 60;
   bool _useVehicle3d = false;
@@ -387,7 +434,7 @@ class DashSettingsProvider extends ChangeNotifier {
   // GETTERS
   // ============================================================
 
-  DashboardStyle get selectedStyle => _selectedStyle;
+  DashboardStyle get selectedStyle => canonicalDashboardStyle(_selectedStyle);
   bool get roadAtlasVehicleOnRight => _roadAtlasVehicleOnRight;
 
   void flipRoadAtlasPanels() {
@@ -396,7 +443,8 @@ class DashSettingsProvider extends ChangeNotifier {
     _saveLocalSettings();
   }
 
-  Set<DashboardStyle> get downloadedStyles => _downloadedStyles;
+  Set<DashboardStyle> get downloadedStyles =>
+      _downloadedStyles.map(canonicalDashboardStyle).toSet();
 
   Color get accentColor => _accentColor;
 
@@ -952,7 +1000,9 @@ class DashSettingsProvider extends ChangeNotifier {
         prefs.getInt('selected_style_idx') ?? DashboardStyle.nightDrive.index;
 
     if (styleIndex >= 0 && styleIndex < DashboardStyle.values.length) {
-      _selectedStyle = DashboardStyle.values[styleIndex];
+      _selectedStyle = canonicalDashboardStyle(
+        DashboardStyle.values[styleIndex],
+      );
     }
 
     final downloadedList = prefs.getStringList('downloaded_styles');
@@ -965,6 +1015,7 @@ class DashSettingsProvider extends ChangeNotifier {
               orElse: () => DashboardStyle.sporty,
             ),
           )
+          .map(canonicalDashboardStyle)
           .toSet();
 
       _downloadedStyles.addAll(builtInDashboardStyles);
@@ -1029,6 +1080,12 @@ class DashSettingsProvider extends ChangeNotifier {
         modelPath: '',
       );
     }
+    _vehicleHeadlightColor = Color(
+      prefs.getInt('vehicle_head_color') ?? 0xFFDAF1FF,
+    );
+    _vehicleTaillightColor = Color(
+      prefs.getInt('vehicle_tail_color') ?? 0xFFFF3028,
+    );
     _vehicleLightsOn = prefs.getInt('vehicle_lights_on') ?? 19 * 60;
     _vehicleLightsOff = prefs.getInt('vehicle_lights_off') ?? 7 * 60;
     _useVehicle3d = prefs.getBool('use_vehicle_3d') ?? false;
@@ -1480,6 +1537,9 @@ class DashSettingsProvider extends ChangeNotifier {
     _isAssetBackground = true;
     _modelPath = '';
     _vehicleColorHex = '#FFFFFF';
+    _vehicleLightsOverride = null;
+    _vehicleHeadlightColor = const Color(0xFFDAF1FF);
+    _vehicleTaillightColor = const Color(0xFFFF3028);
     _isNoObdMode = _highPerformanceMode = _isCloneMode = false;
     _isAdvancedObdMode = _isPowerSavingMode = _keepAppActive = false;
     _use24HourFormat = true;
@@ -1986,6 +2046,7 @@ class DashSettingsProvider extends ChangeNotifier {
   // ============================================================
 
   void downloadStyle(DashboardStyle style) {
+    style = canonicalDashboardStyle(style);
     _downloadedStyles.add(style);
 
     notifyListeners();
@@ -1993,50 +2054,12 @@ class DashSettingsProvider extends ChangeNotifier {
   }
 
   void setStyle(DashboardStyle style) {
-    if (!_downloadedStyles.contains(style)) {
+    style = canonicalDashboardStyle(style);
+    if (!downloadedStyles.contains(style)) {
       return;
     }
 
     _selectedStyle = style;
-
-    if (style == DashboardStyle.sporty) {
-      final vehicleBackground = _selectedVehicle?.backgroundImage;
-      if (vehicleBackground != null && vehicleBackground.isNotEmpty) {
-        _backgroundImage = vehicleBackground;
-        _isAssetBackground = vehicleBackground.startsWith('assets/');
-      }
-    } else if (style != DashboardStyle.orbitWorld &&
-        style != DashboardStyle.hellishRed &&
-        style != DashboardStyle.dashcorevideo &&
-        style != DashboardStyle.mp4Player) {
-      setCarbonBackground();
-    }
-
-    if (style == DashboardStyle.orbitWorld) {
-      // Orbit has a lightweight procedural sky immediately.
-      // Procedural background is now the primary choice for ORBIT.
-      _backgroundImage = 'ORBIT_LIVING_STARS';
-      _isAssetBackground = false;
-      // unawaited(setStarsBackground()); // Removed per user request to use dynamic background
-    }
-
-    if (style == DashboardStyle.hellishRed) {
-      _backgroundImage = 'DARK_TENUE';
-      _isAssetBackground = false;
-    }
-
-    if (style != DashboardStyle.gifSpeedo &&
-        _backgroundImage != null &&
-        _backgroundImage!.contains('gifstore')) {
-      _backgroundImage = _selectedVehicle?.backgroundImage;
-
-      _isAssetBackground = _backgroundImage?.startsWith('assets/') ?? true;
-
-      if (_backgroundImage == null) {
-        _backgroundImage = 'assets/images/png/car1.png';
-        _isAssetBackground = true;
-      }
-    }
 
     notifyListeners();
     _saveLocalSettings();

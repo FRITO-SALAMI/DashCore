@@ -8,7 +8,6 @@ import '../../providers/dash_settings_provider.dart';
 import '../dashboard_background.dart';
 import '../tutorial/tutorial_keys.dart';
 import '../dashboard_vehicle.dart';
-import '../dashboard_brand_mark.dart';
 
 class VelocityDashboard extends StatelessWidget {
   const VelocityDashboard({
@@ -137,7 +136,6 @@ class VelocityDashboard extends StatelessWidget {
                           children: [
                             Container(width: 3, height: 26, color: accent),
                             const SizedBox(width: 13),
-                            const DashboardBrandMark(width: 44),
                             const Spacer(),
                             Flexible(
                               child: Text(

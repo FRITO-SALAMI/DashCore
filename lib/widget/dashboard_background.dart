@@ -1,8 +1,51 @@
 import 'dart:io';
+import 'dart:async';
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/dash_settings_provider.dart';
+
+/// One background per dashboard. Inner legacy faces cannot cover or duplicate it.
+class DashboardCanvas extends StatelessWidget {
+  const DashboardCanvas({super.key, required this.color, required this.child});
+  final Color color;
+  final Widget child;
+  @override
+  Widget build(BuildContext context) {
+    final settings = context.watch<DashSettingsProvider?>();
+    return ColoredBox(
+      color: color,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          DashboardBackground(
+            backgroundImage: settings?.backgroundImage,
+            isAssetBackground: settings?.backgroundImage == null
+                ? true
+                : settings!.isAssetBackground,
+            opacity: .38,
+          ),
+          _BackgroundOwner(
+            child: DefaultTextStyle.merge(
+              style: const TextStyle(
+                fontFamily: 'Inter',
+                decoration: TextDecoration.none,
+              ),
+              child: child,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BackgroundOwner extends InheritedWidget {
+  const _BackgroundOwner({required super.child});
+  @override
+  bool updateShouldNotify(_BackgroundOwner oldWidget) => false;
+}
 
 class DashboardBackground extends StatelessWidget {
   final String? backgroundImage;
@@ -18,6 +61,8 @@ class DashboardBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (context.dependOnInheritedWidgetOfExactType<_BackgroundOwner>() != null)
+      return const SizedBox.shrink();
     final image = backgroundImage;
 
     if (image == null || image.isEmpty || image == 'COLOR_BLACK') {
@@ -51,9 +96,7 @@ class DashboardBackground extends StatelessWidget {
       return Positioned.fill(
         child: Opacity(
           opacity: opacity.clamp(0.65, 1.0),
-          child: RepaintBoundary(
-            child: CustomPaint(painter: const _LocalStars()),
-          ),
+          child: RepaintBoundary(child: const _StarField()),
         ),
       );
     }
@@ -140,6 +183,26 @@ class _LocalStars extends CustomPainter {
         ).createShader(Offset.zero & size),
     );
     paint.shader = null;
+    final random = math.Random(7341);
+    // A faint dust band with uneven density, then sharp foreground stars.
+    for (var i = 0; i < 540; i++) {
+      final x = random.nextDouble(),
+          spread =
+              (random.nextDouble() +
+                  random.nextDouble() +
+                  random.nextDouble() -
+                  1.5) *
+              .19;
+      final y = .70 - x * .48 + spread;
+      paint.color = const Color(
+        0xFF9FB7D6,
+      ).withValues(alpha: .025 + random.nextDouble() * .09);
+      canvas.drawCircle(
+        Offset(x * size.width, y * size.height),
+        .3 + random.nextDouble() * .5,
+        paint,
+      );
+    }
     for (var i = 0; i < 230; i++) {
       paint.color =
           (i % 12 == 0 ? const Color(0xFFEFD7B5) : const Color(0xFFCFDEF1))
@@ -154,4 +217,120 @@ class _LocalStars extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _LocalStars oldDelegate) => false;
+}
+
+class _StarField extends StatefulWidget {
+  const _StarField();
+  @override
+  State<_StarField> createState() => _StarFieldState();
+}
+
+class _StarFieldState extends State<_StarField> with WidgetsBindingObserver {
+  Timer? timer;
+  final phase = ValueNotifier<double>(-1);
+  final watch = Stopwatch();
+  bool foreground = true;
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _sync();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    foreground = state == AppLifecycleState.resumed;
+    _sync();
+  }
+
+  void _sync() {
+    final settings = context.read<DashSettingsProvider?>();
+    final active =
+        foreground &&
+        TickerMode.of(context) &&
+        !MediaQuery.disableAnimationsOf(context) &&
+        settings?.reduceMotion != true;
+    if (!active) {
+      timer?.cancel();
+      timer = null;
+      watch.stop();
+      phase.value = -1;
+      return;
+    }
+    if (timer != null) return;
+    watch.start();
+    timer = Timer.periodic(
+      Duration(milliseconds: settings?.isLowResourceDevice == true ? 125 : 83),
+      (_) {
+        final seconds = watch.elapsedMilliseconds / 1000;
+        final local = seconds % 17;
+        // The expensive star layer stays cached. Only the occasional trail moves.
+        final next = local < 1.25 ? seconds : -1.0;
+        if (phase.value != next) phase.value = next;
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    timer?.cancel();
+    watch.stop();
+    phase.dispose();
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    context.watch<DashSettingsProvider?>();
+    _sync();
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        const RepaintBoundary(child: CustomPaint(painter: _LocalStars())),
+        RepaintBoundary(child: CustomPaint(painter: _Meteor(phase))),
+      ],
+    );
+  }
+}
+
+class _Meteor extends CustomPainter {
+  _Meteor(this.phase) : super(repaint: phase);
+  final ValueNotifier<double> phase;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final time = phase.value;
+    if (time < 0) return;
+    final cycle = (time / 17).floor(), t = (time % 17) / 1.25;
+    final start = Offset(
+      size.width * (.1 + (cycle * .239 % .45)),
+      size.height * (.06 + (cycle * .137 % .22)),
+    );
+    final direction = Offset(size.width * .25, size.height * .22);
+    final head = start + direction * t, tail = head - direction * .22;
+    final opacity = math.sin(t * math.pi).clamp(0.0, 1.0);
+    final paint = Paint()
+      ..strokeWidth = 1.3
+      ..strokeCap = StrokeCap.round
+      ..shader = LinearGradient(
+        colors: [
+          Colors.transparent,
+          Color(0xFFCEE8FF).withValues(alpha: opacity),
+        ],
+      ).createShader(Rect.fromPoints(tail, head));
+    canvas.drawLine(tail, head, paint);
+    canvas.drawCircle(
+      head,
+      1,
+      Paint()..color = Colors.white.withValues(alpha: opacity),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_Meteor oldDelegate) => oldDelegate.phase != phase;
 }

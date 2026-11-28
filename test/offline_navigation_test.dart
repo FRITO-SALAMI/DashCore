@@ -86,7 +86,6 @@ void main() {
               ),
               enabled: true,
               onGps: () {},
-              onUsb: () {},
             ),
           ),
         ),
@@ -101,12 +100,12 @@ void main() {
             w.painter.runtimeType.toString() == '_OfflineStreets',
       );
       final before = tester.widget<CustomPaint>(streets).painter!;
-      await tester.tap(find.byTooltip('Orientar mapa según el rumbo GPS'));
+      await tester.tap(find.byTooltip('Fijar norte arriba'));
       await tester.pump();
       final rotated = tester.widget<CustomPaint>(streets).painter!;
       expect(rotated.shouldRepaint(before), isTrue);
-      expect(find.byTooltip('Fijar norte arriba'), findsOneWidget);
-      await tester.tap(find.byTooltip('Fijar norte arriba'));
+      expect(find.byTooltip('Orientar mapa según el rumbo GPS'), findsOneWidget);
+      await tester.tap(find.byTooltip('Orientar mapa según el rumbo GPS'));
       await tester.pump();
       final restored = tester.widget<CustomPaint>(streets).painter!;
       expect(restored.shouldRepaint(rotated), isTrue);
@@ -129,7 +128,6 @@ void main() {
             position: null,
             enabled: false,
             onGps: () {},
-            onUsb: () {},
           ),
         ),
       ),

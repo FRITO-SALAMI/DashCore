@@ -1,3 +1,4 @@
+import '../telemetry_presentation.dart';
 import 'dart:convert';
 import '../display_units.dart';
 import 'dart:async';
@@ -183,7 +184,8 @@ class _OrbitWorldDashboardState extends State<OrbitWorldDashboard>
     _syncLocation();
     final reduce =
         MediaQuery.maybeDisableAnimationsOf(context) == true ||
-        !TickerMode.of(context);
+        !TickerMode.of(context) ||
+        widget.preview;
     if (reduce) {
       _pulseController.stop();
     } else if (!_pulseController.isAnimating) {
@@ -220,7 +222,7 @@ class _OrbitWorldDashboardState extends State<OrbitWorldDashboard>
         settings.speedWarningEnabled &&
         widget.speed >= settings.displaySpeedAlertThreshold;
 
-    return Container(
+    return DashboardCanvas(
       color: const Color(0xFF05000A),
       child: Stack(
         clipBehavior: Clip.none,
@@ -233,25 +235,11 @@ class _OrbitWorldDashboardState extends State<OrbitWorldDashboard>
             ),
           Positioned.fill(
             child: RepaintBoundary(
-              child: AnimatedBuilder(
-                animation: _throttled,
-                builder: (context, _) => CustomPaint(
-                  painter: _LivingStarsPainter(
-                    phase: _throttled.value,
-                    accent: accentColor,
-                    lowResource: lowResource || settings.reduceOrbitMotion,
-                  ),
-                ),
-              ),
-            ),
-          ),
-
-          Positioned.fill(
-            child: RepaintBoundary(
               child: _GlobeWidget(
                 accent: accentColor,
                 lowResource: lowResource,
                 pulse: _throttled,
+                animate: !widget.preview,
                 liveStat: position == null
                     ? widget.liveStat
                     : GlobeLiveStat(
@@ -459,89 +447,6 @@ class _ThrottledListenable extends ChangeNotifier {
   }
 }
 
-class _LivingStarsPainter extends CustomPainter {
-  const _LivingStarsPainter({
-    required this.phase,
-    required this.accent,
-    required this.lowResource,
-  });
-
-  final double phase;
-  final Color accent;
-  final bool lowResource;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint();
-    canvas.drawRect(
-      Offset.zero & size,
-      paint
-        ..shader = const RadialGradient(
-          center: Alignment(-.45, .2),
-          radius: .85,
-          colors: [Color(0x291D4B67), Color(0x130E304C), Colors.transparent],
-          stops: [0, .52, 1],
-        ).createShader(Offset.zero & size),
-    );
-    paint.shader = null;
-    final count = lowResource ? 88 : _stars.length;
-    for (var i = 0; i < count; i++) {
-      final star = _stars[i];
-      final point = Offset(star.x * size.width, star.y * size.height);
-      final bright = i % 17 == 0;
-      final wave = bright
-          ? (.5 + .5 * math.sin(phase * math.pi + star.y * 8))
-          : .5;
-      final color = switch (i % 9) {
-        0 => const Color(0xFFFFDABA),
-        1 => Color.lerp(const Color(0xFFBDE0FF), accent, .2)!,
-        _ => const Color(0xFFE8F1FF),
-      };
-      if (bright) {
-        canvas.drawCircle(
-          point,
-          star.radius * 2.6,
-          paint..color = color.withValues(alpha: .04 + .07 * wave),
-        );
-      }
-      canvas.drawCircle(
-        point,
-        star.radius,
-        paint..color = color.withValues(alpha: star.alpha + .18 * wave),
-      );
-    }
-  }
-
-  static final _stars = _makeStars();
-
-  static List<({double x, double y, double radius, double alpha})>
-  _makeStars() {
-    final random = math.Random(42017);
-    return List.generate(165, (i) {
-      final x = random.nextDouble();
-      final scatter = random.nextDouble();
-      final band = (.59 - .24 * x + (scatter - .5) * .49).clamp(0.0, 1.0);
-      final y = i % 3 == 0 ? band : scatter;
-      final magnitude = random.nextDouble();
-      return (
-        x: x,
-        y: y,
-        radius: i % 17 == 0 ? 1.15 : .32 + magnitude * .55,
-        alpha: .12 + magnitude * .39,
-      );
-    }, growable: false);
-  }
-
-  @override
-  bool shouldRepaint(covariant _LivingStarsPainter oldDelegate) =>
-      oldDelegate.phase != phase ||
-      oldDelegate.accent != accent ||
-      oldDelegate.lowResource != lowResource;
-}
-
-// ============================================================
-// DATOS DEL MAPA (parseo del SVG una sola vez — igual que ORBIT)
-// ============================================================
 class _MapRegion {
   final Path path;
   final double density;
@@ -900,6 +805,7 @@ class _GlobeWidget extends StatefulWidget {
   final _ThrottledListenable pulse;
   final GlobeLiveStat? liveStat;
   final Color landColor;
+  final bool animate;
 
   const _GlobeWidget({
     required this.accent,
@@ -907,6 +813,7 @@ class _GlobeWidget extends StatefulWidget {
     required this.pulse,
     required this.liveStat,
     required this.landColor,
+    this.animate = true,
   });
 
   @override
@@ -929,7 +836,7 @@ class _GlobeWidgetState extends State<_GlobeWidget>
     );
     _rotationPaint = _ThrottledListenable(
       _rotationController,
-      widget.lowResource ? 24 : 40,
+      widget.lowResource ? 12 : 20,
     );
     _loadMap();
   }
@@ -942,7 +849,7 @@ class _GlobeWidgetState extends State<_GlobeWidget>
 
   void _updateRotation() {
     final reduce = MediaQuery.maybeDisableAnimationsOf(context) == true;
-    if (reduce || !TickerMode.of(context)) {
+    if (reduce || !widget.animate || !TickerMode.of(context)) {
       _rotationController.stop();
       if (reduce) {
         _rotationController.value = _dominicanRotation;
@@ -1227,7 +1134,7 @@ class _TempGaugeState extends State<_TempGauge>
                     ),
                   ),
                   Text(
-                    '${widget.temp}',
+                    TelemetryPresentation.showRpm(context) ? '${widget.temp}' : '—',
                     style: TextStyle(
                       color: widget.isWarning ? Colors.redAccent : Colors.white,
                       fontSize: 54,
@@ -1281,7 +1188,7 @@ class _VoltageDisplay extends StatelessWidget {
         Icon(Icons.bolt_rounded, color: color.withOpacity(0.7), size: 24),
         const SizedBox(width: 4),
         Text(
-          voltage.toStringAsFixed(1),
+          TelemetryPresentation.showRpm(context) ? voltage.toStringAsFixed(1) : '—',
           style: const TextStyle(
             color: Colors.white,
             fontSize: 42,
@@ -1398,15 +1305,20 @@ class _NeonSpeedometerState extends State<_NeonSpeedometer>
                 Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      '${widget.speed}',
-                      style: TextStyle(
-                        color: widget.isWarning
-                            ? Colors.redAccent
-                            : Colors.white,
-                        fontSize: widget.isWarning ? 94 : 84,
-                        fontWeight: FontWeight.w900,
-                        height: 1,
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        TelemetryPresentation.speedLabel(context, widget.speed),
+                        maxLines: 1,
+                        softWrap: false,
+                        style: TextStyle(
+                          color: widget.isWarning
+                              ? Colors.redAccent
+                              : Colors.white,
+                          fontSize: widget.isWarning ? 94 : 84,
+                          fontWeight: FontWeight.w900,
+                          height: 1,
+                        ),
                       ),
                     ),
                     SpeedUnitLabel(

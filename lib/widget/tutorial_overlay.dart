@@ -175,8 +175,8 @@ class _TutorialOverlayState extends State<TutorialOverlay>
       case 4:
         title = isSpanish ? 'DESCARGAR UN DISEÑO' : 'DOWNLOAD A DESIGN';
         description = isSpanish
-            ? 'Toca aquí para añadir RACING PRO a tu colección.'
-            : 'Tap here to add RACING PRO to your collection.';
+            ? 'Toca aquí para añadir MODERN EV a tu colección.'
+            : 'Tap here to add MODERN EV to your collection.';
         break;
       case 5:
         title = isSpanish ? 'TU COLECCIÓN' : 'YOUR COLLECTION';

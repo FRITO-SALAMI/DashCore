@@ -1,3 +1,5 @@
+import '../telemetry_presentation.dart';
+import '../dashboard_background.dart';
 import 'dart:async';
 import 'dart:io';
 import 'package:file_picker/file_picker.dart';
@@ -7,7 +9,6 @@ import 'package:provider/provider.dart';
 import 'package:video_player/video_player.dart';
 import '../../models/obd_data.dart';
 import '../../providers/dash_settings_provider.dart';
-import '../dashboard_brand_mark.dart';
 import '../music_hub.dart';
 import '../display_units.dart';
 
@@ -29,7 +30,7 @@ class _PremiumDashboardState extends State<PremiumDashboard> {
   Widget build(BuildContext context) {
     final settings = context.watch<DashSettingsProvider>(),
         accent = settings.accentColor;
-    return ColoredBox(
+    return DashboardCanvas(
       color: const Color(0xFF040B12),
       child: Padding(
         padding: const EdgeInsets.all(12),
@@ -48,10 +49,9 @@ class _PremiumDashboardState extends State<PremiumDashboard> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            const DashboardBrandMark(width: 100),
                             const SizedBox(height: 24),
                             Text(
-                              '${widget.data.speed}',
+                              TelemetryPresentation.speedLabel(context,widget.data.speed),
                               style: const TextStyle(
                                 fontFamily: 'Inter',
                                 fontSize: 72,
@@ -303,17 +303,6 @@ class _LocalRoadVideoState extends State<LocalRoadVideo>
     }
   }
 
-  Future<void> _seek(
-    VideoPlayerController controller,
-    Duration position,
-  ) async {
-    try {
-      await controller.seekTo(position);
-    } catch (_) {
-      /* Ignore a seek completed after leaving the dashboard. */
-    }
-  }
-
   Future<void> _toggleLoop(VideoPlayerController controller) async {
     setState(() => _loop = !_loop);
     try {
@@ -332,8 +321,6 @@ class _LocalRoadVideoState extends State<LocalRoadVideo>
     super.dispose();
   }
 
-  String _time(Duration value) =>
-      '${value.inMinutes}:${(value.inSeconds % 60).toString().padLeft(2, '0')}';
   @override
   Widget build(BuildContext context) {
     final controller = _controller;
@@ -414,10 +401,6 @@ class _LocalRoadVideoState extends State<LocalRoadVideo>
   );
 
   Widget _controls(VideoPlayerController controller, VideoPlayerValue value) {
-    final maximum = value.duration.inMilliseconds.toDouble().clamp(
-      1.0,
-      double.infinity,
-    );
     return Stack(
       children: [
         if (!value.isPlaying)
@@ -456,26 +439,7 @@ class _LocalRoadVideoState extends State<LocalRoadVideo>
                           : Icons.play_arrow_rounded,
                     ),
                   ),
-                  Text(
-                    _time(value.position),
-                    style: const TextStyle(fontSize: 12),
-                  ),
-                  Expanded(
-                    child: Slider(
-                      min: 0,
-                      max: maximum,
-                      value: value.position.inMilliseconds.toDouble().clamp(
-                        0.0,
-                        maximum,
-                      ),
-                      onChanged: (v) =>
-                          _seek(controller, Duration(milliseconds: v.round())),
-                    ),
-                  ),
-                  Text(
-                    _time(value.duration),
-                    style: const TextStyle(fontSize: 12),
-                  ),
+                  const Spacer(),
                   IconButton(
                     tooltip: _loop ? 'Desactivar bucle' : 'Activar bucle',
                     isSelected: _loop,

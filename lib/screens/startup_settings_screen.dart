@@ -196,6 +196,31 @@ class _StartupSettingsScreenState extends State<StartupSettingsScreen> {
                       },
               ),
               const SizedBox(height: 18),
+              if (_config.brand == 'kia' ||
+                  (_config.brand == 'auto' &&
+                      widget.vehicle?.brand.toLowerCase() == 'kia')) ...[
+                DropdownButtonFormField<String>(
+                  initialValue: _config.kiaLogo,
+                  decoration: const InputDecoration(labelText: 'Emblema Kia'),
+                  items: const [
+                    DropdownMenuItem(
+                      value: 'modern',
+                      child: Text('Logo moderno'),
+                    ),
+                    DropdownMenuItem(
+                      value: 'classic',
+                      child: Text('Logo clásico ovalado'),
+                    ),
+                  ],
+                  onChanged: !_custom
+                      ? null
+                      : (value) {
+                          if (value != null)
+                            _change(_config.copyWith(kiaLogo: value));
+                        },
+                ),
+                const SizedBox(height: 18),
+              ],
               Text(
                 _custom
                     ? 'Duración: ${_config.duration.inSeconds} segundos'

@@ -1,0 +1,183 @@
+[
+  {
+    "id": "republica_dominicana",
+    "name": "República Dominicana",
+    "region_type": "country",
+    "bounds": [
+      17.45,
+      -72.03,
+      19.96,
+      -68.2
+    ],
+    "center": [
+      18.4861,
+      -69.9312
+    ],
+    "version": 1,
+    "archive_bytes": 69866298,
+    "installed_bytes": 250683392,
+    "sha256": "3f74e3c12abd5ec86f1933186f06361f150057304def7044f6482b6caa5dd235",
+    "filename": "republica_dominicana-v1.sqlite.gz",
+    "format": "dcmap-sqlite-v1",
+    "download_url": "https://znrxgcfdvsmqkvejyrbo.supabase.co/storage/v1/object/public/maps/republica_dominicana-v1.sqlite.gz.part00",
+    "download_parts": [
+      {
+        "url": "https://znrxgcfdvsmqkvejyrbo.supabase.co/storage/v1/object/public/maps/republica_dominicana-v1.sqlite.gz.part00",
+        "bytes": 8388608
+      },
+      {
+        "url": "https://znrxgcfdvsmqkvejyrbo.supabase.co/storage/v1/object/public/maps/republica_dominicana-v1.sqlite.gz.part01",
+        "bytes": 8388608
+      },
+      {
+        "url": "https://znrxgcfdvsmqkvejyrbo.supabase.co/storage/v1/object/public/maps/republica_dominicana-v1.sqlite.gz.part02",
+        "bytes": 8388608
+      },
+      {
+        "url": "https://znrxgcfdvsmqkvejyrbo.supabase.co/storage/v1/object/public/maps/republica_dominicana-v1.sqlite.gz.part03",
+        "bytes": 8388608
+      },
+      {
+        "url": "https://znrxgcfdvsmqkvejyrbo.supabase.co/storage/v1/object/public/maps/republica_dominicana-v1.sqlite.gz.part04",
+        "bytes": 8388608
+      },
+      {
+        "url": "https://znrxgcfdvsmqkvejyrbo.supabase.co/storage/v1/object/public/maps/republica_dominicana-v1.sqlite.gz.part05",
+        "bytes": 8388608
+      },
+      {
+        "url": "https://znrxgcfdvsmqkvejyrbo.supabase.co/storage/v1/object/public/maps/republica_dominicana-v1.sqlite.gz.part06",
+        "bytes": 8388608
+      },
+      {
+        "url": "https://znrxgcfdvsmqkvejyrbo.supabase.co/storage/v1/object/public/maps/republica_dominicana-v1.sqlite.gz.part07",
+        "bytes": 8388608
+      },
+      {
+        "url": "https://znrxgcfdvsmqkvejyrbo.supabase.co/storage/v1/object/public/maps/republica_dominicana-v1.sqlite.gz.part08",
+        "bytes": 2757434
+      }
+    ],
+    "source_date": "2026-11-27"
+  },
+  {
+    "id": "santiago",
+    "name": "Santiago de los Caballeros",
+    "region_type": "city",
+    "bounds": [
+      19.32,
+      -70.82,
+      19.57,
+      -70.56
+    ],
+    "center": [
+      19.4517,
+      -70.697
+    ],
+    "version": 1,
+    "archive_bytes": 6652958,
+    "installed_bytes": 23076864,
+    "sha256": "23a0a85ec0372fbb749d2c29e3d5aded82953fe1a6bdd6c4a7371e0411c98746",
+    "filename": "santiago-v1.sqlite.gz",
+    "format": "dcmap-sqlite-v1",
+    "download_url": "https://znrxgcfdvsmqkvejyrbo.supabase.co/storage/v1/object/public/maps/santiago-v1.sqlite.gz",
+    "download_parts": [],
+    "source_date": "2026-11-27"
+  },
+  {
+    "id": "punta_cana",
+    "name": "Punta Cana y Bávaro",
+    "region_type": "city",
+    "bounds": [
+      18.43,
+      -68.58,
+      18.83,
+      -68.27
+    ],
+    "center": [
+      18.65,
+      -68.42
+    ],
+    "version": 1,
+    "archive_bytes": 2188112,
+    "installed_bytes": 7962624,
+    "sha256": "a667919429895fcfcb195f7eae34ac0459a6e1bc1dbda4567a70ea4536cf053f",
+    "filename": "punta_cana-v1.sqlite.gz",
+    "format": "dcmap-sqlite-v1",
+    "download_url": "https://znrxgcfdvsmqkvejyrbo.supabase.co/storage/v1/object/public/maps/punta_cana-v1.sqlite.gz",
+    "download_parts": [],
+    "source_date": "2026-11-27"
+  },
+  {
+    "id": "puerto_plata",
+    "name": "Puerto Plata",
+    "region_type": "city",
+    "bounds": [
+      19.68,
+      -70.83,
+      19.86,
+      -70.54
+    ],
+    "center": [
+      19.795,
+      -70.688
+    ],
+    "version": 1,
+    "archive_bytes": 1133405,
+    "installed_bytes": 3977216,
+    "sha256": "7ae6756e5d1b55996e29a6e4a06b7301db9d76ccb6dea0250087cc5d7d967bb3",
+    "filename": "puerto_plata-v1.sqlite.gz",
+    "format": "dcmap-sqlite-v1",
+    "download_url": "https://znrxgcfdvsmqkvejyrbo.supabase.co/storage/v1/object/public/maps/puerto_plata-v1.sqlite.gz",
+    "download_parts": [],
+    "source_date": "2026-11-27"
+  },
+  {
+    "id": "la_romana",
+    "name": "La Romana",
+    "region_type": "city",
+    "bounds": [
+      18.34,
+      -69.1,
+      18.52,
+      -68.84
+    ],
+    "center": [
+      18.427,
+      -68.973
+    ],
+    "version": 1,
+    "archive_bytes": 1523817,
+    "installed_bytes": 5398528,
+    "sha256": "7ed895018edadc04c484582045eda3bc7220ac99440928761b2a69b21ead6cbb",
+    "filename": "la_romana-v1.sqlite.gz",
+    "format": "dcmap-sqlite-v1",
+    "download_url": "https://znrxgcfdvsmqkvejyrbo.supabase.co/storage/v1/object/public/maps/la_romana-v1.sqlite.gz",
+    "download_parts": [],
+    "source_date": "2026-11-27"
+  },
+  {
+    "id": "san_cristobal",
+    "name": "San Cristóbal",
+    "region_type": "city",
+    "bounds": [
+      18.31,
+      -70.2,
+      18.52,
+      -70.02
+    ],
+    "center": [
+      18.418,
+      -70.109
+    ],
+    "version": 1,
+    "archive_bytes": 2863618,
+    "installed_bytes": 10522624,
+    "sha256": "68d780697038f42d95848b584dad479acbeb43191b0f2894d53c9f6068f2a16e",
+    "filename": "san_cristobal-v1.sqlite.gz",
+    "format": "dcmap-sqlite-v1",
+    "download_url": "https://znrxgcfdvsmqkvejyrbo.supabase.co/storage/v1/object/public/maps/san_cristobal-v1.sqlite.gz",
+    "download_parts": [],
+    "source_date": "2026-11-27"
+  }
+]

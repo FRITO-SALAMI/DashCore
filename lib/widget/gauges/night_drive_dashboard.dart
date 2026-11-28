@@ -1,8 +1,10 @@
+import '../telemetry_presentation.dart';
+import '../dashboard_background.dart';
+import '../dashboard_safety.dart';
 import 'dart:math' as math;
 import 'dart:ui' show FontFeature;
 
 import 'package:flutter/material.dart';
-import '../dashboard_brand_mark.dart';
 
 import '../../models/obd_data.dart';
 import '../../providers/dash_settings_provider.dart';
@@ -30,8 +32,11 @@ class NightDriveDashboard extends StatelessWidget {
   Widget build(BuildContext context) {
     final speed = settings.displaySpeed(data.speed).round();
     final mph = settings.distanceUnit == DistanceUnit.miles;
-    return ColoredBox(
-      color: const Color(0xFF040B11),
+    final accent =
+        DashboardSafety.of(context)?.accent(settings.accentColor) ??
+        settings.accentColor;
+    return DashboardCanvas(
+      color: const Color(0x22040B11),
       child: Center(
         child: FittedBox(
           fit: BoxFit.contain,
@@ -44,9 +49,9 @@ class NightDriveDashboard extends StatelessWidget {
                   center: Alignment(0, .13),
                   radius: .8,
                   colors: [
-                    Color(0xFF112D3A),
-                    Color(0xFF071721),
-                    Color(0xFF040B11),
+                    Color(0x55112D3A),
+                    Color(0x44071721),
+                    Color(0x22040B11),
                   ],
                   stops: [0, .49, 1],
                 ),
@@ -57,18 +62,7 @@ class NightDriveDashboard extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        const DashboardBrandMark(width: 56),
                         const Spacer(),
-                        Text(
-                          sourceLabel,
-                          style: const TextStyle(
-                            color: Color(0xFFB8CEDA),
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 1.6,
-                          ),
-                        ),
-                        const SizedBox(width: 24),
                         if (preview)
                           const Text('08:45', style: _clockStyle)
                         else
@@ -93,38 +87,40 @@ class NightDriveDashboard extends StatelessWidget {
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Expanded(
-                            flex: 4,
-                            child: Column(
-                              children: [
-                                Expanded(
-                                  child: _SportDial(
-                                    value: data.rpm / 1000,
-                                    max: 8,
-                                    divisions: 8,
-                                    tachometer: true,
-                                    digital: (data.rpm / 1000).toStringAsFixed(
-                                      1,
+                          if (TelemetryPresentation.showRpm(context))
+                            Expanded(
+                              flex: 4,
+                              child: Column(
+                                children: [
+                                  Expanded(
+                                    child: _SportDial(
+                                      color: accent,
+                                      value: data.rpm / 1000,
+                                      max: 8,
+                                      divisions: 8,
+                                      tachometer: true,
+                                      digital: (data.rpm / 1000)
+                                          .toStringAsFixed(1),
+                                      unit: 'RPM ×1000',
                                     ),
-                                    unit: 'RPM ×1000',
                                   ),
-                                ),
-                                KeyedSubtree(
-                                  key: preview
-                                      ? null
-                                      : TutorialKeys.temperatureGaugeKey,
-                                  child: _metric(
-                                    Icons.thermostat_rounded,
-                                    'Temp. motor',
-                                    '${settings.convertTemp(data.engineTemp).round()}',
-                                    settings.tempUnit == TemperatureUnit.celsius
-                                        ? '°C'
-                                        : '°F',
+                                  KeyedSubtree(
+                                    key: preview
+                                        ? null
+                                        : TutorialKeys.temperatureGaugeKey,
+                                    child: _metric(
+                                      Icons.thermostat_rounded,
+                                      'Temp. motor',
+                                      '${settings.convertTemp(data.engineTemp).round()}',
+                                      settings.tempUnit ==
+                                              TemperatureUnit.celsius
+                                          ? '°C'
+                                          : '°F',
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
-                          ),
                           Expanded(
                             flex: 3,
                             child: DecoratedBox(
@@ -161,10 +157,14 @@ class NightDriveDashboard extends StatelessWidget {
                                         ? null
                                         : TutorialKeys.speedGaugeKey,
                                     child: _SportDial(
+                                      color: accent,
                                       value: speed.toDouble(),
                                       max: mph ? 140 : 220,
                                       divisions: mph ? 7 : 11,
-                                      digital: '$speed',
+                                      digital: TelemetryPresentation.speedLabel(
+                                        context,
+                                        speed,
+                                      ),
                                       unit: settings.speedUnitLabel,
                                     ),
                                   ),
@@ -176,7 +176,9 @@ class NightDriveDashboard extends StatelessWidget {
                                   child: _metric(
                                     Icons.battery_charging_full_rounded,
                                     'Voltaje batería',
-                                    data.voltage.toStringAsFixed(1),
+                                    TelemetryPresentation.showRpm(context)
+                                        ? data.voltage.toStringAsFixed(1)
+                                        : '—',
                                     'V',
                                   ),
                                 ),
@@ -206,55 +208,65 @@ class NightDriveDashboard extends StatelessWidget {
   );
 
   Widget _metric(IconData icon, String label, String value, String unit) {
-    return Container(
-      height: 67,
-      width: 255,
-      decoration: BoxDecoration(
-        color: const Color(0xFF091922),
-        borderRadius: BorderRadius.circular(13),
-        border: Border.all(color: const Color(0xFF2B5364)),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, color: cyan, size: 26),
-          const SizedBox(width: 16),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                label,
-                style: const TextStyle(color: Color(0xFFB8CEDB), fontSize: 12),
-              ),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.baseline,
-                textBaseline: TextBaseline.alphabetic,
+    return WarningReading(
+      temperature: label == 'Temp. motor',
+      child: Container(
+        height: 90,
+        width: 255,
+        decoration: BoxDecoration(
+          color: const Color(0xFF091922),
+          borderRadius: BorderRadius.circular(13),
+          border: Border.all(color: const Color(0xFF2B5364)),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, color: settings.accentColor, size: 30),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    value,
+                    label,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 28,
-                      height: 1.1,
-                      fontWeight: FontWeight.w800,
-                      fontStyle: FontStyle.italic,
-                      fontFeatures: [FontFeature.tabularFigures()],
+                      color: Color(0xFFB8CEDB),
+                      fontSize: 16,
                     ),
                   ),
-                  const SizedBox(width: 5),
-                  Text(
-                    unit,
-                    style: const TextStyle(
-                      color: Color(0xFF9DCAD9),
-                      fontSize: 15,
-                    ),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.baseline,
+                    textBaseline: TextBaseline.alphabetic,
+                    children: [
+                      Text(
+                        value,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 36,
+                          height: 1.1,
+                          fontWeight: FontWeight.w800,
+                          fontStyle: FontStyle.italic,
+                          fontFeatures: [FontFeature.tabularFigures()],
+                        ),
+                      ),
+                      const SizedBox(width: 5),
+                      Text(
+                        unit,
+                        style: const TextStyle(
+                          color: Color(0xFF9DCAD9),
+                          fontSize: 15,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
-            ],
-          ),
-        ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -268,11 +280,13 @@ class _SportDial extends StatelessWidget {
     required this.digital,
     required this.unit,
     this.tachometer = false,
+    required this.color,
   });
   final double value;
   final int max, divisions;
   final String digital, unit;
   final bool tachometer;
+  final Color color;
 
   @override
   Widget build(BuildContext context) => Center(
@@ -282,10 +296,14 @@ class _SportDial extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           RepaintBoundary(
-            child: CustomPaint(painter: _DialFace(max, divisions, tachometer)),
+            child: CustomPaint(
+              painter: _DialFace(max, divisions, tachometer, color),
+            ),
           ),
           RepaintBoundary(
-            child: CustomPaint(painter: _DialNeedle((value / max).clamp(0, 1))),
+            child: CustomPaint(
+              painter: _DialNeedle((value / max).clamp(0, 1), color),
+            ),
           ),
           FractionallySizedBox(
             widthFactor: .56,
@@ -296,21 +314,23 @@ class _SportDial extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    digital,
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: tachometer ? 62 : 87,
-                      height: 1,
-                      fontWeight: FontWeight.w800,
-                      fontStyle: FontStyle.italic,
-                      fontFeatures: const [FontFeature.tabularFigures()],
+                  WarningReading(
+                    child: Text(
+                      digital,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: tachometer ? 62 : 87,
+                        height: 1,
+                        fontWeight: FontWeight.w800,
+                        fontStyle: FontStyle.italic,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
                     ),
                   ),
                   Text(
                     unit,
-                    style: const TextStyle(
-                      color: NightDriveDashboard.cyan,
+                    style: TextStyle(
+                      color: color,
                       fontSize: 16,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 2,
@@ -332,7 +352,8 @@ Offset _dialPoint(Offset center, double radius, double angle) =>
     center + Offset(math.cos(angle), math.sin(angle)) * radius;
 
 class _DialFace extends CustomPainter {
-  const _DialFace(this.max, this.divisions, this.tachometer);
+  const _DialFace(this.max, this.divisions, this.tachometer, this.color);
+  final Color color;
   final int max, divisions;
   final bool tachometer;
 
@@ -348,10 +369,14 @@ class _DialFace extends CustomPainter {
     canvas.drawArc(bounds, _start, _sweep, false, paint);
     paint
       ..strokeWidth = 3
-      ..shader = const LinearGradient(
+      ..shader = LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
-        colors: [Color(0xFF5DEEFF), Color(0xFF29A8C5), Color(0xFF1A566C)],
+        colors: [
+          color,
+          color.withValues(alpha: .65),
+          color.withValues(alpha: .25),
+        ],
       ).createShader(bounds);
     canvas.drawArc(bounds, _start, _sweep, false, paint);
     paint.shader = null;
@@ -400,11 +425,13 @@ class _DialFace extends CustomPainter {
   bool shouldRepaint(covariant _DialFace oldDelegate) =>
       max != oldDelegate.max ||
       divisions != oldDelegate.divisions ||
-      tachometer != oldDelegate.tachometer;
+      tachometer != oldDelegate.tachometer ||
+      color != oldDelegate.color;
 }
 
 class _DialNeedle extends CustomPainter {
-  const _DialNeedle(this.progress);
+  const _DialNeedle(this.progress, this.color);
+  final Color color;
   final double progress;
 
   @override
@@ -416,7 +443,7 @@ class _DialNeedle extends CustomPainter {
       _dialPoint(center, radius - 41, angle),
       _dialPoint(center, radius + 1, angle),
       Paint()
-        ..color = NightDriveDashboard.cyan
+        ..color = color
         ..strokeWidth = 4
         ..strokeCap = StrokeCap.round,
     );
@@ -424,7 +451,7 @@ class _DialNeedle extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _DialNeedle oldDelegate) =>
-      progress != oldDelegate.progress;
+      progress != oldDelegate.progress || color != oldDelegate.color;
 }
 
 class NightDrivePreview extends StatelessWidget {

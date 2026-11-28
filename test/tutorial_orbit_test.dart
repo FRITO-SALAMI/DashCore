@@ -18,6 +18,17 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LocalSettings extends ChangeNotifier implements DashSettingsProvider {
+  @override
+  String formatTime(int hour, int minute) =>
+      '${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}';
+  @override
+  bool get isAssetBackground => true;
+  @override
+  bool? get vehicleLightsOverride => null;
+  @override
+  Color get vehicleHeadlightColor => const Color(0xFFDAF1FF);
+  @override
+  Color get vehicleTaillightColor => const Color(0xFFFF3028);
   Vehicle current = defaultSportVehicle;
   String color = '#FFFFFF';
   @override
@@ -72,6 +83,8 @@ class LocalSettings extends ChangeNotifier implements DashSettingsProvider {
   bool get isEditMode => false;
   @override
   TemperatureUnit get tempUnit => TemperatureUnit.celsius;
+  @override
+  double convertTemp(int value) => value.toDouble();
   @override
   String get speedUnitLabel => 'KM/H';
   @override
@@ -354,4 +367,3 @@ void main() {
     },
   );
 }
-

@@ -1,8 +1,10 @@
 #include <flutter/runtime_effect.glsl>
-precision mediump float;
+precision highp float;
 uniform vec2 uSize;
 uniform vec3 uPaint;
 uniform float uLighting;
+uniform vec3 uHeadlight;
+uniform vec3 uTaillight;
 uniform sampler2D uTexture;
 out vec4 fragColor;
 void main() {
@@ -20,15 +22,15 @@ void main() {
   vec3 paint=uPaint*shade+vec3(reflection*0.40);
   vec3 body=mix(rgb,clamp(paint,0.0,1.0),mask)*pixel.a;
   float forward=max(0.0,0.12-uv.y);
-  float width=0.016+forward*0.34;
-  float dxL=(uv.x-0.23)/width, dxR=(uv.x-0.77)/width;
-  float left=exp(-2.0*dxL*dxL);
-  float right=exp(-2.0*dxR*dxR);
-  float beam=(left+right)*exp(-forward*11.0)*step(uv.y,0.12)*uLighting*0.48;
+  // One softly blended fan: a narrow origin at the nose opens towards the road.
+  float width=0.04+forward*1.5;
+  float dx=(uv.x-0.5)/width;
+  float cone=exp(-2.8*dx*dx);
+  float beam=cone*exp(-forward*6.5)*smoothstep(0.0,0.035,forward)*step(uv.y,0.12)*uLighting*0.44;
   vec2 rearL=(uv-vec2(0.25,0.88))/vec2(0.11,0.045);
   vec2 rearR=(uv-vec2(0.75,0.88))/vec2(0.11,0.045);
   float rear=(exp(-dot(rearL,rearL)*1.6)+exp(-dot(rearR,rearR)*1.6))*uLighting*0.32;
   float glow=clamp(beam+rear,0.0,1.0)*(1.0-pixel.a);
-  vec3 glowColor=(vec3(0.78,0.89,1.0)*beam+vec3(1.0,0.06,0.025)*rear)*(1.0-pixel.a);
+  vec3 glowColor=(uHeadlight*beam+uTaillight*rear)*(1.0-pixel.a);
   fragColor=vec4(body+glowColor,pixel.a+glow);
 }

@@ -25,12 +25,13 @@ class StartupConfiguration {
     this.scene = StartupScene.current,
     this.seconds = 8,
     this.brand = 'dashcore',
+    this.kiaLogo = 'modern',
     this.sound = false,
     this.customColor,
   });
   final StartupScene scene;
   final int seconds;
-  final String brand;
+  final String brand, kiaLogo;
   final bool sound;
   final Color? customColor;
   Color get color => customColor ?? scene.color;
@@ -39,6 +40,7 @@ class StartupConfiguration {
     StartupScene? scene,
     int? seconds,
     String? brand,
+    String? kiaLogo,
     bool? sound,
     Color? customColor,
     bool resetColor = false,
@@ -46,6 +48,7 @@ class StartupConfiguration {
     scene: scene ?? this.scene,
     seconds: seconds ?? this.seconds,
     brand: brand ?? this.brand,
+    kiaLogo: kiaLogo ?? this.kiaLogo,
     sound: sound ?? this.sound,
     customColor: resetColor ? null : customColor ?? this.customColor,
   );
@@ -59,6 +62,9 @@ class StartupConfiguration {
       ),
       seconds: (prefs?.getInt('startup_seconds') ?? 8).clamp(8, 20),
       brand: prefs?.getString('startup_brand') ?? 'dashcore',
+      kiaLogo: prefs?.getString('startup_kia_logo') == 'classic'
+          ? 'classic'
+          : 'modern',
       sound: prefs?.getBool('startup_sound') ?? false,
       customColor: value == null ? null : Color(value),
     );
@@ -68,6 +74,7 @@ class StartupConfiguration {
     await prefs.setString('startup_scene', scene.name);
     await prefs.setInt('startup_seconds', seconds.clamp(8, 20));
     await prefs.setString('startup_brand', brand);
+    await prefs.setString('startup_kia_logo', kiaLogo);
     await prefs.setBool('startup_sound', sound);
     if (customColor == null) {
       await prefs.remove('startup_color');

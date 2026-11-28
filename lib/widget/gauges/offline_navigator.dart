@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'package:flutter/services.dart';
+import '../../services/offline_map_packs.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
@@ -8,14 +11,17 @@ class OfflineNavigator extends StatefulWidget {
     super.key,
     required this.position,
     required this.onGps,
-    required this.onUsb,
     required this.enabled,
     this.sourceError,
+    this.positionFresh = true,
+    this.accent = const Color(0xFF28D9FF),
   });
+  final Color accent;
   final Position? position;
-  final VoidCallback onGps, onUsb;
+  final VoidCallback onGps;
   final bool enabled;
   final String? sourceError;
+  final bool positionFresh;
   @override
   State<OfflineNavigator> createState() => _OfflineNavigatorState();
 }
@@ -24,9 +30,11 @@ class _OfflineNavigatorState extends State<OfflineNavigator> {
   OfflineMapData? _map;
   String? _error;
   List<dynamic>? _target;
-  List<int> _route = [];
+  List<List<double>> _route = [];
   bool _routing = false;
-  bool _headingUp = false;
+  bool _headingUp = true;
+  double _span = 1700, _scaleStart = 1700;
+  List<double> _remaining = [];
   double _bearing = 0;
   double _manualBearing = 0, _rotationStart = 0;
   int _generation = 0;
@@ -39,19 +47,73 @@ class _OfflineNavigatorState extends State<OfflineNavigator> {
     final p = widget.position;
     if (p != null && p.heading.isFinite && p.heading >= 0)
       _bearing = p.heading * math.pi / 180;
-    OfflineMapData.load()
-        .then((data) {
-          if (mounted) setState(() => _map = data);
-        })
-        .catchError((Object e) {
-          if (mounted)
-            setState(() => _error = 'No se pudo abrir el mapa local.');
+    OfflineMapPacks.instance.addListener(_packChanged);
+    _loadMap();
+  }
+
+  int _viewportGeneration = 0;
+  String _viewportKey = '';
+  void _packChanged() {
+    if (_map?.databasePath != OfflineMapPacks.instance.activePath) _loadMap();
+  }
+
+  Future<void> _loadMap() async {
+    final ticket = ++_generation;
+    _viewportGeneration++;
+    if (_map?.databasePath != null)
+      await OfflineMapPacks.channel.invokeMethod<void>('cancel');
+    try {
+      final p = widget.position;
+      final map = await OfflineMapData.load(
+        latitude: p?.latitude,
+        longitude: p?.longitude,
+        span: _span,
+      );
+      if (mounted && ticket == _generation)
+        setState(() {
+          _map = map;
+          _route = [];
+          _target = null;
+          _remaining = [];
+          _routing = false;
+          _error = null;
+          _progress = 0;
+          _viewportKey = '';
         });
+    } catch (_) {
+      if (mounted && ticket == _generation)
+        setState(
+          () => _error =
+              'No se pudo abrir el mapa local. Selecciona Santo Domingo en Tienda: Mapas.',
+        );
+    }
+  }
+
+  Future<void> _refreshViewport() async {
+    final map = _map, p = widget.position;
+    if (map == null || map.databasePath == null) return;
+    final lat = p?.latitude ?? (map.center[0] as num).toDouble(),
+        lon = p?.longitude ?? (map.center[1] as num).toDouble();
+    final key =
+        '${(lat * 500).floor()}:${(lon * 500).floor()}:${(_span / 200).round()}';
+    if (key == _viewportKey) return;
+    _viewportKey = key;
+    final ticket = ++_viewportGeneration;
+    try {
+      final next = await map.viewport(lat, lon, _span);
+      if (mounted &&
+          ticket == _viewportGeneration &&
+          _map?.databasePath == map.databasePath)
+        setState(() => _map = next);
+    } catch (_) {
+      if (mounted && ticket == _viewportGeneration) _viewportKey = '';
+    }
   }
 
   @override
   void didUpdateWidget(covariant OfflineNavigator oldWidget) {
     super.didUpdateWidget(oldWidget);
+    _refreshViewport();
     final p = widget.position;
     if (p != null && p.heading.isFinite && p.heading >= 0 && p.speed > .5)
       _bearing = p.heading * math.pi / 180;
@@ -63,8 +125,8 @@ class _OfflineNavigatorState extends State<OfflineNavigator> {
         i < math.min(_route.length, _progress + 150);
         i++
       ) {
-        final point = _map!.nodes[_route[i]];
-        final end = _map!.nodes[_route[math.min(i + 1, _route.length - 1)]];
+        final point = _route[i];
+        final end = _route[math.min(i + 1, _route.length - 1)];
         final x = (end[1] - point[1]) * 105600,
             y = (end[0] - point[0]) * 111320;
         final px = (p.longitude - point[1]) * 105600,
@@ -90,17 +152,30 @@ class _OfflineNavigatorState extends State<OfflineNavigator> {
   @override
   void dispose() {
     _generation++;
+    _viewportGeneration++;
+    OfflineMapPacks.instance.removeListener(_packChanged);
+    unawaited(
+      OfflineMapPacks.channel.invokeMethod<void>('cancel').catchError((_) {}),
+    );
+    unawaited(
+      OfflineMapPacks.channel.invokeMethod<void>('close').catchError((_) {}),
+    );
     _search.dispose();
     super.dispose();
   }
 
   Future<void> _navigate() async {
     final p = widget.position, map = _map, target = _target;
-    if (p == null || map == null || target == null) return;
+    if (p == null || map == null || target == null || !widget.positionFresh)
+      return;
     if (!map.contains(p.latitude, p.longitude)) {
-      setState(
-        () => _error = 'Tu posición está fuera del mapa de Santo Domingo.',
-      );
+      setState(() {
+        _error =
+            'Tu posición está fuera del mapa descargado. Añade más zonas en Tienda: Mapas.';
+        _route = [];
+        _remaining = [];
+        _progress = 0;
+      });
       return;
     }
     final generation = ++_generation;
@@ -110,10 +185,16 @@ class _OfflineNavigatorState extends State<OfflineNavigator> {
     });
     _lastRoute = DateTime.now();
     try {
-      final route = await map.route(p.latitude, p.longitude, target);
+      final route = await map.plan(p.latitude, p.longitude, target);
       if (!mounted || generation != _generation) return;
       setState(() {
         _route = route;
+        _remaining = List<double>.filled(route.length, 0);
+        for (var i = route.length - 2; i >= 0; i--) {
+          final a = route[i], b = route[i + 1];
+          _remaining[i] =
+              _remaining[i + 1] + localMeters(a[0], a[1], b[0], b[1]);
+        }
         _progress = 0;
         _error = route.isEmpty
             ? 'No hay una ruta conectada a esa dirección en el mapa local.'
@@ -129,61 +210,13 @@ class _OfflineNavigatorState extends State<OfflineNavigator> {
   }
 
   Future<void> _destination() async {
-    if (_map == null) return;
-    _search.clear();
+    final map = _map;
+    if (map == null) return;
     final choice = await showModalBottomSheet<List<dynamic>>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      builder: (context) => StatefulBuilder(
-        builder: (context, update) {
-          final matches = _map!.search(_search.text);
-          return SizedBox(
-            height: MediaQuery.sizeOf(context).height * .85,
-            child: Padding(
-              padding: EdgeInsets.fromLTRB(
-                16,
-                16,
-                16,
-                MediaQuery.viewInsetsOf(context).bottom + 8,
-              ),
-              child: Column(
-                children: [
-                  TextField(
-                    controller: _search,
-                    autofocus: true,
-                    onChanged: (_) => update(() {}),
-                    decoration: const InputDecoration(
-                      labelText: 'Dirección o lugar en Santo Domingo',
-                      hintText: 'Calle, número o lugar',
-                      prefixIcon: Icon(Icons.search),
-                    ),
-                  ),
-                  if (_search.text.length >= 3 && matches.isEmpty)
-                    const Padding(
-                      padding: EdgeInsets.all(12),
-                      child: Text(
-                        'Esta dirección no figura en los datos locales de OpenStreetMap.',
-                      ),
-                    ),
-                  Expanded(
-                    child: ListView.builder(
-                      itemCount: matches.length,
-                      itemBuilder: (context, i) => ListTile(
-                        title: Text(matches[i][0]),
-                        subtitle: Text(
-                          '${(matches[i][1] as num).toStringAsFixed(4)}, ${(matches[i][2] as num).toStringAsFixed(4)}',
-                        ),
-                        onTap: () => Navigator.pop(context, matches[i]),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          );
-        },
-      ),
+      builder: (_) => _MapSearch(map: map),
     );
     if (!mounted || choice == null) return;
     setState(() {
@@ -191,7 +224,7 @@ class _OfflineNavigatorState extends State<OfflineNavigator> {
       _route = [];
       _progress = 0;
     });
-    if (widget.position == null) {
+    if (widget.position == null || !widget.positionFresh) {
       widget.onGps();
       setState(() => _error = 'Esperando posición GPS para calcular la ruta.');
     } else
@@ -199,23 +232,18 @@ class _OfflineNavigatorState extends State<OfflineNavigator> {
   }
 
   String _guidance() {
-    if (_route.isEmpty) return _target?[0] ?? 'Santo Domingo · mapa local';
-    final map = _map!, p = widget.position;
-    final last = map.nodes[_route.last];
+    if (_route.isEmpty)
+      return _target?[0] ??
+          '${_map?.regionName ?? 'Santo Domingo'} · mapa local';
+    final p = widget.position;
+    final last = _route.last;
     if (p != null &&
         localMeters(p.latitude, p.longitude, last[0], last[1]) < 30)
       return 'Has llegado al destino';
-    var remaining = 0.0;
-    for (var i = _progress + 1; i < _route.length; i++) {
-      final a = map.nodes[_route[i - 1]], b = map.nodes[_route[i]];
-      remaining += localMeters(a[0], a[1], b[0], b[1]);
-    }
     var instruction = 'Continúa por la ruta';
     var ahead = 0.0;
     for (var i = _progress + 1; i < _route.length - 1; i++) {
-      final a = map.nodes[_route[i - 1]],
-          b = map.nodes[_route[i]],
-          c = map.nodes[_route[i + 1]];
+      final a = _route[i - 1], b = _route[i], c = _route[i + 1];
       ahead += localMeters(a[0], a[1], b[0], b[1]);
       final first = math.atan2((b[1] - a[1]) * 105600, (b[0] - a[0]) * 111320);
       final second = math.atan2((c[1] - b[1]) * 105600, (c[0] - b[0]) * 111320);
@@ -229,13 +257,24 @@ class _OfflineNavigatorState extends State<OfflineNavigator> {
       }
       if (ahead > 500) break;
     }
-    return '$instruction · ${(remaining / 1000).toStringAsFixed(1)} km';
+    return instruction;
+  }
+
+  double _distanceRemaining() {
+    if (_route.isEmpty || _remaining.isEmpty || _map == null) return 0;
+    final next = math.min(_progress + 1, _route.length - 1);
+    final node = _route[next], p = widget.position;
+    return _remaining[next] +
+        (p == null
+            ? 0
+            : localMeters(p.latitude, p.longitude, node[0], node[1]));
   }
 
   @override
   Widget build(BuildContext context) {
     final p = widget.position, map = _map;
     if (p != null &&
+        widget.positionFresh &&
         _target != null &&
         _route.isEmpty &&
         !_routing &&
@@ -251,13 +290,19 @@ class _OfflineNavigatorState extends State<OfflineNavigator> {
         if (map != null)
           GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onScaleStart: (_) =>
-                _rotationStart = _headingUp ? _bearing : _manualBearing,
+            onScaleStart: (_) {
+              _rotationStart = _headingUp ? _bearing : _manualBearing;
+              _scaleStart = _span;
+            },
             onScaleUpdate: (details) {
               if (details.pointerCount < 2) return;
               setState(() {
-                _headingUp = false;
-                _manualBearing = _rotationStart - details.rotation;
+                if (details.rotation.abs() > .04) {
+                  _headingUp = false;
+                  _manualBearing = _rotationStart - details.rotation;
+                }
+                _span = (_scaleStart / details.scale).clamp(500.0, 6000.0);
+                _refreshViewport();
               });
             },
             child: RepaintBoundary(
@@ -268,6 +313,8 @@ class _OfflineNavigatorState extends State<OfflineNavigator> {
                   _route,
                   _progress,
                   _headingUp ? _bearing : _manualBearing,
+                  _span,
+                  widget.accent,
                 ),
               ),
             ),
@@ -281,12 +328,26 @@ class _OfflineNavigatorState extends State<OfflineNavigator> {
               Expanded(
                 child: FilledButton.tonalIcon(
                   onPressed: map == null ? null : _destination,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xE604101A),
+                    foregroundColor: widget.accent,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                      side: BorderSide(
+                        color: widget.accent.withValues(alpha: .35),
+                      ),
+                    ),
+                  ),
                   icon: const Icon(Icons.search),
                   label: const Text('Buscar dirección'),
                 ),
               ),
               const SizedBox(width: 6),
               IconButton.filledTonal(
+                style: IconButton.styleFrom(
+                  backgroundColor: const Color(0xE604101A),
+                  foregroundColor: widget.accent,
+                ),
                 tooltip: (_headingUp || _manualBearing != 0)
                     ? 'Fijar norte arriba'
                     : 'Orientar mapa según el rumbo GPS',
@@ -304,25 +365,61 @@ class _OfflineNavigatorState extends State<OfflineNavigator> {
                     'N',
                     style: TextStyle(
                       fontWeight: FontWeight.w800,
-                      color: _headingUp ? Colors.cyanAccent : null,
+                      color: _headingUp ? widget.accent : Colors.white70,
                     ),
                   ),
                 ),
               ),
               IconButton.filledTonal(
+                style: IconButton.styleFrom(
+                  backgroundColor: const Color(0xE604101A),
+                  foregroundColor: widget.accent,
+                ),
                 tooltip: 'GPS del equipo',
-                onPressed: widget.onGps,
+                onPressed: () {
+                  setState(() {
+                    _headingUp = true;
+                    _manualBearing = 0;
+                  });
+                  widget.onGps();
+                },
                 icon: const Icon(Icons.my_location),
-              ),
-              IconButton.filledTonal(
-                tooltip: 'Receptor GPS USB',
-                onPressed: widget.onUsb,
-                icon: const Icon(Icons.usb),
               ),
             ],
           ),
         ),
-        if (map == null) const Center(child: CircularProgressIndicator()),
+        if (map == null && _error == null)
+          const Center(child: CircularProgressIndicator()),
+        if (_route.isNotEmpty && _remaining.isNotEmpty && widget.positionFresh)
+          Positioned(
+            right: 10,
+            top: 72,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: const Color(0xED081019),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      '${(_distanceRemaining() / 1000).toStringAsFixed(1)} km',
+                      style: const TextStyle(
+                        fontSize: 25,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const Text(
+                      'hasta tu destino',
+                      style: TextStyle(fontSize: 12, color: Colors.white70),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
         Positioned(
           bottom: 24,
           left: 8,
@@ -346,7 +443,13 @@ class _OfflineNavigatorState extends State<OfflineNavigator> {
                     child: Text(
                       _routing
                           ? 'Calculando ruta local…'
-                          : widget.sourceError ?? _error ?? _guidance(),
+                          : widget.sourceError ??
+                                _error ??
+                                (p != null &&
+                                        map != null &&
+                                        !map.contains(p.latitude, p.longitude)
+                                    ? 'Fuera del mapa descargado descargado. Añade más zonas en Tienda: Mapas.'
+                                    : _guidance()),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -390,24 +493,28 @@ class _OfflineStreets extends CustomPainter {
     this.route,
     this.progress,
     this.bearing,
+    this.span,
+    this.accent,
   );
-  final double bearing;
+  final double bearing, span;
+  final Color accent;
   final OfflineMapData map;
   final Position? position;
-  final List<int> route;
+  final List<List<double>> route;
   final int progress;
   @override
   void paint(Canvas canvas, Size size) {
-    final lat = position?.latitude ?? 18.4861,
-        lon = position?.longitude ?? -69.9312;
-    final scale = size.shortestSide / 1700;
-    final cosine = math.cos(bearing), sine = math.sin(bearing);
-    Offset project(dynamic p) {
-      final x = (p[1] - lon) * 105600 * scale,
-          y = -(p[0] - lat) * 111320 * scale;
-      return size.center(Offset.zero) +
-          Offset(x * cosine + y * sine, -x * sine + y * cosine);
-    }
+    final lat = position?.latitude ?? (map.center[0] as num).toDouble(),
+        lon = position?.longitude ?? (map.center[1] as num).toDouble();
+    final camera = NavigationCamera(
+      size: size,
+      latitude: lat,
+      longitude: lon,
+      bearing: bearing,
+      span: span,
+    );
+    final scale = camera.scale;
+    Offset project(dynamic p) => camera.project(p[0], p[1]);
 
     final paint = Paint()
       ..style = PaintingStyle.stroke
@@ -416,10 +523,15 @@ class _OfflineStreets extends CustomPainter {
     final visible = (Offset.zero & size).inflate(35);
     final labels = <String>{};
     final pendingLabels = <(String, Offset)>[];
-    final extent = size.longestSide * .75 + 40;
+    final extent = size.longestSide + 60;
     final halfLat = extent / scale / 111320, halfLon = extent / scale / 105600;
     var count = 0;
-    for (var roadIndex = 0; roadIndex < map.roads.length; roadIndex++) {
+    for (final roadIndex in map.visibleRoads(
+      lat - halfLat,
+      lon - halfLon,
+      lat + halfLat,
+      lon + halfLon,
+    )) {
       final road = map.roads[roadIndex];
       final bounds = map.raw['roadBounds'][roadIndex];
 
@@ -450,6 +562,12 @@ class _OfflineStreets extends CustomPainter {
       canvas.drawPath(
         path,
         paint
+          ..color = const Color(0xFF0A1B27)
+          ..strokeWidth = (major ? 9 : 4),
+      );
+      canvas.drawPath(
+        path,
+        paint
           ..color = major ? const Color(0xFF386074) : const Color(0xFF223746)
           ..strokeWidth = major ? 5 : 2.3,
       );
@@ -464,7 +582,7 @@ class _OfflineStreets extends CustomPainter {
     if (route.isNotEmpty) {
       final path = Path();
       for (var i = progress; i < route.length; i++) {
-        final p = project(map.nodes[route[i]]);
+        final p = project(route[i]);
         if (i == progress)
           path.moveTo(p.dx, p.dy);
         else
@@ -479,11 +597,11 @@ class _OfflineStreets extends CustomPainter {
       canvas.drawPath(
         path,
         paint
-          ..color = const Color(0xFF28D9FF)
+          ..color = accent
           ..strokeWidth = 5,
       );
       canvas.drawCircle(
-        project(map.nodes[route.last]),
+        project(route.last),
         6,
         Paint()..color = Colors.orangeAccent,
       );
@@ -515,7 +633,7 @@ class _OfflineStreets extends CustomPainter {
       text.dispose();
     }
     if (position != null) {
-      final center = size.center(Offset.zero);
+      final center = camera.anchor;
       canvas.save();
       canvas.translate(center.dx, center.dy);
       if (position!.heading.isFinite &&
@@ -525,7 +643,7 @@ class _OfflineStreets extends CustomPainter {
       canvas.drawCircle(
         Offset.zero,
         21,
-        Paint()..color = const Color(0x331CD6F8),
+        Paint()..color = accent.withValues(alpha: .15),
       );
       canvas.drawPath(
         Path()
@@ -534,7 +652,7 @@ class _OfflineStreets extends CustomPainter {
           ..lineTo(0, 7)
           ..lineTo(-10, 12)
           ..close(),
-        Paint()..color = const Color(0xFF85EEFF),
+        Paint()..color = accent,
       );
       canvas.restore();
     }
@@ -546,5 +664,126 @@ class _OfflineStreets extends CustomPainter {
       old.route != route ||
       old.progress != progress ||
       old.map != map ||
-      old.bearing != bearing;
+      old.bearing != bearing ||
+      old.span != span ||
+      old.accent != accent;
+}
+
+/// Heading-up camera with room ahead of the car; shared by map and marker.
+class NavigationCamera {
+  const NavigationCamera({
+    required this.size,
+    required this.latitude,
+    required this.longitude,
+    this.bearing = 0,
+    this.span = 1700,
+  });
+  final Size size;
+  final double latitude, longitude, bearing, span;
+  double get scale => size.shortestSide / span;
+  Offset get anchor => Offset(size.width * .5, size.height * .68);
+  Offset project(num lat, num lon) {
+    final x = (lon - longitude) * 105600 * scale;
+    final y = -(lat - latitude) * 111320 * scale;
+    final c = math.cos(bearing), s = math.sin(bearing);
+    return anchor + Offset(x * c + y * s, -x * s + y * c);
+  }
+}
+
+class _MapSearch extends StatefulWidget {
+  const _MapSearch({required this.map});
+  final OfflineMapData map;
+  @override
+  State<_MapSearch> createState() => _MapSearchState();
+}
+
+class _MapSearchState extends State<_MapSearch> {
+  final input = TextEditingController();
+  Timer? timer;
+  int generation = 0;
+  List<List<dynamic>> matches = [];
+  bool searching = false;
+  String? error;
+  void search(String value) {
+    timer?.cancel();
+    final ticket = ++generation;
+    if (value.trim().length < 3) {
+      setState(() {
+        matches = [];
+        searching = false;
+      });
+      return;
+    }
+    setState(() => searching = true);
+    timer = Timer(const Duration(milliseconds: 250), () async {
+      try {
+        final next = await widget.map.searchAsync(value);
+        if (mounted && ticket == generation)
+          setState(() {
+            matches = next;
+            searching = false;
+            error = null;
+          });
+      } catch (_) {
+        if (mounted && ticket == generation)
+          setState(() {
+            searching = false;
+            error = 'No se pudo buscar en este mapa.';
+          });
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    generation++;
+    timer?.cancel();
+    input.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    height: MediaQuery.sizeOf(context).height * .85,
+    child: Padding(
+      padding: EdgeInsets.fromLTRB(
+        16,
+        16,
+        16,
+        MediaQuery.viewInsetsOf(context).bottom + 8,
+      ),
+      child: Column(
+        children: [
+          TextField(
+            controller: input,
+            autofocus: true,
+            onChanged: search,
+            decoration: InputDecoration(
+              labelText: 'Dirección o lugar · ${widget.map.regionName}',
+              hintText: 'Calle, número o lugar',
+              prefixIcon: const Icon(Icons.search),
+            ),
+          ),
+          if (searching) const LinearProgressIndicator(),
+          if (error != null) Text(error!),
+          if (!searching && input.text.length >= 3 && matches.isEmpty)
+            const Padding(
+              padding: EdgeInsets.all(12),
+              child: Text(
+                'Esta dirección no figura en los datos locales de OpenStreetMap.',
+              ),
+            ),
+          Expanded(
+            child: ListView.builder(
+              itemCount: matches.length,
+              itemBuilder: (_, i) => ListTile(
+                title: Text(matches[i][0]),
+                onTap: () => Navigator.pop(context, matches[i]),
+              ),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 }

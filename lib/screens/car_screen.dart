@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 import '../models/local_vehicle_catalog.dart';
 import '../providers/dash_settings_provider.dart';
 import '../widget/vehicle_top_view.dart';
-import '../widget/workshop_diagnostics_panel.dart';
 import 'manual_vehicle_screen.dart';
 import 'startup_settings_screen.dart';
 import '../utils/vehicle_presentation.dart';
@@ -122,9 +121,12 @@ class _CarScreenState extends State<CarScreen> {
             DropdownMenuItem(value: 'on', child: Text('Encendidas')),
             DropdownMenuItem(value: 'off', child: Text('Apagadas')),
           ],
-          onChanged: (value) => setState(
-            () => _previewLights = value == 'auto' ? null : value == 'on',
-          ),
+          onChanged: (value) {
+            if (value == 'auto') settings.setVehicleLightsOverride(null);
+            setState(
+              () => _previewLights = value == 'auto' ? null : value == 'on',
+            );
+          },
         ),
         const SizedBox(height: 20),
         const Text('COLOR DE CARROCERÍA'),
@@ -171,6 +173,56 @@ class _CarScreenState extends State<CarScreen> {
           ],
         ),
         const SizedBox(height: 22),
+        const SizedBox(height: 22),
+        for (final rear in [false, true]) ...[
+          Text(rear ? 'COLOR DE LUCES TRASERAS' : 'COLOR DE FAROS'),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              for (final lamp in const [
+                Color(0xFFDAF1FF),
+                Color(0xFFFFF1CE),
+                Color(0xFF71DFFF),
+                Color(0xFFA58AFF),
+                Color(0xFFFF3028),
+                Color(0xFFFF8B31),
+              ])
+                Semantics(
+                  button: true,
+                  label: '${rear ? 'Luz trasera' : 'Faro'} ${lamp.toARGB32()}',
+                  selected:
+                      (rear
+                          ? settings.vehicleTaillightColor
+                          : settings.vehicleHeadlightColor) ==
+                      lamp,
+                  child: InkWell(
+                    onTap: () => settings.setVehicleLampColor(lamp, rear: rear),
+                    child: Container(
+                      width: 42,
+                      height: 42,
+                      decoration: BoxDecoration(
+                        color: lamp,
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          width: 3,
+                          color:
+                              (rear
+                                      ? settings.vehicleTaillightColor
+                                      : settings.vehicleHeadlightColor) ==
+                                  lamp
+                              ? Colors.white
+                              : Colors.white24,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 18),
+        ],
         ListTile(
           contentPadding: EdgeInsets.zero,
           leading: const Icon(Icons.light_mode_outlined),
@@ -198,20 +250,6 @@ class _CarScreenState extends State<CarScreen> {
                 colorHex: settings.vehicleColorHex,
                 compact: settings.isLowResourceDevice,
               ),
-            ),
-          ),
-        ),
-        const SizedBox(height: 12),
-        FilledButton.tonalIcon(
-          icon: const Icon(Icons.monitor_heart_outlined),
-          label: const Text('Diagnóstico OBD2'),
-          onPressed: () => showModalBottomSheet<void>(
-            context: context,
-            isScrollControlled: true,
-            useSafeArea: true,
-            builder: (_) => const FractionallySizedBox(
-              heightFactor: .94,
-              child: WorkshopDiagnosticsPanel(),
             ),
           ),
         ),

@@ -30,6 +30,17 @@ import 'package:dashcore/services/gps_simulation.dart';
 
 class PreviewSettings implements DashSettingsProvider {
   @override
+  String? get backgroundImage => null;
+  @override
+  bool get isAssetBackground => true;
+  @override
+  bool? get vehicleLightsOverride => null;
+  @override
+  Color get vehicleHeadlightColor => const Color(0xFFDAF1FF);
+  @override
+  Color get vehicleTaillightColor => const Color(0xFFFF3028);
+
+  @override
   void addListener(VoidCallback listener) {}
   @override
   void removeListener(VoidCallback listener) {}
@@ -252,7 +263,7 @@ void main() {
         ),
       );
       await tester.pump();
-      expect(find.text('NIGHT DRIVE 2.0'), findsOneWidget);
+      expect(find.text('NIGHT DRIVE'), findsOneWidget);
       expect(find.byType(NightDrivePreview), findsOneWidget);
       expect(find.byType(CompatibleVehicleModel), findsNothing);
       final preview = find.byType(NightDrivePreview);
@@ -265,11 +276,11 @@ void main() {
         findsOneWidget,
       );
       expect(
-        tester.getTopLeft(find.text('NIGHT DRIVE 2.0')).dx,
-        lessThan(tester.getTopLeft(find.text('RACING PRO')).dx),
+        tester.getTopLeft(find.text('NIGHT DRIVE')).dx,
+        lessThan(tester.getTopLeft(find.text('ROAD ATLAS')).dx),
       );
       expect(tester.takeException(), isNull);
-      await tester.tap(find.text('NIGHT DRIVE 2.0'));
+      await tester.tap(find.text('NIGHT DRIVE'));
       expect(settings.applied, DashboardStyle.nightDrive);
       await tester.pumpWidget(const SizedBox.shrink());
     },
@@ -358,7 +369,7 @@ void main() {
     expect(find.text('13.8'), findsNothing);
     expect(find.text('91'), findsNothing);
     expect(find.text('2800'), findsNothing);
-    expect(find.text('GPS · LOCAL'), findsOneWidget);
+    expect(find.text('GPS · LOCAL'), findsNothing);
   });
 
   test(
