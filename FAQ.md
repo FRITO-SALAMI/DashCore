@@ -26,7 +26,7 @@ Puedes utilizar la interfaz, la música y el GPS sin OBD2. Los datos del motor y
 
 **¿La animación se repetirá al salir de reversa?**
 
-Regresar de la cámara no prepara una nueva animación de arranque. El inicio automático respeta el intervalo de tres minutos configurado para los nuevos arranques.
+Regresar de la cámara no prepara una nueva animación de arranque. El inicio automático respeta un intervalo de tres minutos para los nuevos arranques.
 
 **¿Qué APK debo instalar?**
 

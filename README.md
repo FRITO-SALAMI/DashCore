@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/latest"><img alt="Versión" src="https://img.shields.io/github/v/release/FRITO-SALAMI/DashCore?style=for-the-badge&label=VERSI%C3%93N&color=00bcd4"></a>
+  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/latest"><img alt="Versión" src="https://img.shields.io/github/v/release/FRITO-SALAMI/DashCore?filter=v%2A&style=for-the-badge&label=VERSI%C3%93N&color=00bcd4"></a>
   <a href="https://github.com/FRITO-SALAMI/DashCore/releases/tag/v1.0.1"><img alt="Descargas de la versión 1.0.1" src="https://img.shields.io/github/downloads/FRITO-SALAMI/DashCore/v1.0.1/total?style=for-the-badge&label=DESCARGAS%201.0.1&color=00bcd4"></a>
   <a href="https://github.com/FRITO-SALAMI/DashCore/stargazers"><img alt="Estrellas" src="https://img.shields.io/github/stars/FRITO-SALAMI/DashCore?style=for-the-badge&label=ESTRELLAS&color=f0b84b"></a>
   <img alt="Android 6 o superior" src="https://img.shields.io/badge/ANDROID-6.0%2B-172733?style=for-the-badge&logo=android">
