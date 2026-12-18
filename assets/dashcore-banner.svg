@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="460" viewBox="0 0 1600 460">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071820"/><stop offset="1" stop-color="#06090e"/></linearGradient><linearGradient id="cyan"><stop stop-color="#04dcef"/><stop offset="1" stop-color="#82efe4"/></linearGradient><pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#16313b" stroke-width="1"/></pattern></defs>
+<rect width="1600" height="460" rx="24" fill="url(#bg)"/><rect x="850" width="750" height="460" fill="url(#grid)" opacity=".45"/>
+<path d="M1600 77H1110L945 244H1600M1600 352H1176L1107 421H1600" fill="none" stroke="#00cadc" stroke-width="2" opacity=".32"/>
+<rect x="72" y="65" width="136" height="34" rx="17" fill="#12343f"/><text x="140" y="88" fill="#87eeed" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="3">DASHCORE</text>
+<text x="68" y="207" fill="#f5f9fc" font-family="Arial,sans-serif" font-size="104" font-weight="800" letter-spacing="6">DASHCORE</text>
+<text x="74" y="263" fill="#9bb5c2" font-family="Arial,sans-serif" font-size="30">Tu vehículo. Tu música. Tu estilo.</text>
+<rect x="74" y="325" width="235" height="52" rx="10" fill="url(#cyan)"/><text x="191" y="359" fill="#05151d" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="700">RADIOS ANDROID</text>
+<rect x="326" y="325" width="115" height="52" rx="10" fill="#10232c" stroke="#2c4d5b"/><text x="384" y="359" fill="#c8dce5" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" font-weight="700">1.0.1</text>
+<g transform="translate(1100 78)"><circle cx="159" cy="150" r="126" fill="#09151e" stroke="#1b3b48" stroke-width="22"/><path d="M63 231A126 126 0 1 1 260 226" fill="none" stroke="url(#cyan)" stroke-width="13" stroke-linecap="round"/><path d="M159 150L234 87" stroke="#edb75d" stroke-width="8" stroke-linecap="round"/><circle cx="159" cy="150" r="14" fill="#edf8fb"/><text x="159" y="213" text-anchor="middle" fill="#edf8fb" font-family="Arial,sans-serif" font-size="21" font-weight="700" letter-spacing="4">TU TABLERO</text></g>
+</svg>

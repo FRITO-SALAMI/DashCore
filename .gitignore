@@ -1,0 +1,6 @@
+*.apk
+*.jks
+*.keystore
+*.properties
+.env*
+*.log
