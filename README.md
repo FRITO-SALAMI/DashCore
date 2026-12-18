@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.0.1-arm32-actual-20261218/DashCore-1.0.1-arm32-ligera-actual.apk"><b>↓ Descargar ARM32</b></a> ·
-  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.0.1/DashCore-1.0.1-arm64.apk"><b>↓ Descargar ARM64</b></a> ·
+  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.0.1-arm32-actual-20261218/DashCore-1.0.1-arm64-ligera-actual.apk"><b>↓ Descargar ARM64</b></a> ·
   <a href="INSTALLATION.md">Cómo instalar</a> · <a href="FAQ.md">Preguntas frecuentes</a>
 </p>
 
@@ -65,7 +65,7 @@ La pantalla de descarga indica el tamaño del mapa y el espacio libre necesario.
 | Descarga | Equipo |
 |---|---|
 | [**DashCore ARM32**](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.0.1-arm32-actual-20261218/DashCore-1.0.1-arm32-ligera-actual.apk) | Radios con Android de 32 bits y procesador ARM. |
-| [**DashCore ARM64**](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.0.1/DashCore-1.0.1-arm64.apk) | Radios con Android y procesador ARM de 64 bits. |
+| [**DashCore ARM64**](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.0.1-arm32-actual-20261218/DashCore-1.0.1-arm64-ligera-actual.apk) | Radios con Android y procesador ARM de 64 bits. |
 | [**DashLink 1.0.1**](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.0.1/DashLink-1.0.1.apk) | Aplicación complementaria para el teléfono, Android 7 o posterior. |
 
 **DashCore requiere Android 6.0 o posterior.** Se instala como una aplicación. Puedes elegirlo como pantalla de inicio desde los ajustes de Android. Las funciones OBD2 y de audio dependen del adaptador, el vehículo y las capacidades de la radio.
