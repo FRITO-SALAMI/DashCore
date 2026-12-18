@@ -22,7 +22,7 @@ Instala [DashLink 1.0.1](https://github.com/FRITO-SALAMI/DashCore/releases/downl
 
 ## Actualizaciones
 
-Descarga las nuevas versiones desde este repositorio. Para actualizar una instalación oficial compatible, abre la nueva APK sobre la anterior. Las instalaciones de prueba pueden usar una identidad o firma diferente y permanecer como una app separada.
+Descarga las nuevas versiones desde este repositorio. Para actualizar una instalación oficial compatible, abre la nueva APK sobre la anterior.
 
 Los mapas y complementos de la tienda se descargan por separado de la APK.
 
