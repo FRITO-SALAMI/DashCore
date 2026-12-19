@@ -1,4 +1,15 @@
-# DashCore 1.0.1
+# Novedades de DashCore
+
+## 1.0.1 · Actualización del 19 de diciembre de 2026
+
+- Estilos renombrados a EV-Modern, Dash Smash y Glass Glup.
+- Tesla conserva sus componentes al ajustar colores, bordes, redondeado y opacidad.
+- Escucha previa de voces descargadas desde Tienda → Adicional.
+- APK ligeras para ARM32 y ARM64.
+
+[Descargar esta actualización](https://github.com/FRITO-SALAMI/DashCore/releases/tag/v1.0.1-actual-20261219)
+
+## 1.0.1 · Versión anterior
 
 - Diseños para radios con widgets que se pueden organizar, editar, añadir y quitar.
 - Personalización del vehículo y formulario para añadir marca, modelo, fotografías y logo.
@@ -7,8 +18,6 @@
 - Calles e intersecciones más visibles en Cockpit y mejoras de cobertura del mapa.
 - Mapas organizados por país y disponibles desde la tienda.
 - Voces descargables y seleccionables para las indicaciones de navegación.
-- Animación de arranque con la selección y configuración del usuario, intervalo de tres minutos y control del retorno de la cámara de reversa.
-- Taller que muestra los complementos pendientes de descarga.
-- Aplicaciones firmadas para distribución: DashCore ARM32, DashCore ARM64 y DashLink.
+- Animación de arranque configurable y taller con complementos pendientes de descarga.
 
-[Descargar la versión oficial](https://github.com/FRITO-SALAMI/DashCore/releases/tag/v1.0.1)
+[Publicación anterior](https://github.com/FRITO-SALAMI/DashCore/releases/tag/v1.0.1)

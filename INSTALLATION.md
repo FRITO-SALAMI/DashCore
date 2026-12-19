@@ -1,7 +1,7 @@
 # Instalar DashCore 1.0.1
 
 1. Consulta si tu radio utiliza Android ARM de 32 o 64 bits.
-2. Descarga la APK correspondiente desde [la versión oficial](https://github.com/FRITO-SALAMI/DashCore/releases/tag/v1.0.1).
+2. Descarga la APK correspondiente desde [la versión oficial](https://github.com/FRITO-SALAMI/DashCore/releases/latest).
 3. Cópiala a la memoria interna de la radio y ábrela. Permite instalar aplicaciones desde ese origen cuando Android lo solicite.
 4. Abre DashCore, selecciona tu vehículo y configura la conexión que quieras utilizar.
 5. Para usarlo como inicio, selecciona DashCore en la opción de pantalla de inicio de Android. El nombre del ajuste puede variar según la radio.
