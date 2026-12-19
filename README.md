@@ -13,6 +13,7 @@
   <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.0.1-actual-20261219/DashCore-1.0.1-ARM64.apk"><img alt="Descargar ARM64" src="https://img.shields.io/badge/↓_Descargar-ARM64-2863b2?style=for-the-badge&logo=android&logoColor=white"></a>
 </p>
 <p align="center">
+  <a href="https://dashapk.vercel.app/">Sitio oficial de descargas</a> ·
   <a href="https://github.com/FRITO-SALAMI/DashCore/releases/latest">Última publicación</a> ·
   <a href="INSTALLATION.md">Cómo instalar</a> · <a href="FAQ.md">Preguntas frecuentes</a> ·
   <a href="CHANGELOG.md">Novedades</a>
