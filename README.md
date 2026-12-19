@@ -72,4 +72,12 @@ La ubicación requiere señal GPS. El clima y las nuevas descargas requieren con
 
 [Abre un reporte](https://github.com/FRITO-SALAMI/DashCore/issues/new) con el modelo de radio, la versión de Android y los pasos para reproducir el problema. Evita compartir datos personales.
 
+
+## Bríndanos un café
+
+¿Te gusta DashCore? Puedes apoyar el desarrollo del proyecto invitándonos un café.
+
+<p align="center">
+  <a href="https://ko-fi.com/dashcoreapp"><img alt="Bríndanos un café en Ko-fi" src="https://img.shields.io/badge/☕_Bríndanos_un_café-Ko--fi-ff5e5b?style=for-the-badge&logo=kofi&logoColor=white"></a>
+</p>
 <p align="center"><b>DashCore · Tu tablero, tu vehículo, tu estilo.</b><br>By Frito-Salami</p>
