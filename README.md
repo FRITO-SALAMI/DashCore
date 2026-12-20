@@ -6,7 +6,6 @@
     <a href="https://github.com/FRITO-SALAMI/DashCore/releases/latest"><img src="https://img.shields.io/github/v/release/FRITO-SALAMI/DashCore?label=versi%C3%B3n&amp;color=08b9ca" alt="Versión publicada"></a>
     <a href="https://github.com/FRITO-SALAMI/DashCore/releases"><img src="https://img.shields.io/github/downloads/FRITO-SALAMI/DashCore/total?label=descargas&amp;color=08b9ca" alt="Descargas de GitHub"></a>
     <a href="#compatibilidad"><img src="https://img.shields.io/badge/Android-6.0%2B-3ddc84?logo=android&amp;logoColor=white" alt="Android 6.0 o posterior"></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-derechos_reservados-72869b" alt="Licencia de DashCore: derechos reservados"></a>
   </p>
   <p>
     <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.0.8/DashCore-1.0.8-arm32.apk"><img src="https://img.shields.io/badge/DESCARGAR-ARM32-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar DashCore para Android ARM de 32 bits"></a>
@@ -23,6 +22,11 @@
 
 Los recursos grandes se descargan desde la app cuando los necesitas. El instalador se mantiene ligero y los recursos ya instalados se guardan en el equipo.
 
+<p align="center">
+  <img src="assets/style-special-edition.png" alt="Special Edition: vehículo blanco, paneles negros, iluminación roja y controles de música" width="100%">
+  <br><b>Special Edition</b> · Cristal negro y acentos rojos.
+</p>
+
 ## Qué puedes hacer
 
 | Función | En DashCore |
@@ -36,9 +40,40 @@ Los recursos grandes se descargan desde la app cuando los necesitas. El instalad
 | **Clima y saludo** | Consultar la temperatura exterior mediante **Open-Meteo** y usar un saludo neural latino en español. |
 | **Cuenta y preferencias** | Guardar y recuperar los ajustes compatibles de tu cuenta. |
 
+## Galería de diseños
+
+Cada estilo tiene su propia personalidad. Estas capturas muestran la interfaz y ejemplos de sus indicadores; la información disponible depende del vehículo y de la conexión.
+
+### Cyan Cockpit
+
 <p align="center">
   <img src="assets/cyan-cockpit.png" alt="Cyan Cockpit: velocímetro, vehículo y accesos cian sobre paneles negros" width="100%">
 </p>
+
+### GLE y EV-Modern
+
+| GLE | EV-Modern |
+|---|---|
+| <img src="assets/style-gle.png" alt="GLE: instrumentación panorámica y relieve de la isla sobre fondo azul" width="100%"> | <img src="assets/style-ev-modern.png" alt="EV-Modern: velocímetro circular, vehículo desde atrás y acentos cian" width="100%"> |
+
+### Neon World y Orbit World
+
+| Neon World | Orbit World |
+|---|---|
+| <img src="assets/style-neon-world.png" alt="Neon World: mapa mundial con contornos luminosos" width="100%"> | <img src="assets/style-orbit-world.png" alt="Orbit World: globo terrestre e instrumentos sobre fondo oscuro" width="100%"> |
+
+## Explora DashCore
+
+<p align="center">
+  <img src="assets/dashboard.png" alt="Sporty: vehículo, reproductor de música y accesos rápidos con iluminación cian" width="100%">
+  <br><b>Tu vehículo y tu música, a mano.</b>
+</p>
+
+| Tienda de estilos | Mi Taller |
+|---|---|
+| <img src="assets/store.png" alt="Tienda de DashCore con la galería de estilos disponibles" width="100%"> | <img src="assets/workshop.png" alt="Mi Taller con vistas del vehículo, aros y opciones de personalización" width="100%"> |
+
+Elige un diseño, configura tu vehículo y descarga los complementos que quieras utilizar desde la app.
 
 ## Instálalo y empieza
 
@@ -95,6 +130,10 @@ Si DashCore te resulta útil, puedes apoyar su desarrollo con una aportación vo
 <p align="center"><a href="https://www.paypal.com/paypalme/edwinhdrd">Donar directamente con PayPal</a></p>
 
 ## Licencia y créditos
+
+<p>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-derechos_reservados-72869b" alt="Licencia de DashCore: derechos reservados"></a>
+</p>
 
 DashCore mantiene las condiciones de su [licencia publicada](LICENSE): **todos los derechos reservados**. Las bibliotecas, datos y recursos de terceros conservan sus propias licencias.
 
