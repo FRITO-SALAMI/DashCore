@@ -1,17 +1,27 @@
-# Datos y permisos en DashCore
+# Datos y permisos
 
-DashCore utiliza los permisos según las funciones que decidas configurar:
+Los permisos se utilizan según las funciones que configures en DashCore.
 
-- **Ubicación:** posición en el mapa, navegación y consulta del clima de la zona.
-- **Bluetooth y dispositivos conectados:** enlace con adaptadores y equipos compatibles.
-- **Música:** información de reproducción y controles de los reproductores autorizados por el usuario.
-- **Imágenes y archivos seleccionados:** fotografías del vehículo, logos, fondos y recursos que importes.
-- **Micrófono, si usas grabaciones:** creación de indicaciones personales de navegación.
+| Dato o acceso | Para qué se utiliza |
+|---|---|
+| **Ubicación** | Posición en el mapa, funciones de navegación y clima de la zona. |
+| **Bluetooth y USB** | Conexión con adaptadores y dispositivos compatibles. |
+| **Música** | Información y controles de los reproductores a los que autorices acceso. |
+| **Archivos elegidos por ti** | Fotos del vehículo, logos, fondos, GIFs y recursos que importes. |
+| **Cuenta** | Inicio de sesión y guardado o recuperación de preferencias compatibles y recursos asociados. |
 
-La cuenta permite guardar y recuperar preferencias y recursos asociados, incluidas imágenes personalizadas cuando se realiza una copia de la cuenta. Algunas funciones, como iniciar sesión, consultar el clima, buscar novedades o descargar mapas y complementos, se conectan a servicios en línea.
+## Conexiones a Internet
 
-Los mapas y voces que ya están descargados se utilizan localmente. Puedes administrar los permisos desde los ajustes de Android.
+La app puede conectarse para iniciar sesión, guardar o recuperar datos de la cuenta, comprobar actualizaciones y descargar recursos.
 
-Para reportes públicos, no incluyas contraseñas, tokens, imágenes personales ni ubicaciones que quieras mantener privadas. Si necesitas ayuda con la app, [abre un reporte](https://github.com/FRITO-SALAMI/DashCore/issues/new) con una descripción general del problema.
+Al consultar el clima, **Open-Meteo** recibe las coordenadas de la zona consultada y los datos habituales de una conexión a su servicio. Al abrir el mapa de Internet, el proveedor recibe las solicitudes de las teselas de la zona visible. Si abres enlaces o aplicaciones externas, se aplican también sus condiciones y políticas.
+
+Los países descargados se dibujan localmente. La caché y los recursos instalados se conservan en el equipo hasta que los elimines o borres los datos de la app. La copia de una cuenta puede incluir imágenes personalizadas cuando utilices esa función.
+
+## Tus controles
+
+Puedes cambiar los permisos desde los ajustes de Android y elegir el mapa local para dibujar la cartografía sin solicitar teselas de Internet. Borrar los datos o desinstalar puede eliminar los archivos y ajustes locales; guarda antes lo que quieras conservar.
+
+Para reportes públicos, no incluyas contraseñas, tokens, matrículas, fotos personales ni ubicaciones que quieras mantener privadas. [Pide ayuda con una descripción general del problema](https://github.com/FRITO-SALAMI/DashCore/issues/new).
 
 [Volver a DashCore](README.md)

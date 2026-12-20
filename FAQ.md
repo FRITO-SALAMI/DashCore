@@ -1,39 +1,75 @@
 # Preguntas frecuentes
 
-**¿Qué incluye la tienda?**
+<details><summary><b>¿Necesito OBD2?</b></summary>
 
-Diseños, estilos para radios, fondos, animaciones de arranque, complementos del vehículo, mapas y voces. Cada sección muestra sus opciones y descargas disponibles.
+No para usar el tablero, la música y la ubicación GPS. Los datos del motor y el diagnóstico requieren señales del vehículo y un adaptador compatible.
 
-**¿Puedo añadir un vehículo que no aparece?**
+</details>
 
-Sí. En Mi taller, pulsa Añadir mi vehículo. Completa la marca, el modelo y la foto de frente. También puedes añadir imágenes laterales, del motor y un logo.
+<details><summary><b>¿Qué APK debo descargar?</b></summary>
 
-**¿Cómo edito los widgets?**
+ARM32 para Android ARM de 32 bits y ARM64 para Android ARM de 64 bits. La arquitectura del procesador no siempre coincide con la del sistema instalado. Consulta al fabricante si tienes dudas.
 
-Mantén uno pulsado dos segundos en los diseños de RADIOS. Desde su editor puedes modificarlo y acceder a las opciones de organización. Para la apariencia del vehículo, mantén su cuadro pulsado tres segundos.
+</details>
 
-**¿Los mapas funcionan sin internet?**
+<details><summary><b>¿Por qué la APK pesa poco y después hay descargas?</b></summary>
 
-Sí, después de descargar e instalar el país. La señal GPS sigue siendo necesaria para conocer la posición. Las nuevas descargas y la actualización del clima requieren conexión.
+El instalador ronda los 3,90 MB. Los mapas, la biblioteca de GIFs y los complementos completos se descargan cuando los eliges y ocupan espacio adicional.
 
-**¿Cómo cambio la voz?**
+</details>
 
-En Tienda → Adicional, descarga una voz y selecciona Usar. Puedes probarla desde los ajustes del mapa.
+<details><summary><b>¿Debo descargar el país y todas sus ciudades?</b></summary>
 
-**¿Necesito OBD2 para usar DashCore?**
+No. El país completo incluye esas zonas y bloquea las descargas redundantes. Una ciudad es una alternativa más pequeña cuando no tienes el país completo.
 
-Puedes utilizar la interfaz, la música y el GPS sin OBD2. Los datos del motor y el diagnóstico requieren un adaptador compatible y las señales que admita tu vehículo.
+</details>
 
-**¿La animación se repetirá al salir de reversa?**
+<details><summary><b>¿El mapa funciona sin Internet?</b></summary>
 
-Regresar de la cámara no prepara una nueva animación de arranque. El inicio automático respeta un intervalo de tres minutos para los nuevos arranques.
+Sí con un país descargado. La caché del mapa de Internet también puede mostrar las teselas almacenadas, pero no cubre zonas que nunca descargaste. La posición necesita señal GPS.
 
-**¿Qué APK debo instalar?**
+</details>
 
-La que corresponda a la arquitectura de Android de tu radio: ARM32 o ARM64. Consulta [la guía de instalación](INSTALLATION.md).
+<details><summary><b>¿Tengo que iniciar navegación para ver el mapa?</b></summary>
 
-**¿Dónde reporto un problema?**
+No. Puedes utilizar el visor y seguir tu posición sin una ruta activa. Las indicaciones y el cálculo de rutas requieren los datos compatibles correspondientes.
 
-En [Issues](https://github.com/FRITO-SALAMI/DashCore/issues). Describe la radio, su versión de Android y los pasos del problema. Evita publicar datos personales.
+</details>
 
-[Volver a DashCore](README.md)
+<details><summary><b>¿La temperatura en modo GPS es la del motor?</b></summary>
+
+No: es la temperatura exterior de la zona obtenida mediante Open-Meteo. La temperatura del motor requiere una lectura OBD2 compatible. El clima necesita conexión para actualizarse.
+
+</details>
+
+<details><summary><b>¿Cómo dejo un GIF reproduciéndose continuamente?</b></summary>
+
+Abre la sección de GIFs, descarga la biblioteca o importa uno compatible, selecciónalo y activa «Repetir GIF sin parar».
+
+</details>
+
+<details><summary><b>¿Por qué falta la carátula o el título de la música?</b></summary>
+
+Depende de lo que facilite el reproductor y la radio. Revisa la fuente seleccionada y los accesos de música. Algunos sistemas Bluetooth entregan información limitada.
+
+</details>
+
+<details><summary><b>¿Tengo que donar para descargar la APK?</b></summary>
+
+Los enlaces de los instaladores oficiales están en Releases. Los botones de Ko-fi y PayPal permiten apoyar voluntariamente el proyecto y no son un paso del proceso de descarga.
+
+</details>
+
+<details><summary><b>¿DashCore es de código abierto?</b></summary>
+
+Este repositorio público distribuye la presentación, las guías y los instaladores. La licencia pública de DashCore declara derechos reservados; los componentes de terceros conservan sus propias condiciones. Consulta LICENSE y los créditos.
+
+</details>
+
+<details><summary><b>¿Dónde pido ayuda?</b></summary>
+
+Abre un issue con el modelo de radio, Android, versión de DashCore y pasos para reproducir el problema. No publiques contraseñas, datos del vehículo ni ubicaciones personales.
+
+</details>
+
+[Guía de uso](USER_GUIDE.md) · [Instalación](INSTALLATION.md) · [Volver a DashCore](README.md)

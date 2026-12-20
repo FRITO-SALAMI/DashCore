@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" role="img" aria-labelledby="title desc">
+  <title id="title">DashCore</title>
+  <desc id="desc">Una D abierta con arco de velocímetro y aguja cian sobre azul oscuro.</desc>
+  <defs>
+    <linearGradient id="surface" x2="1" y2="1"><stop stop-color="#102733"/><stop offset="1" stop-color="#061118"/></linearGradient>
+    <linearGradient id="accent" x2="1" y2="1"><stop stop-color="#8ff6eb"/><stop offset=".5" stop-color="#17dce8"/><stop offset="1" stop-color="#25aaff"/></linearGradient>
+  </defs>
+  <rect x="1" y="1" width="158" height="158" rx="38" fill="url(#surface)" stroke="#28414d"/>
+  <path d="M45 43H77C111 43 128 63 128 80S111 117 77 117H45V101H76C99 101 111 91 111 80S99 59 76 59H45Z" fill="url(#accent)"/>
+  <path d="M37 80A43 43 0 0 1 50 49" fill="none" stroke="#eafcfe" stroke-width="7" stroke-linecap="round"/>
+  <path d="M37 80A43 43 0 0 0 50 111" fill="none" stroke="#29cde2" stroke-width="7" stroke-linecap="round" opacity=".35"/>
+  <path d="M73 91L98 68L83 100Z" fill="#eafcfe"/>
+  <circle cx="77" cy="96" r="5" fill="#eafcfe"/>
+</svg>

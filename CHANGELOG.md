@@ -1,5 +1,18 @@
 # Novedades de DashCore
 
+## 1.0.8 · 20 de diciembre de 2026
+
+- Primer inicio en este orden: bienvenida, idioma, vehículo, complementos y conexión.
+- Cyan Cockpit incluido en GRATIS.
+- Ajustes claros para el visor 2D/3D, orientación, posición y zoom.
+- Caché del mapa de Internet y país completo sin descargas de ciudades redundantes.
+- Filtros para reducir deriva y lecturas GPS falsas antes de actualizar velocidad y viajes.
+- Biblioteca opcional de siete GIFs con repetición configurable.
+- Saludo neural latino en español y clima con Open-Meteo.
+- Botones de recursos más compactos e instaladores de aproximadamente 3,90 MB.
+
+[Descargar 1.0.8](https://github.com/FRITO-SALAMI/DashCore/releases/tag/v1.0.8)
+
 ## 1.0.1 · Actualización del 19 de diciembre de 2026
 
 - Estilos renombrados a EV-Modern, Dash Smash y Glass Glup.
