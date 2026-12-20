@@ -22,11 +22,6 @@
 
 Los recursos grandes se descargan desde la app cuando los necesitas. El instalador se mantiene ligero y los recursos ya instalados se guardan en el equipo.
 
-<p align="center">
-  <img src="assets/style-special-edition.png" alt="Special Edition: vehículo blanco, paneles negros, iluminación roja y controles de música" width="100%">
-  <br><b>Special Edition</b> · Cristal negro y acentos rojos.
-</p>
-
 ## Qué puedes hacer
 
 | Función | En DashCore |
@@ -40,40 +35,9 @@ Los recursos grandes se descargan desde la app cuando los necesitas. El instalad
 | **Clima y saludo** | Consultar la temperatura exterior mediante **Open-Meteo** y usar un saludo neural latino en español. |
 | **Cuenta y preferencias** | Guardar y recuperar los ajustes compatibles de tu cuenta. |
 
-## Galería de diseños
-
-Cada estilo tiene su propia personalidad. Estas capturas muestran la interfaz y ejemplos de sus indicadores; la información disponible depende del vehículo y de la conexión.
-
-### Cyan Cockpit
-
 <p align="center">
   <img src="assets/cyan-cockpit.png" alt="Cyan Cockpit: velocímetro, vehículo y accesos cian sobre paneles negros" width="100%">
 </p>
-
-### GLE y EV-Modern
-
-| GLE | EV-Modern |
-|---|---|
-| <img src="assets/style-gle.png" alt="GLE: instrumentación panorámica y relieve de la isla sobre fondo azul" width="100%"> | <img src="assets/style-ev-modern.png" alt="EV-Modern: velocímetro circular, vehículo desde atrás y acentos cian" width="100%"> |
-
-### Neon World y Orbit World
-
-| Neon World | Orbit World |
-|---|---|
-| <img src="assets/style-neon-world.png" alt="Neon World: mapa mundial con contornos luminosos" width="100%"> | <img src="assets/style-orbit-world.png" alt="Orbit World: globo terrestre e instrumentos sobre fondo oscuro" width="100%"> |
-
-## Explora DashCore
-
-<p align="center">
-  <img src="assets/dashboard.png" alt="Sporty: vehículo, reproductor de música y accesos rápidos con iluminación cian" width="100%">
-  <br><b>Tu vehículo y tu música, a mano.</b>
-</p>
-
-| Tienda de estilos | Mi Taller |
-|---|---|
-| <img src="assets/store.png" alt="Tienda de DashCore con la galería de estilos disponibles" width="100%"> | <img src="assets/workshop.png" alt="Mi Taller con vistas del vehículo, aros y opciones de personalización" width="100%"> |
-
-Elige un diseño, configura tu vehículo y descarga los complementos que quieras utilizar desde la app.
 
 ## Instálalo y empieza
 
