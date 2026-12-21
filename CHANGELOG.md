@@ -4,6 +4,7 @@
 
 - Estilo circular nuevo para radios cuadrados; paneles y fotografías se ajustan a radios panorámicos de hasta 15 pulgadas.
 - Edición de widgets con vista previa en vivo. Fondo detrás de widgets y fondo completo se configuran por separado.
+- Atrás regresa una etapa por pulsación en tienda y animaciones de arranque; los ajustes de tamaño se previsualizan mientras se arrastra.
 - Más previews visibles en la biblioteca y mejoras de la máscara de color, las texturas y el giro de los modelos 3D.
 - Campo Año para cambiar los números del rótulo y flujo directo desde GPS a la apariencia del vehículo.
 - Navegación por voz y recálculo al detectar desvíos; teselas online con mapas `.map` offline de respaldo.
