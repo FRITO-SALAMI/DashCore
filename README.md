@@ -35,8 +35,30 @@ Los recursos grandes se descargan desde la app cuando los necesitas. El instalad
 | **Clima y saludo** | Consultar la temperatura exterior mediante **Open-Meteo** y usar un saludo neural latino en español. |
 | **Cuenta y preferencias** | Guardar y recuperar los ajustes compatibles de tu cuenta. |
 
+## Galería de DashCore
+
+### Orbit World
+
 <p align="center">
-  <img src="assets/cyan-cockpit.png" alt="Cyan Cockpit: velocímetro, vehículo y accesos cian sobre paneles negros" width="100%">
+  <img src="assets/style-orbit-world.png" alt="Orbit World: Planeta e instrumentos con iluminación azul." width="100%" loading="lazy">
+</p>
+
+### Neon World
+
+<p align="center">
+  <img src="assets/style-neon-world.png" alt="Neon World: Contornos luminosos sobre un mapa mundial." width="100%" loading="lazy">
+</p>
+
+### DashCore
+
+<p align="center">
+  <img src="assets/style-dashcore-home.png" alt="DashCore: Vehículo, música y accesos en tu pantalla de inicio." width="100%" loading="lazy">
+</p>
+
+### Cyan Cockpit
+
+<p align="center">
+  <img src="assets/style-cyan-cockpit.png" alt="Cyan Cockpit: Paneles negros, vehículo y acentos cian." width="100%" loading="lazy">
 </p>
 
 ## Instálalo y empieza
