@@ -1,5 +1,17 @@
 # Novedades de DashCore
 
+## 1.0.9 · 21 de diciembre de 2026
+
+- Estilo circular nuevo para radios cuadrados; paneles y fotografías se ajustan a radios panorámicos de hasta 15 pulgadas.
+- Edición de widgets con vista previa en vivo. Fondo detrás de widgets y fondo completo se configuran por separado.
+- Más previews visibles en la biblioteca y mejoras de la máscara de color, las texturas y el giro de los modelos 3D.
+- Campo Año para cambiar los números del rótulo y flujo directo desde GPS a la apariencia del vehículo.
+- Navegación por voz y recálculo al detectar desvíos; teselas online con mapas `.map` offline de respaldo.
+- La app conserva las zonas de mapa cargadas, pide solo el área visible con margen y admite zoom según la velocidad y nombres de calles cercanas.
+- Instaladores ARM32 y ARM64 de 4,49 MB con la firma pública conservada.
+
+[Descargar 1.0.9](https://github.com/FRITO-SALAMI/DashCore/releases/tag/v1.0.9)
+
 ## 1.0.8 · 20 de diciembre de 2026
 
 - Primer inicio en este orden: bienvenida, idioma, vehículo, complementos y conexión.
@@ -34,3 +46,4 @@
 - Animación de arranque configurable y taller con complementos pendientes de descarga.
 
 [Publicación anterior](https://github.com/FRITO-SALAMI/DashCore/releases/tag/v1.0.1)
+
