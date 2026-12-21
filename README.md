@@ -8,17 +8,19 @@
     <a href="#compatibilidad"><img src="https://img.shields.io/badge/Android-6.0%2B-3ddc84?logo=android&amp;logoColor=white" alt="Android 6.0 o posterior"></a>
   </p>
   <p>
-    <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.0.8/DashCore-1.0.8-arm32.apk"><img src="https://img.shields.io/badge/DESCARGAR-ARM32-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar DashCore para Android ARM de 32 bits"></a>
-    <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.0.8/DashCore-1.0.8-arm64.apk"><img src="https://img.shields.io/badge/DESCARGAR-ARM64-2184d3?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar DashCore para Android ARM de 64 bits"></a>
+    <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.0.9/DashCore-1.0.9-arm32.apk"><img src="https://img.shields.io/badge/DESCARGAR-ARM32-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar DashCore para Android ARM de 32 bits"></a>
+    <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.0.9/DashCore-1.0.9-arm64.apk"><img src="https://img.shields.io/badge/DESCARGAR-ARM64-2184d3?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar DashCore para Android ARM de 64 bits"></a>
     <a href="https://dashapk.vercel.app/"><img src="https://img.shields.io/badge/WEB-OFICIAL-142c3b?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="Visitar la página oficial de DashCore"></a>
   </p>
-  <p><b>Versión 1.0.8 · aproximadamente 3,90 MB por APK</b></p>
+  <p><b>Versión 1.0.9 · 4,49 MB por APK</b></p>
   <p><a href="INSTALLATION.md">Instalación</a> · <a href="USER_GUIDE.md">Guía de uso</a> · <a href="FAQ.md">Preguntas frecuentes</a> · <a href="CHANGELOG.md">Novedades</a></p>
 </div>
 
 ---
 
 **DashCore** reúne controles de música, información del vehículo, mapas y accesos a tus aplicaciones. Se instala como una aplicación de Android y puedes elegirlo como pantalla de inicio si tu radio lo permite.
+
+La versión 1.0.9 incorpora un estilo circular para radios Android cuadrados, paneles que se ajustan a pantallas panorámicas, personalización de widgets con vista previa, correcciones de pintura en vehículos 3D y rutas online/offline con guía por voz. Consulta las [novedades de 1.0.9](https://github.com/FRITO-SALAMI/DashCore/releases/tag/v1.0.9).
 
 Los recursos grandes se descargan desde la app cuando los necesitas. El instalador se mantiene ligero y los recursos ya instalados se guardan en el equipo.
 
@@ -128,3 +130,4 @@ Mapas © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyrigh
 Consulta las [licencias y atribuciones de terceros](THIRD_PARTY_NOTICES.md). Las marcas de vehículos y de Android pertenecen a sus respectivos titulares; DashCore es un proyecto independiente.
 
 <p align="center"><img src="assets/dashcore-logo.svg" width="52" alt="Logo de DashCore"><br><b>DashCore · By Frito-Salami</b></p>
+
