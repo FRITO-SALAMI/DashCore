@@ -12,7 +12,7 @@
   </p>
   <p>
     <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.10.0/DashCore-1.10.0-arm64.apk"><img src="https://img.shields.io/badge/64_bits-ARM64-2184d3?logo=android&amp;logoColor=white" alt="Descargar DashCore para Android ARM de 64 bits"></a>
-    <a href="https://dashapk.vercel.app/"><img src="https://img.shields.io/badge/WEB-OFICIAL-142c3b?logo=googlechrome&amp;logoColor=white" alt="Visitar la página oficial de DashCore"></a>
+    <a href="https://frito-salami.github.io/DashCore/"><img src="https://img.shields.io/badge/WEB-OFICIAL-142c3b?logo=googlechrome&amp;logoColor=white" alt="Visitar la página oficial de DashCore"></a>
   </p>
   <p><b>Versión 1.10.0 · 1,69 MB por APK</b></p>
   <p>¿Radio Android chino? Descarga la de <b>32 bits</b>: es la que usan casi todos.</p>
