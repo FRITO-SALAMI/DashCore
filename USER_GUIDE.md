@@ -43,7 +43,7 @@ Toca dos veces el mapa para abrirlo. Los botones están a los lados: a la izquie
 
 1. Entra en **Tienda → MAPAS** y elige tu país.
 2. Descarga la región por donde conduces. La pantalla muestra lo que ocupa.
-3. Si cruzas de una región a otra, descarga ambas: el mapa las une.
+3. Si cruzas de una región a otra, descarga ambas: el mapa y las rutas las unen.
 
 Si falta conexión o región, el mapa te lo avisa y te lleva a la descarga. Cuando vuelve Internet, se completa solo.
 
@@ -51,13 +51,16 @@ Si falta conexión o región, el mapa te lo avisa y te lleva a la descarga. Cuan
 
 1. Pulsa **Buscar** y escribe una calle o un lugar. Funciona sin Internet dentro de las regiones descargadas.
 2. Elige el resultado y pulsa **Ir**.
-3. Para terminar, pulsa **Detener**.
+3. Si falta mapa para llegar, pulsa **Descargar y guiarme**. Primero bajan las zonas del camino y la guía empieza sola; el resto sigue descargándose.
+4. Para terminar, pulsa la **✕** de la tarjeta del viaje.
 
 La voz en tu idioma se descarga al abrir el mapa por primera vez con Internet y después funciona sin conexión. Puedes cambiarla en los ajustes del mapa.
 
 ## Música y accesos
 
-DashCore detecta el reproductor que suena y lo sigue. En la pantalla completa, el botón junto al volumen muestra su icono y lo abre. Arrastra la barra para cambiar el minuto.
+DashCore detecta el reproductor que suena y lo sigue. En la pantalla completa, el botón junto al volumen muestra su icono y lo abre; mantenlo pulsado para elegir otra aplicación. Arrastra la barra para cambiar el minuto.
+
+Para escuchar una memoria, conéctala y elige **USB** en la parte de arriba. Tienes canciones, álbumes, artistas y carpetas.
 
 Concede los accesos que la app solicite para leer y controlar la música. Los controles y la información disponible dependen del reproductor y del sistema de la radio.
 
@@ -67,6 +70,7 @@ Si faltan título, artista o carátula con Bluetooth, revisa la fuente y los per
 
 - Elige **Cyan Cockpit** desde **Tienda → GRATIS** o explora los otros diseños.
 - En el inicio editable, mantén pulsado el widget dos segundos para abrir sus opciones. La personalización disponible depende del estilo.
+- Si quieres empezar de nuevo, usa **Restablecer** al editar los widgets: vuelven a su sitio original.
 - En la sección de GIFs, pulsa **Descargar biblioteca**. Los siete GIFs se descargan, verifican y extraen dentro de la app.
 - Elige un GIF, abre su vista previa y pulsa **Usar este GIF**.
 - Activa **Repetir GIF sin parar** para reproducción continua. Si lo desactivas, la reproducción se detiene al terminar.
@@ -77,7 +81,7 @@ La biblioteca es opcional y ocupa espacio adicional al de la APK. También puede
 
 En **Ajustes → Inicio y bienvenida → Saludo**, activa el saludo, elige el nombre y escucha una muestra. En español, la selección automática dispone de una voz neural latina incluida. Un toque omite la animación y el saludo. Puedes elegir otra voz disponible; la pronunciación de nombres personalizados utiliza una voz local instalada en Android.
 
-Las animaciones de arranque y sus recursos se eligen por separado. Las voces descargadas se utilizan desde el almacenamiento del equipo.
+Las animaciones de arranque y sus recursos se eligen por separado. En sus ajustes, **Imagen** permite usar el vehículo en 360°, una imagen anterior o una foto de tu galería. Las voces descargadas se utilizan desde el almacenamiento del equipo.
 
 ## Cuenta y actualizaciones
 

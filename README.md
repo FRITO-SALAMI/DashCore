@@ -8,13 +8,13 @@
     <a href="#compatibilidad"><img src="https://img.shields.io/badge/Android-6.0%2B-3ddc84?logo=android&amp;logoColor=white" alt="Android 6.0 o posterior"></a>
   </p>
   <p>
-    <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.10.0/DashCore-1.10.0-arm32.apk"><img src="https://img.shields.io/badge/DESCARGAR_PARA_RADIO-32_BITS_·_RECOMENDADA-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar DashCore de 32 bits, recomendada para radios Android"></a>
+    <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.11.0/DashCore-1.11.0-arm32.apk"><img src="https://img.shields.io/badge/DESCARGAR_PARA_RADIO-32_BITS_·_RECOMENDADA-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar DashCore de 32 bits, recomendada para radios Android"></a>
   </p>
   <p>
-    <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.10.0/DashCore-1.10.0-arm64.apk"><img src="https://img.shields.io/badge/64_bits-ARM64-2184d3?logo=android&amp;logoColor=white" alt="Descargar DashCore para Android ARM de 64 bits"></a>
-    <a href="https://frito-salami.github.io/DashCore/"><img src="https://img.shields.io/badge/WEB-OFICIAL-142c3b?logo=googlechrome&amp;logoColor=white" alt="Visitar la página oficial de DashCore"></a>
+    <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.11.0/DashCore-1.11.0-arm64.apk"><img src="https://img.shields.io/badge/64_bits-ARM64-2184d3?logo=android&amp;logoColor=white" alt="Descargar DashCore para Android ARM de 64 bits"></a>
+    <a href="https://dashapk.vercel.app/"><img src="https://img.shields.io/badge/WEB-OFICIAL-142c3b?logo=googlechrome&amp;logoColor=white" alt="Visitar la página oficial de DashCore"></a>
   </p>
-  <p><b>Versión 1.10.0 · 1,69 MB por APK</b></p>
+  <p><b>Versión 1.11.0 · 2,05 MB por APK</b></p>
   <p>¿Radio Android chino? Descarga la de <b>32 bits</b>: es la que usan casi todos.</p>
   <p><a href="INSTALLATION.md">Instalación</a> · <a href="USER_GUIDE.md">Guía de uso</a> · <a href="FAQ.md">Preguntas frecuentes</a> · <a href="CHANGELOG.md">Novedades</a></p>
 </div>
@@ -23,7 +23,7 @@
 
 **DashCore** reúne controles de música, información del vehículo, mapas y accesos a tus aplicaciones. Se instala como una aplicación de Android y puedes elegirlo como pantalla de inicio si tu radio lo permite.
 
-La versión 1.10.0 estrena mapa propio con búsqueda y rutas sin conexión, voz de navegación grabada, detección automática del reproductor que suena, reflejo espejo en los vehículos y una guía rápida. Pesa menos de la mitad que la 1.0.9 y está pensada para radios con 1 GB de RAM o menos. Consulta las [novedades de 1.10.0](CHANGELOG.md).
+La versión 1.11.0 calcula viajes de una provincia a otra sin Internet, descarga con un botón el mapa que falte y empieza a guiarte sola. Suma diez vehículos y un Kia K5 2012 renovado, un reproductor para memorias USB y dos diseños de mapa. Está pensada para radios con 1 GB de RAM o menos. Consulta las [novedades de 1.11.0](CHANGELOG.md).
 
 Los recursos grandes se descargan desde la app cuando los necesitas. El instalador se mantiene ligero y los recursos ya instalados se guardan en el equipo.
 
@@ -33,13 +33,15 @@ Los recursos grandes se descargan desde la app cuando los necesitas. El instalad
 |---|---|
 | **Tableros** | **19 estilos**: 11 gratuitos y 8 Premium. Siete están hechos para radios, con widgets que puedes mover, cambiar y quitar. |
 | **Personalización** | Color principal, secundario, bordes, agujas y paneles desde una paleta. El fondo y las barras acompañan al color que elijas. |
-| **Tu vehículo** | Biblioteca de **21 modelos** con giro 360°, reflejo espejo, pintura, cristales, llantas y posición. Mi Taller abre directamente cada opción. También puedes añadir tus propias imágenes y logo. |
+| **Tu vehículo** | Biblioteca de **28 modelos** con giro 360°, reflejo espejo, pintura, cristales, llantas y posición. Mi Taller abre directamente cada opción. También puedes añadir tus propias imágenes y logo. |
 | **GPS u OBD2** | Velocidad y ubicación con GPS; señales del motor con un adaptador OBD2 compatible, que se vuelve a buscar solo si el coche se enciende más tarde. |
 | **Diagnóstico** | Lectura de códigos de falla y diccionario de **119 códigos** explicados en español, sin conexión. |
-| **Mapas** | **83 países** divididos en regiones. Vista 2D o 3D, búsqueda y rutas sin Internet, y controles grandes a los lados con la parte de arriba libre. |
+| **Mapas** | **83 países** divididos en regiones. Vista 2D o 3D, búsqueda y rutas sin Internet entre las regiones descargadas, tres diseños y controles grandes a los lados. |
+| **Viajes largos** | Si falta mapa, **Descargar y guiarme** baja primero las zonas del camino y la guía empieza sola. Los tableros con mapa muestran el próximo giro. |
 | **Voz de navegación** | Voces grabadas y sin conexión en español, inglés, francés, alemán y portugués: distancias, rotondas, radares, pare y peajes. La música baja mientras hablan. |
-| **Música** | Detecta el reproductor que suena y lo abre con un botón. Pista, carátula, controles y cambio de minuto en reproductores compatibles. |
-| **GIFs y arranque** | Biblioteca de siete GIFs, 16 animaciones de arranque y saludo. Un toque omite el arranque completo. |
+| **Música** | Detecta el reproductor que suena y lo abre con un botón; mantenlo pulsado para elegir otro. Pista, carátula, controles y cambio de minuto en reproductores compatibles. |
+| **Memoria USB** | Reproductor propio con canciones, álbumes, artistas y carpetas, portadas, aleatorio y repetición. Sigue sonando en segundo plano. |
+| **GIFs y arranque** | Biblioteca de siete GIFs, 16 animaciones de arranque y saludo. La animación puede usar tu vehículo en 360°, una imagen anterior o una foto de tu galería. Un toque omite el arranque completo. |
 | **Clima y saludo** | Temperatura exterior mediante **Open-Meteo** y saludo neural latino en español. |
 | **Guía rápida** | Un tutorial para practicar los gestos la primera vez. Se repite desde Ajustes. |
 | **Cuenta y DashLeague** | Guarda y recupera tus ajustes. El ranking se actualiza cuando hay Internet y se puede ver sin conexión. |
@@ -54,27 +56,46 @@ Los recursos grandes se descargan desde la app cuando los necesitas. El instalad
 | **Gratuitos** | Cyan Cockpit · Special Edition · Night Drive · Glow Red · Retro LCD |
 | **Premium** | EV-Modern · Road Atlas · Orbit World · Neon World · Dash Smash · DashCore Link · DashCore Pro |
 
+### Vehículos nuevos en 1.11.0
+
+<p align="center">
+  <img src="assets/vehiculos-1.11.webp" alt="Kia K5 2012, Honda Civic Si 1999 y 2006, Honda CR-V, Hyundai Tucson 2015, Kia Optima EX 2020, Renault Clio V6 2003, Suzuki Jimny Sierra 2023, Daihatsu Hijet Cargo, Toyota Corolla KE80 y Toyota 4Runner." width="100%" loading="lazy">
+</p>
+
+Todos giran 360° y aceptan tu color de pintura y de cristales. Se descargan por separado desde **Mi Garaje**, solo el que elijas. El Kia K5 2012 estrena modelo: si ya lo usas, lo recibes con tu color.
+
 ### Ligera de verdad
 
-| | 1.0.9 | 1.10.0 |
+| | 1.0.9 | 1.11.0 |
 |---|---|---|
-| **Instalador** | 4,49 MB | **1,69 MB** |
+| **Instalador** | 4,49 MB | **2,05 MB** |
 
-En un emulador de Android 6 con 1 GB de RAM, la 1.10.0 usa alrededor del 1 % de un núcleo con el coche parado y entre 2 y 3 % conduciendo con el mapa en pantalla, con menos de 50 MB de memoria. En tu radio puede variar.
+En un emulador de Android 6 con 1 GB de RAM, la 1.11.0 usa entre el 1 y el 2 % de un núcleo con el mapa en pantalla, parado o conduciendo, y entre 50 y 65 MB de memoria. En tu radio puede variar.
 
 ## Galería de DashCore
 
-### Mapa 3D
+### Viajes largos
 
 <p align="center">
-  <img src="assets/preview-1.10-mapa.png" alt="Mapa de DashCore en 3D con controles grandes a los lados. Datos de OpenStreetMap." width="100%" loading="lazy">
+  <img src="assets/preview-1.11-ruta.webp" alt="Ruta de Santo Domingo a Santiago con el próximo giro, los kilómetros que faltan y la hora de llegada. Datos de OpenStreetMap." width="100%" loading="lazy">
+</p>
+<p align="center">
+  <img src="assets/preview-1.11-descargar.webp" alt="Aviso con el botón Descargar y guiarme." width="49%" loading="lazy">
+  <img src="assets/preview-1.11-tablero.webp" alt="Tablero DashCore con el próximo giro en su mapa." width="49%" loading="lazy">
 </p>
 
-### Tablero y guía rápida
+### Memoria USB y guía rápida
 
 <p align="center">
-  <img src="assets/preview-1.10-tablero.png" alt="Tablero DashCore con el vehículo reflejado, la música y el mapa." width="49%" loading="lazy">
+  <img src="assets/preview-1.11-usb.webp" alt="Álbumes de una memoria USB en el reproductor de DashCore." width="49%" loading="lazy">
   <img src="assets/preview-1.10-guia.png" alt="Guía rápida para practicar los gestos." width="49%" loading="lazy">
+</p>
+
+### Sporty y Halo
+
+<p align="center">
+  <img src="assets/style-sporty.webp" alt="Estilo Sporty." width="49%" loading="lazy">
+  <img src="assets/style-halo.webp" alt="Estilo Halo." width="49%" loading="lazy">
 </p>
 
 ### Orbit World
@@ -103,7 +124,7 @@ En un emulador de Android 6 con 1 GB de RAM, la 1.10.0 usa alrededor del 1 % de 
 
 ## Instálalo y empieza
 
-1. Descarga la versión de **[32 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.10.0/DashCore-1.10.0-arm32.apk)**, la indicada para casi todos los radios Android chinos, y ábrela desde la memoria interna. Si Android dice que no es compatible, usa la de [64 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.10.0/DashCore-1.10.0-arm64.apk).
+1. Descarga la versión de **[32 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.11.0/DashCore-1.11.0-arm32.apk)**, la indicada para casi todos los radios Android chinos, y ábrela desde la memoria interna. Si Android dice que no es compatible, usa la de [64 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.11.0/DashCore-1.11.0-arm64.apk).
 2. Abre DashCore y pulsa **Siguiente** en la bienvenida.
 3. Elige el **idioma**. Español viene incluido; los demás se descargan desde esa pantalla.
 4. Selecciona tu **vehículo** y descarga sus complementos en el aviso de mejoras. Puedes dejarlos para después.
@@ -114,13 +135,13 @@ Si quieres usar DashCore como inicio, selecciónalo en los ajustes de pantalla d
 
 ## Prepara el mapa a tu gusto
 
-Toca dos veces el mapa para abrirlo en grande. En sus **Ajustes** eliges la vista **2D o 3D**, la orientación, el zoom, los colores y la voz.
+Toca dos veces el mapa para abrirlo en grande. En sus **Ajustes** eliges la vista **2D o 3D**, la orientación, el zoom, los colores y la voz. En **Capas** cambias el diseño: Ciudad nocturna, Pizarra u Original.
 
 - **Automático:** usa la región descargada y completa lo que falte con Internet.
 - **Online + caché:** guarda hasta **72 MB** de las zonas que veas y las reutiliza sin conexión. En radios con poco espacio usa 24 MB.
 - **Solo offline:** dibuja únicamente las regiones descargadas.
 
-En **Tienda → MAPAS**, elige tu país y descarga tu región. Cada región incluye calles, búsqueda y datos para calcular rutas sin Internet. República Dominicana completa ocupa unos 17,5 MB.
+En **Tienda → MAPAS**, elige tu país y descarga tu región. Cada región incluye calles, búsqueda y datos para calcular rutas sin Internet, y las que descargues se unen para los viajes largos. República Dominicana completa ocupa unos 17,5 MB.
 
 [Mapa, música, vehículos y GIFs paso a paso](USER_GUIDE.md)
 

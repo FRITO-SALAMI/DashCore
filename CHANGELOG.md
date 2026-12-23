@@ -1,5 +1,42 @@
 # Novedades de DashCore
 
+## 1.11.0 · 23 de diciembre de 2026
+
+### Viajes largos y mapa
+
+- Rutas largas sin Internet: las regiones descargadas se unen y el viaje se calcula de punta a punta. Antes solo se podía dentro de una.
+- Si falta mapa para llegar, el botón «Descargar y guiarme» baja primero las zonas del camino y la guía empieza sola en cuanto llegan. También aparece si la conexión está lenta.
+- Elegir otro destino ya no continúa por la ruta anterior.
+- Tarjeta de maniobra nueva: giro, distancia, calle, lo que falta del viaje, destino y hora de llegada.
+- El buscador indica si es ciudad, pueblo, barrio o calle, y una calle con nombre de ciudad ya no esconde la ciudad.
+- Dos diseños nuevos en Capas: Pizarra y Ciudad nocturna. El Original sigue disponible.
+- Todos los estilos con mapa usan el mismo diseño y muestran el próximo giro.
+- La flecha y el vehículo del mapa ocupan menos.
+- La barra de Android vuelve a ocultarse después de usar el teclado.
+
+### Vehículos
+
+- Diez modelos nuevos con giro 360°: Honda Civic Si 1999 y 2006, Honda CR-V, Hyundai Tucson 2015, Kia Optima EX 2020, Renault Clio V6 2003, Suzuki Jimny Sierra 2023, Daihatsu Hijet Cargo, Toyota Corolla KE80 y Toyota 4Runner.
+- Kia K5 2012 con un modelo 3D nuevo: quien ya lo usa lo recibe solo, con su color y sus cristales.
+- Visor más fluido, que conserva el impulso del dedo.
+- Biblioteca de 28 modelos, sin repetidos ni vehículos que solo tenían fotos. Quien ya usa uno retirado lo conserva hasta elegir otro.
+
+### Música y teléfono
+
+- Reproductor propio para memorias USB: canciones, álbumes, artistas y carpetas, con portadas, aleatorio y repetición. Sigue sonando en segundo plano.
+- Selector nuevo de Música, Bluetooth y USB.
+- Mantén pulsado el botón del reproductor para elegir entre las aplicaciones instaladas.
+- Android Auto: detecta la app receptora del radio, puede abrirla al conectar el teléfono y deja una sola voz de navegación. En pruebas: depende de cada radio.
+
+### Estilos y arranque
+
+- Vistas de la tienda renovadas para los 19 estilos e incluidas en la app, sin descargas.
+- La animación de arranque puede usar una imagen anterior o una foto de tu galería, además del vehículo en 360°.
+- «Restablecer este estilo» devuelve los widgets a su sitio, y hay un botón igual al editarlos.
+- El voltaje que no viene del OBD2 se muestra en naranja con un triángulo pequeño.
+
+[Descargar 1.11.0](https://github.com/FRITO-SALAMI/DashCore/releases/tag/v1.11.0)
+
 ## 1.10.0 · 23 de diciembre de 2026
 
 ### Mapa y navegación

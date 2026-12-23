@@ -8,25 +8,25 @@ No para usar el tablero, la música y la ubicación GPS. Los datos del motor y e
 
 <details><summary><b>¿Qué APK debo descargar?</b></summary>
 
-Para radios Android chinos, **la de [32 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.10.0/DashCore-1.10.0-arm32.apk)**. Casi todos traen un Android de 32 bits aunque el procesador sea de 64. Si Android dice que no es compatible, usa la de [64 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.10.0/DashCore-1.10.0-arm64.apk).
+Para radios Android chinos, **la de [32 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.11.0/DashCore-1.11.0-arm32.apk)**. Casi todos traen un Android de 32 bits aunque el procesador sea de 64. Si Android dice que no es compatible, usa la de [64 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.11.0/DashCore-1.11.0-arm64.apk).
 
 </details>
 
 <details><summary><b>¿Por qué la APK pesa poco y después hay descargas?</b></summary>
 
-El instalador de la versión 1.10.0 pesa 1,69 MB. Los mapas, la biblioteca de GIFs y los complementos completos se descargan cuando los eliges y ocupan espacio adicional.
+El instalador de la versión 1.11.0 pesa 2,05 MB. Los mapas, la biblioteca de GIFs y los complementos completos se descargan cuando los eliges y ocupan espacio adicional.
 
 </details>
 
 <details><summary><b>¿Qué mapa debo descargar?</b></summary>
 
-La región por donde conduces. Cada país está dividido en regiones con calles, búsqueda y rutas; puedes instalar varias y se unen en el mapa.
+La región por donde conduces. Cada país está dividido en regiones con calles, búsqueda y rutas; puedes instalar varias y se unen en el mapa y en las rutas. Si eliges un destino y falta alguna, la app te ofrece **Descargar y guiarme**.
 
 </details>
 
 <details><summary><b>¿El mapa funciona sin Internet?</b></summary>
 
-Sí, con tu región descargada: también la búsqueda y las rutas dentro de ella. La caché del mapa de Internet también puede mostrar las teselas almacenadas, pero no cubre zonas que nunca descargaste. La posición necesita señal GPS.
+Sí, con tus regiones descargadas: también la búsqueda y las rutas de una a otra. La caché del mapa de Internet también puede mostrar las teselas almacenadas, pero no cubre zonas que nunca descargaste. La posición necesita señal GPS.
 
 </details>
 
