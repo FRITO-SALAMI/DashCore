@@ -7,6 +7,8 @@ Las condiciones de [DashCore](LICENSE) se refieren al contenido propio del proye
 | Recurso | Atribución y condiciones |
 |---|---|
 | **Datos de OpenStreetMap** | © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright). Base de datos bajo [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). |
+| **Motor de mapa de la versión 1.10.0 (en pruebas)** | Basado en el trabajo de Irving Guerra. [Código original](https://github.com/IrvingGuerra/litedash) · [GPL-3.0](https://github.com/IrvingGuerra/litedash/blob/main/LICENSE). |
+| **Mapa en línea de la versión 1.10.0** | [OpenFreeMap](https://openfreemap.org/) · © [OpenMapTiles](https://openmaptiles.org/) · © colaboradores de OpenStreetMap. |
 | **Mapsforge 0.25.0** | Lector de cartografía local. [Proyecto y código de la versión utilizada](https://github.com/mapsforge/mapsforge/tree/0.25.0) · [LGPL v3 y avisos del proyecto](https://github.com/mapsforge/mapsforge/blob/0.25.0/COPYING). Mapas de [download.mapsforge.org](https://download.mapsforge.org/). |
 | **Open-Meteo** | Clima proporcionado por [Open-Meteo](https://open-meteo.com/). Datos de la API bajo [CC BY 4.0](https://open-meteo.com/en/licence). Se utiliza la temperatura exterior y se presenta en la unidad elegida en la app. |
 | **Natural Earth** | Contornos y geografía decorativa del mapa mundial. [Datos de dominio público](https://www.naturalearthdata.com/about/terms-of-use/). |

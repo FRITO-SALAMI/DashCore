@@ -1,5 +1,45 @@
 # Novedades de DashCore
 
+## 1.10.0 · En pruebas, aún sin publicar
+
+### Mapa y navegación
+
+- Mapa nuevo con regiones descargables, búsqueda y rutas sin conexión, en 2D o 3D.
+- Controles grandes a los lados y parte superior libre. «Buscar dirección» abre directamente la búsqueda.
+- Si falla la conexión se reintenta a los pocos segundos y en cuanto vuelve Internet. Un aviso indica si falta conexión o región.
+- Las calles se distinguen mejor de noche y se ven completas en el borde entre dos regiones.
+- Voz principal grabada y sin conexión en español latino, inglés, francés, alemán y portugués. Anuncia distancias de 50 m a 1 km, rotondas, vueltas en U, radares, pare, reductores y peajes.
+- La música baja mientras habla la guía. La navegación y el viaje continúan en segundo plano.
+- Caché de mapas de 72 MB, que se reduce si al radio le queda poco espacio.
+
+### Música
+
+- Detecta el reproductor que suena y lo sigue, aunque antes se hubiera elegido otro. Un botón junto al volumen lo abre.
+- La barra cambia el minuto en más reproductores y, si falta un permiso de Android, ofrece activarlo.
+
+### Vehículo y estilos
+
+- Reflejo espejo bajo el vehículo en los estilos que lo muestran.
+- Mi Taller abre directamente vista, cristales, carrocería y posición.
+- El fondo del estilo acompaña al color principal, y el color adicional se elige en una paleta.
+- Barras de RADIOS a juego con el color principal y acabado espejo en los paneles.
+- Textos sin solaparse en radios de 800×480 a 1920×720 y cuadrados.
+
+### Más fácil y más ligera
+
+- Guía rápida para practicar los gestos en el primer uso; se puede repetir desde Ajustes.
+- Doble toque: Ajustes, en el centro, abre los ajustes del dispositivo.
+- Un toque omite la animación de arranque y el saludo.
+- Instaladores de 1,6 MB. Fotos, vistas previas y otros recursos se descargan al usarlos y quedan guardados.
+- Mucho menos trabajo del procesador con el coche parado, conduciendo y al girar el vehículo.
+
+### Conexión, cuenta y seguridad
+
+- Lecturas OBD2 más fiables; el adaptador se vuelve a buscar cada minuto.
+- Enlace con el teléfono cifrado de extremo a extremo con un código de seis dígitos. Requiere DashLink 1.1.0.
+- Contraseñas de ocho caracteres como mínimo, con aviso si aparecen en filtraciones conocidas.
+- DashLeague envía los kilómetros solo cuando hay Internet y muestra el ranking guardado sin conexión.
+
 ## 1.0.9 · 21 de diciembre de 2026
 
 - Estilo circular nuevo para radios cuadrados; paneles y fotografías se ajustan a radios panorámicos de hasta 15 pulgadas.

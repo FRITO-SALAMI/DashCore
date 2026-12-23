@@ -22,6 +22,8 @@
 
 La versión 1.0.9 incorpora un estilo circular para radios Android cuadrados, paneles que se ajustan a pantallas panorámicas, personalización de widgets con vista previa, correcciones de pintura en vehículos 3D y rutas online/offline con guía por voz. Consulta las [novedades de 1.0.9](https://github.com/FRITO-SALAMI/DashCore/releases/tag/v1.0.9).
 
+> **En pruebas: 1.10.0.** Todavía no se puede descargar. Mira [lo que viene](#lo-que-viene-en-1100).
+
 Los recursos grandes se descargan desde la app cuando los necesitas. El instalador se mantiene ligero y los recursos ya instalados se guardan en el equipo.
 
 ## Qué puedes hacer
@@ -36,6 +38,31 @@ Los recursos grandes se descargan desde la app cuando los necesitas. El instalad
 | **GIFs y arranque** | Descargar la biblioteca de siete GIFs, elegir reproducción continua y personalizar la bienvenida. |
 | **Clima y saludo** | Consultar la temperatura exterior mediante **Open-Meteo** y usar un saludo neural latino en español. |
 | **Cuenta y preferencias** | Guardar y recuperar los ajustes compatibles de tu cuenta. |
+
+## Lo que viene en 1.10.0
+
+Esta versión está terminada y en pruebas; la descarga pública sigue siendo la 1.0.9.
+
+<p align="center">
+  <img src="assets/preview-1.10-mapa.png" alt="Mapa de DashCore 1.10.0 en 3D con controles grandes a los lados. Datos de OpenStreetMap." width="100%" loading="lazy">
+</p>
+
+| Mejora | Qué cambia para ti |
+|---|---|
+| **Mapa nuevo** | Descarga por regiones, búsqueda y rutas sin Internet, vista 3D y botones grandes a los lados con la parte de arriba libre. Si se va la conexión, se recupera solo. |
+| **Voz de navegación** | Voz grabada en español latino que anuncia distancias, rotondas, radares y peajes sin conexión. La música baja mientras habla. |
+| **Música** | Detecta el reproductor que suena y lo abre con un botón. La barra permite cambiar el minuto en más reproductores. |
+| **Vehículo** | Reflejo espejo en los estilos que lo muestran, giro más fluido y Mi Taller con acceso directo a cada opción. |
+| **Radios sencillos** | Instalador de **1,6 MB** (antes 4,49 MB) y mucho menos trabajo para el procesador. Pensado para radios con 1 GB de RAM o menos. |
+| **Guía rápida** | Un tutorial para practicar los gestos la primera vez. |
+| **Seguridad** | Enlace con el teléfono cifrado y contraseñas más seguras. |
+
+<p align="center">
+  <img src="assets/preview-1.10-tablero.png" alt="Tablero DashCore 1.10.0 con el vehículo reflejado, la música y el mapa." width="49%" loading="lazy">
+  <img src="assets/preview-1.10-guia.png" alt="Guía rápida de DashCore 1.10.0 para practicar los gestos." width="49%" loading="lazy">
+</p>
+
+[Lista completa de cambios](CHANGELOG.md)
 
 ## Galería de DashCore
 
@@ -131,3 +158,6 @@ Consulta las [licencias y atribuciones de terceros](THIRD_PARTY_NOTICES.md). Las
 
 <p align="center"><img src="assets/dashcore-logo.svg" width="52" alt="Logo de DashCore"><br><b>DashCore · By Frito-Salami</b></p>
 
+---
+
+<p align="center">Mapa de DashCore 1.10.0 basado en el trabajo de <a href="https://github.com/IrvingGuerra/litedash"><b>Irving Guerra</b></a>, código bajo GPL-3.0. ¡Gracias!</p>

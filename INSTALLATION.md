@@ -6,8 +6,8 @@ DashCore requiere **Android 6.0 o posterior**. La arquitectura corresponde al si
 
 | Instalador | Para qué equipo |
 |---|---|
-| [DashCore 1.0.8 · ARM32](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.0.8/DashCore-1.0.8-arm32.apk) | Radio con Android ARM de 32 bits. |
-| [DashCore 1.0.8 · ARM64](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.0.8/DashCore-1.0.8-arm64.apk) | Radio con Android ARM de 64 bits. |
+| [DashCore 1.0.9 · ARM32](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.0.9/DashCore-1.0.9-arm32.apk) | Radio con Android ARM de 32 bits. |
+| [DashCore 1.0.9 · ARM64](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.0.9/DashCore-1.0.9-arm64.apk) | Radio con Android ARM de 64 bits. |
 
 Si no conoces la arquitectura, consulta la información del sistema o al fabricante de la radio. Las notas y archivos oficiales están en [Releases](https://github.com/FRITO-SALAMI/DashCore/releases/latest).
 

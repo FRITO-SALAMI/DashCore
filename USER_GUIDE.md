@@ -1,5 +1,7 @@
 # Guía de uso de DashCore
 
+> Esta guía describe la versión publicada, 1.0.9. Los cambios de la 1.10.0, en pruebas, están en [Novedades](CHANGELOG.md).
+
 ## Empieza por tu vehículo
 
 El asistente sigue este orden: **bienvenida → idioma → vehículo → complementos → conexión**. Puedes volver a la biblioteca desde **Mi Garaje / Mi Taller** para cambiar de modelo o añadir tus imágenes.

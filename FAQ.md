@@ -14,7 +14,7 @@ ARM32 para Android ARM de 32 bits y ARM64 para Android ARM de 64 bits. La arquit
 
 <details><summary><b>¿Por qué la APK pesa poco y después hay descargas?</b></summary>
 
-El instalador ronda los 3,90 MB. Los mapas, la biblioteca de GIFs y los complementos completos se descargan cuando los eliges y ocupan espacio adicional.
+El instalador de la versión 1.0.9 pesa 4,49 MB. Los mapas, la biblioteca de GIFs y los complementos completos se descargan cuando los eliges y ocupan espacio adicional.
 
 </details>
 
