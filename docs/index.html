@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DashCore | Descargas oficiales</title>
+<meta name="description" content="Descarga DashCore 1.10.0 para radios Android: 19 estilos, mapas y rutas sin conexión y solo 1,69 MB. Y DashLink para compartir la pantalla del teléfono por Wi-Fi local.">
+<meta name="theme-color" content="#040b10">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="DashCore | Tu radio. A tu manera.">
+<meta property="og:description" content="Tablero, música, mapas sin conexión y diagnóstico OBD2 para radios Android. 19 estilos y solo 1,69 MB.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://frito-salami.github.io/DashCore/assets/tablero.webp">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#040b10;
+  --bg-2:#07141b;
+  --panel:#0a1b23;
+  --line:#15323d;
+  --line-soft:#0f2530;
+  --cyan:#22d3ee;
+  --cyan-deep:#0e7490;
+  --text:#e9f4f8;
+  --muted:#8ea8b3;
+  --coffee:#ff5e5b;
+  --radius:18px;
+  --maxw:1120px;
+  --display:"Sora","Segoe UI",system-ui,sans-serif;
+  --body:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:env(safe-area-inset-left,0);padding-right:env(safe-area-inset-right,0);padding-bottom:env(safe-area-inset-bottom,0)}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;letter-spacing:-.02em}
+p{margin:0}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{width:min(var(--maxw),100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--cyan);color:#021014;padding:8px 14px;border-radius:8px;z-index:50}
+.skip:focus{left:12px}
+
+/* ---------- Navegación ---------- */
+.nav{position:sticky;top:0;z-index:30;padding-top:env(safe-area-inset-top,0);
+  background:rgba(4,11,16,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:600;font-size:1.08rem}
+.brand img{width:30px;height:30px;border-radius:8px}
+.nav-links{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.94rem;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.github-stars{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 11px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(255,255,255,.02);color:var(--text);font:600 .88rem var(--body);text-decoration:none;white-space:nowrap;transition:border-color .2s,background .2s}
+.github-stars svg{width:16px;height:16px;fill:#f5c451;flex:0 0 auto}
+.github-stars:hover{border-color:var(--cyan-deep);background:rgba(34,211,238,.06)}
+
+/* ---------- Botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;
+  font:600 .96rem var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .2s,border-color .2s,box-shadow .2s}
+.btn-primary{background:var(--cyan);color:#021014;box-shadow:0 0 0 0 rgba(34,211,238,.0)}
+.btn-primary:hover{box-shadow:0 8px 28px -6px rgba(34,211,238,.55);transform:translateY(-1px)}
+.btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:var(--cyan-deep);background:rgba(34,211,238,.06)}
+.btn-sm{min-height:38px;padding:0 16px;font-size:.88rem}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;padding:72px 0 56px}
+.hero::before{content:"";position:absolute;inset:-10% -10% auto 30%;height:720px;
+  background:radial-gradient(closest-side,rgba(34,211,238,.17),transparent 72%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,5.4vw,4.2rem);font-weight:700}
+.hero .lead{margin-top:22px;color:var(--muted);font-size:1.12rem;max-width:34ch}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 0;padding:0;list-style:none}
+.facts li{padding:6px 13px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:.86rem;background:rgba(10,27,35,.6)}
+.updated{margin-top:14px;color:var(--muted);font-size:.84rem}
+
+.screen{position:relative;border-radius:26px;padding:10px;background:linear-gradient(160deg,#0d2530,#050d12 60%);
+  border:1px solid var(--line);box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 90px -20px rgba(34,211,238,.35)}
+.screen img{border-radius:18px;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.screen-cap{margin-top:14px;text-align:center;color:var(--muted);font-size:.84rem}
+
+/* ---------- Secciones ---------- */
+section{padding:84px 0}
+.section-head{max-width:620px;margin-bottom:48px}
+.section-head h2{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:700}
+.section-head p{margin-top:14px;color:var(--muted);font-size:1.05rem}
+
+/* Funciones */
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center;padding:34px 0}
+.feature + .feature{border-top:1px solid var(--line-soft)}
+.feature.flip{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.feature.flip .feature-text{order:2}
+.feature h3{font-size:clamp(1.4rem,2.4vw,1.85rem);font-weight:600}
+.feature p{margin-top:14px;color:var(--muted);max-width:46ch}
+.shot{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel);box-shadow:0 30px 60px -34px #000}
+.shot img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.shot-duo{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.shot-duo .shot{align-self:start}
+.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-soft)}
+.mini{padding:24px 0;border-bottom:1px solid var(--line-soft)}
+.mini h3{font-size:1.04rem;font-weight:600}
+.mini p{margin-top:8px;color:var(--muted);font-size:.95rem}
+
+/* Descargas */
+.downloads{background:linear-gradient(180deg,var(--bg),var(--bg-2) 20%,var(--bg-2) 80%,var(--bg))}
+.dl-main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding:36px;border:1px solid var(--line);
+  border-radius:24px;background:linear-gradient(150deg,rgba(14,116,144,.2),rgba(10,27,35,.9) 55%);box-shadow:0 0 80px -40px rgba(34,211,238,.5)}
+.app-id{display:flex;gap:18px;align-items:center}
+.app-id img{width:68px;height:68px;border-radius:16px;flex:none}
+.app-id h3{font-size:1.7rem;font-weight:700}
+.app-id p{color:var(--muted);margin-top:4px}
+.dl-main .detail{margin-top:20px;color:var(--muted);font-size:.95rem}
+.dl-btns{display:grid;gap:12px}
+.dl-btn{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border-radius:16px;text-decoration:none;
+  border:1px solid var(--line);background:rgba(4,11,16,.6);transition:border-color .2s,background .2s,transform .15s}
+.dl-btn:hover{border-color:var(--cyan);background:rgba(34,211,238,.08);transform:translateY(-1px)}
+.dl-btn strong{display:block;font-family:var(--display);font-size:1.12rem;font-weight:600}
+.dl-btn span{color:var(--muted);font-size:.86rem}
+.dl-btn svg{flex:none;width:24px;height:24px;color:var(--cyan)}
+.which{margin-top:18px;padding:16px 20px;border-radius:14px;border:1px dashed var(--line);color:var(--muted);font-size:.93rem}
+.which strong{color:var(--text);font-weight:600}
+
+.extras{margin-top:40px}
+.extras h3{font-size:1.15rem;font-weight:600;margin-bottom:6px}
+.extra{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line-soft)}
+.extra:first-of-type{border-top:1px solid var(--line-soft)}
+.extra > img{width:48px;height:48px;border-radius:12px}
+.extra h4{margin:0;font:600 1.05rem var(--display)}
+.extra p{color:var(--muted);font-size:.92rem;margin-top:2px}
+.extra .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;align-items:center}
+.qr{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.8rem;max-width:150px;line-height:1.35}
+.qr svg{width:68px;height:68px;flex:none;background:#e9f4f8;padding:6px;border-radius:10px}
+
+/* Instalar */
+.install-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:56px;align-items:start}
+.steps{list-style:none;margin:0;padding:0;counter-reset:step}
+.steps li{position:relative;padding:0 0 30px 64px;counter-increment:step}
+.steps li::before{content:counter(step);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;
+  display:grid;place-items:center;font:600 1rem var(--display);color:var(--cyan);border:1px solid var(--cyan-deep);background:rgba(34,211,238,.07)}
+.steps li::after{content:"";position:absolute;left:20px;top:48px;bottom:6px;width:1px;background:var(--line)}
+.steps li:last-child{padding-bottom:0}
+.steps li:last-child::after{display:none}
+.steps h3{font-size:1.1rem;font-weight:600;padding-top:8px}
+.steps p{margin-top:6px;color:var(--muted)}
+.checklist{padding:28px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+.checklist h3{font-size:1.15rem;font-weight:600}
+.checklist ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}
+.checklist li{position:relative;padding-left:28px;color:var(--muted);font-size:.95rem}
+.checklist li::before{content:"";position:absolute;left:2px;top:.5em;width:12px;height:7px;border-left:2px solid var(--cyan);border-bottom:2px solid var(--cyan);transform:rotate(-45deg)}
+.checklist b{color:var(--text);font-weight:500}
+
+/* FAQ */
+.faq{max-width:780px}
+.faq details{border-bottom:1px solid var(--line-soft)}
+.faq details:first-of-type{border-top:1px solid var(--line-soft)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font:600 1.04rem var(--display)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:10px;height:10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-3px);transition:transform .25s,border-color .2s}
+.faq details[open] summary::after{transform:rotate(-135deg) translateY(-3px);border-color:var(--cyan)}
+.faq summary:hover{color:var(--cyan)}
+.faq .answer{padding:0 0 24px;color:var(--muted);max-width:62ch}
+.faq .answer a{color:var(--cyan)}
+
+/* Café */
+.coffee{padding:20px 0 84px}
+.coffee-box{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;padding:34px 38px;border:1px solid var(--line);
+  border-radius:24px;background:linear-gradient(120deg,rgba(255,94,91,.09),rgba(10,27,35,.8) 60%)}
+.coffee-box h2{font-size:1.5rem;font-weight:700}
+.coffee-box p{color:var(--muted);margin-top:6px;max-width:44ch}
+.btn-coffee{background:var(--coffee);color:#fff}
+.btn-coffee:hover{box-shadow:0 8px 28px -6px rgba(255,94,91,.55);transform:translateY(-1px)}
+
+/* Footer */
+footer{border-top:1px solid var(--line-soft);padding:36px 0 44px;color:var(--muted);font-size:.9rem}
+footer .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--text)}
+.legal{margin-top:20px;font-size:.8rem;max-width:80ch;line-height:1.5}
+
+/* ---------- Responsive ---------- */
+@media (max-width:900px){
+  .hero{padding-top:44px}
+  .hero .wrap,.feature,.feature.flip,.install-grid,.dl-main{grid-template-columns:1fr;gap:34px}
+  .feature.flip .feature-text{order:0}
+  .mini-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  section{padding:64px 0}
+  .dl-main{padding:26px}
+}
+@media (max-width:620px){
+  .nav .wrap{gap:10px}
+  .nav-actions{gap:6px}
+  .nav-actions .btn{padding-inline:12px}
+  .github-stars{padding-inline:9px}
+  .extra{grid-template-columns:auto 1fr}
+  .extra .btns{grid-column:1 / -1;justify-content:flex-start}
+  .qr{display:none}
+  .coffee-box{padding:28px 24px}
+  .hero .actions .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important}
+}
+/* Descarga principal y alternativa ARM64 */
+.hero .hero-downloads{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.hero-downloads .btn-primary{min-height:58px;text-align:left}
+.hero-downloads .btn-primary small{display:block;font:500 .76rem var(--body);opacity:.8}
+.dl-primary{background:var(--cyan);border-color:var(--cyan);color:#021014}
+.dl-primary span,.dl-primary svg{color:#124c59}
+.dl-primary:hover{background:#67e8f9;color:#021014}
+.dl-secondary{padding:12px 18px;max-width:300px}
+.dl-secondary strong{font-size:.95rem}
+.dl-secondary svg{width:20px;height:20px}
+@media(max-width:620px){.hero .hero-downloads .btn-sm{width:auto}.dl-primary strong{font-size:1rem}}
+
+/* Galería: imágenes completas elegidas por el proyecto. */
+.showcase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.showcase-grid figure{margin:0;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+.showcase-grid img{display:block;width:100%;height:auto}
+.showcase-grid figcaption{padding:18px 20px;color:var(--muted);font-size:.9rem}
+.showcase-grid strong{display:block;margin-bottom:5px;color:var(--text);font:600 1.1rem var(--display)}
+.support-actions{display:flex;gap:12px;flex-wrap:wrap}.btn-paypal{background:#087abb;color:white}
+@media(max-width:900px){.showcase-grid{grid-template-columns:1fr}}
+.hint32{margin-top:18px;color:var(--muted);font-size:.95rem}
+.hint32 strong{color:var(--text)}
+.style-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+.style-list div{padding:20px 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+.style-list h3{font-size:1.02rem;font-weight:600}
+.style-list p{margin-top:8px;color:var(--muted);font-size:.94rem}
+@media (max-width:900px){.style-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#descargas">Ir a las descargas</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="30" height="30">DashCore</a>
+    <ul class="nav-links">
+      <li><a href="#funciones">Funciones</a></li>
+      <li><a href="#galeria">Diseños</a></li>
+      <li><a href="#descargas">Descargas</a></li>
+      <li><a href="#instalar">Instalar</a></li>
+      <li><a href="#preguntas">Preguntas</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="github-stars" id="github-stars-link" href="https://github.com/FRITO-SALAMI/DashCore" aria-label="Repositorio DashCore en GitHub, 2 estrellas">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2.6 2.85 5.78 6.38.93-4.61 4.49 1.09 6.35L12 17.15l-5.71 3 1.09-6.35L2.77 9.31l6.38-.93L12 2.6Z"/></svg>
+        <span id="github-star-count">2</span>
+      </a>
+      <a class="btn btn-primary btn-sm" href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.10.0/DashCore-1.10.0-arm32.apk" aria-label="Descargar DashCore de 32 bits para radios Android">Descargar</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ Hero ============ -->
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Tu radio.<br>A tu manera.</h1>
+      <p class="lead">Convierte la pantalla de tu carro en un tablero a tu medida: música, mapas sin conexión, datos del vehículo y 19 estilos que puedes personalizar.</p>
+      <div class="actions hero-downloads">
+        <a class="btn btn-primary" href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.10.0/DashCore-1.10.0-arm32.apk"><span>Descargar para mi radio <small>32 bits · recomendada</small></span></a>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.10.0/DashCore-1.10.0-arm64.apk">Versión de 64 bits</a>
+      </div>
+      <p class="hint32"><strong>¿Radio Android chino?</strong> Elige la de 32 bits: es la que usan casi todos.</p>
+      <ul class="facts" aria-label="Datos rápidos">
+        <li>v1.10.0</li>
+        <li>Android 6.0 o superior</li>
+        <li>1,69 MB</li>
+        <li>19 estilos</li>
+        <li>Desde 1 GB de RAM</li>
+      </ul>
+      <p class="updated">Actualizado el 23 de diciembre de 2026</p>
+    </div>
+    <figure style="margin:0">
+      <div class="screen">
+        <img src="assets/tablero.webp" width="1024" height="600" fetchpriority="high" alt="Tablero de DashCore con el vehículo reflejado, reproductor de música, velocidad y mapa">
+      </div>
+      <figcaption class="screen-cap">Tablero DashCore 1.10.0, con reflejo espejo y mapa en vivo</figcaption>
+    </figure>
+  </div>
+</div>
+
+<!-- ============ Galería elegida ============ -->
+<section id="galeria" aria-labelledby="t-galeria">
+  <div class="wrap">
+    <div class="section-head"><h2 id="t-galeria">19 estilos para tu tablero</h2><p>Elige el que va contigo. Imágenes de presentación; los datos disponibles dependen de tu vehículo y de la conexión.</p></div>
+    <div class="showcase-grid">
+      <figure><img src="assets/style-orbit-world.webp" width="1280" height="596" loading="lazy" alt="Orbit World: Planeta e instrumentos con iluminación azul."><figcaption><strong>Orbit World</strong>Planeta e instrumentos con iluminación azul.</figcaption></figure>
+      <figure><img src="assets/style-neon-world.webp" width="1280" height="597" loading="lazy" alt="Neon World: Contornos luminosos sobre un mapa mundial."><figcaption><strong>Neon World</strong>Contornos luminosos sobre un mapa mundial.</figcaption></figure>
+      <figure><img src="assets/style-special-edition.webp" width="1280" height="720" loading="lazy" alt="Special Edition: Cristal negro con acentos rojos."><figcaption><strong>Special Edition</strong>Cristal negro con acentos rojos.</figcaption></figure>
+      <figure><img src="assets/style-ev-modern.webp" width="1280" height="720" loading="lazy" alt="EV-Modern: Energía y eficiencia."><figcaption><strong>EV-Modern</strong>Energía y eficiencia.</figcaption></figure>
+      <figure><img src="assets/style-gle.webp" width="1280" height="597" loading="lazy" alt="GLE: Navegación e instrumentos."><figcaption><strong>GLE</strong>Navegación e instrumentos.</figcaption></figure>
+      <figure><img src="assets/style-cyan-cockpit.webp" width="1280" height="853" loading="lazy" alt="Cyan Cockpit: Paneles negros, vehículo y acentos cian."><figcaption><strong>Cyan Cockpit</strong>Paneles negros, vehículo y acentos cian.</figcaption></figure>
+    </div>
+    <div class="style-list">
+      <div><h3>Para radios</h3><p>DashCore, Sporty, Tesla Style, SplitLyrics, Glass Glup, Halo y GLE (Premium)</p></div>
+      <div><h3>Gratuitos</h3><p>Cyan Cockpit, Special Edition, Night Drive, Glow Red y Retro LCD</p></div>
+      <div><h3>Premium</h3><p>EV-Modern, Road Atlas, Orbit World, Neon World, Dash Smash, DashCore Link y DashCore Pro</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Funciones ============ -->
+<section id="funciones" aria-labelledby="t-funciones">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="t-funciones">Todo lo que necesitas al volante, en un solo lugar</h2>
+      <p>Una app que se instala como cualquier otra y que puedes dejar como pantalla de inicio de tu radio.</p>
+    </div>
+
+    <article class="feature">
+      <div class="feature-text">
+        <h3>Una tienda dentro de la app</h3>
+        <p>Explora 19 estilos, 11 de ellos gratuitos, y descarga animaciones de arranque, complementos del vehículo, mapas y voces sin salir de DashCore. Lo que descargas queda guardado en el equipo.</p>
+      </div>
+      <div class="shot"><img src="assets/store.webp" width="1280" height="720" loading="lazy" alt="Tienda de diseños para radios dentro de DashCore"></div>
+    </article>
+
+    <article class="feature flip">
+      <div class="shot"><img src="assets/mapa.webp" width="1024" height="600" loading="lazy" alt="Mapa 3D de Santo Domingo con controles grandes a los lados. Datos de OpenStreetMap."></div>
+      <div class="feature-text">
+        <h3>Mapas y rutas sin internet</h3>
+        <p>Descarga tu región, entre 83 países, y busca calles y calcula rutas sin conexión. En 2D o 3D, con botones grandes a los lados y la parte de arriba libre para ver el camino.</p>
+      </div>
+    </article>
+
+    <article class="feature">
+      <div class="feature-text">
+        <h3>Fácil desde el primer minuto</h3>
+        <p>Una guía rápida te enseña los gestos practicándolos: dos toques abren el menú, el mapa y la música. Puedes repetirla desde Ajustes.</p>
+      </div>
+      <div class="shot"><img src="assets/guia.webp" width="1024" height="600" loading="lazy" alt="Guía rápida para practicar los gestos"></div>
+    </article>
+
+    <article class="feature flip">
+      <div class="shot-duo">
+        <div class="shot"><img src="assets/taller.webp" width="1024" height="600" loading="lazy" alt="Mi Taller: color y oscurecido de los cristales con vista previa del vehículo"></div>
+        <div class="shot"><img src="assets/my-vehicle.webp" width="1280" height="720" loading="lazy" alt="Pantalla para añadir tu propio vehículo"></div>
+      </div>
+      <div class="feature-text">
+        <h3>Tu vehículo, en tu tablero</h3>
+        <p>Elige entre 21 modelos con giro 360° o añade el tuyo con marca, modelo, fotos y logo. Cambia pintura, cristales y llantas con acceso directo desde Mi Taller.</p>
+      </div>
+    </article>
+
+    <div class="mini-grid">
+      <div class="mini">
+        <h3>Música y Bluetooth</h3>
+        <p>Detecta el reproductor que suena, lo controla con botones grandes y lo abre con un toque.</p>
+      </div>
+      <div class="mini">
+        <h3>Voz de navegación</h3>
+        <p>Indicaciones grabadas en cinco idiomas, sin conexión. La música baja mientras hablan.</p>
+      </div>
+      <div class="mini">
+        <h3>Diagnóstico OBD2</h3>
+        <p>Datos del motor con un adaptador compatible y 119 códigos explicados en español, sin conexión.</p>
+      </div>
+      <div class="mini">
+        <h3>Clima y reloj</h3>
+        <p>Temperatura exterior de Open-Meteo y la hora del equipo para la iluminación nocturna.</p>
+      </div>
+      <div class="mini">
+        <h3>Animaciones de arranque</h3>
+        <p>16 animaciones, saludo latino y siete GIFs. Un toque omite el arranque.</p>
+      </div>
+      <div class="mini">
+        <h3>DashLink</h3>
+        <p>La pantalla de tu teléfono en la radio, por Wi-Fi local y con cifrado.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Descargas ============ -->
+<section id="descargas" class="downloads" aria-labelledby="t-descargas">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="t-descargas">Descarga DashCore</h2>
+      <p>Para radios Android chinos, la de 32 bits es la indicada.</p>
+    </div>
+
+    <div class="dl-main">
+      <div>
+        <div class="app-id">
+          <img src="assets/icon.png" width="68" height="68" alt="">
+          <div>
+            <h3>DashCore</h3>
+            <p>Launcher, mapas sin conexión y diagnóstico.</p>
+          </div>
+        </div>
+        <p class="detail">Versión 1.10.0 · Android 6.0 o superior. Pesa 1,69 MB, frente a los 4,49 MB de la 1.0.9. Mapas, GIFs y complementos del vehículo se descargan desde la app cuando los necesitas.</p>
+      </div>
+      <div class="dl-btns">
+        <a class="dl-btn dl-primary" href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.10.0/DashCore-1.10.0-arm32.apk">
+          <div><strong>32 bits · Recomendada</strong><span>Para casi todos los radios Android · 1,69 MB</span></div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+        </a>
+        <a class="dl-btn dl-secondary" href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.10.0/DashCore-1.10.0-arm64.apk">
+          <div><strong>64 bits</strong><span>Solo si la de 32 bits no se instala · 1,69 MB</span></div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <p class="which"><strong>¿No sabes cuál elegir?</strong> Empieza por la de 32 bits. Casi todos los radios chinos traen un Android de 32 bits, aunque el procesador o el anuncio digan 64. Si ves «aplicación no compatible», instala la de 64 bits.</p>
+
+    <div class="extras">
+      <h3>Complementos</h3>
+      <div class="extra">
+        <img src="assets/link-icon.svg" width="48" height="48" alt="">
+        <div>
+          <h4>DashLink</h4>
+          <p>La pantalla de tu teléfono, en tu radio. Para el teléfono · Android 7.0+ · 32 y 64 bits · 214 KB · Wi-Fi local. DashCore 1.10.0 necesita DashLink 1.1.0. Si tienes la 1.0.1, desinstálala antes.</p>
+        </div>
+        <div class="btns">
+
+          <a class="btn btn-ghost btn-sm" href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.10.0/DashLink-1.1.0.apk">Descargar APK</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Instalación ============ -->
+<section id="instalar" aria-labelledby="t-instalar">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="t-instalar">Instálalo en tu radio</h2>
+      <p>Instala la APK y sigue el asistente de bienvenida.</p>
+    </div>
+
+    <div class="install-grid">
+      <ol class="steps">
+        <li>
+          <h3>Descarga la APK correcta</h3>
+          <p>Desde esta página. Para radios Android chinos, la de 32 bits.</p>
+        </li>
+        <li>
+          <h3>Pásala a la radio</h3>
+          <p>Cópiala a la memoria interna de la radio, por ejemplo con una memoria USB, y ábrela desde el explorador de archivos.</p>
+        </li>
+        <li>
+          <h3>Permite la instalación</h3>
+          <p>Cuando Android lo pida, autoriza instalar aplicaciones desde ese origen.</p>
+        </li>
+        <li>
+          <h3>Abre DashCore</h3>
+          <p>Pulsa Siguiente, elige el idioma y tu vehículo, descarga sus complementos si quieres y selecciona GPS u OBD2. Después practica los gestos en la guía rápida.</p>
+        </li>
+        <li>
+          <h3>Hazlo tu pantalla de inicio</h3>
+          <p>Elige DashCore en la opción de pantalla de inicio de Android. El nombre del ajuste puede variar según la radio.</p>
+        </li>
+      </ol>
+
+      <aside class="checklist" aria-labelledby="t-antes">
+        <h3 id="t-antes">Antes del primer recorrido</h3>
+        <ul>
+          <li><b>Configura con el carro estacionado:</b> vehículo, diseño y reproductor.</li>
+          <li><b>Activa la ubicación</b> y concede el permiso de GPS para ver tu posición.</li>
+          <li><b>Descarga tu región</b> en Tienda → MAPAS. La pantalla te indica el espacio necesario.</li>
+          <li><b>Abre el mapa una vez con Internet</b> para que se descargue la voz de navegación en tu idioma.</li>
+          <li><b>Configura tu adaptador OBD2</b> si quieres ver datos del motor.</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Preguntas ============ -->
+<section id="preguntas" aria-labelledby="t-preguntas" style="padding-top:20px">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="t-preguntas">Preguntas frecuentes</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>¿Qué APK debo instalar?</summary>
+        <div class="answer">Para radios Android chinos, la de 32 bits: es la que usan casi todos. Si Android indica que no es compatible, instala la de 64 bits.</div>
+      </details>
+      <details>
+        <summary>¿Qué necesita mi radio para usar DashCore?</summary>
+        <div class="answer">Android 6.0 o posterior. DashLink, que se instala en el teléfono, necesita Android 7.0 o posterior.</div>
+      </details>
+      <details>
+        <summary>¿Necesito un adaptador OBD2?</summary>
+        <div class="answer">No. La interfaz, la música y el GPS funcionan sin él. Los datos del motor y el diagnóstico requieren un adaptador compatible y las señales que admita tu vehículo.</div>
+      </details>
+      <details>
+        <summary>¿Los mapas funcionan sin internet?</summary>
+        <div class="answer">Sí, con tu región descargada: también la búsqueda y las rutas dentro de ella. Además se guardan hasta 72 MB de las zonas que veas con Internet. El GPS sigue siendo necesario para ubicarte y el clima requiere Internet para actualizarse.</div>
+      </details>
+      <details>
+        <summary>¿Cómo edito los widgets y mi vehículo?</summary>
+        <div class="answer">Mantén pulsado un widget dos segundos en los estilos para radios y abre su editor. Para cambiar el vehículo, mantenlo pulsado o entra en Mi Taller. Si el tuyo no aparece, usa Mi taller → Añadir mi vehículo.</div>
+      </details>
+      <details>
+        <summary>¿Cómo uso DashLink?</summary>
+        <div class="answer">Instala DashLink en un teléfono con Android 7 o posterior y sigue la configuración de conexión dentro de DashCore. Comparte la pantalla del teléfono por Wi-Fi local.</div>
+      </details>
+      <details>
+        <summary>¿Cómo actualizo DashCore?</summary>
+        <div class="answer">Descarga la APK y ábrela sobre la que ya tienes: conserva tus ajustes. La 1.10.0 usa mapas nuevos por regiones, así que tendrás que descargar tu región otra vez.</div>
+      </details>
+      <details>
+        <summary>¿Dónde reporto un problema?</summary>
+        <div class="answer">En <a href="https://github.com/FRITO-SALAMI/DashCore/issues/new">GitHub</a>. Indica el modelo de tu radio, su versión de Android y los pasos para repetir el problema. Evita publicar datos personales.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Café ============ -->
+<div class="coffee">
+  <div class="wrap">
+    <div class="coffee-box">
+      <div>
+        <h2>¿Te gusta DashCore?</h2>
+        <p>Puedes apoyar el desarrollo del proyecto invitándonos un café.</p>
+      </div>
+      <div class="support-actions"><a class="btn btn-coffee" href="https://ko-fi.com/dashcoreapp" rel="noopener">☕ Ko-fi</a><a class="btn btn-paypal" href="https://www.paypal.com/paypalme/edwinhdrd" rel="noopener">Apoyar con PayPal</a></div>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span>© 2026 DashCore</span>
+      <nav aria-label="Enlaces del pie de página">
+        <a href="https://github.com/FRITO-SALAMI/DashCore">GitHub</a>
+        <a href="https://github.com/FRITO-SALAMI/DashCore/releases/latest">Novedades</a>
+        <a href="https://github.com/FRITO-SALAMI/DashCore/blob/main/INSTALLATION.md">Guía de instalación</a>
+        <a href="https://github.com/FRITO-SALAMI/DashCore/blob/main/USER_GUIDE.md">Guía de uso</a>
+        <a href="https://github.com/FRITO-SALAMI/DashCore/blob/main/THIRD_PARTY_NOTICES.md">Licencias y créditos</a>
+        <a href="privacy.html">Privacidad</a>
+      </nav>
+    </div>
+    <p class="legal">Las funciones de OBD2 y de audio dependen del adaptador, del vehículo y de las capacidades de la radio. Configura DashCore con el carro estacionado y no manipules la pantalla mientras conduces.</p>
+  </div>
+  <div class="wrap"><p class="legal">Clima: <a href="https://open-meteo.com/">Open-Meteo</a>. Mapas © <a href="https://www.openstreetmap.org/copyright">colaboradores de OpenStreetMap</a>.</p>
+  <p class="legal">Mapa de DashCore basado en el trabajo de <a href="https://github.com/IrvingGuerra/litedash">Irving Guerra</a>, código bajo GPL-3.0.</p></div>
+</footer>
+<script>
+(() => {
+  const count = document.getElementById("github-star-count");
+  const link = document.getElementById("github-stars-link");
+  if (!count || !link) return;
+  fetch("https://api.github.com/repos/FRITO-SALAMI/DashCore", {
+    headers: { Accept: "application/vnd.github+json" },
+    cache: "force-cache"
+  }).then(response => {
+    if (!response.ok) throw new Error("GitHub stars unavailable");
+    return response.json();
+  }).then(repository => {
+    const stars = Number(repository.stargazers_count);
+    if (!Number.isInteger(stars) || stars < 0) return;
+    count.textContent = new Intl.NumberFormat("es").format(stars);
+    link.setAttribute("aria-label", `Repositorio DashCore en GitHub, ${stars} estrellas`);
+  }).catch(() => {});
+})();
+</script>
+</body>
+</html>
