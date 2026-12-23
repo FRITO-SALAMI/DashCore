@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DashCore, el tablero para tu radio Android</title>
 <meta name="description" content="Convierte tu radio Android en un tablero: velocidad, música, mapas sin conexión y tu carro en 3D. Descarga directa para radios de 32 bits.">
-<meta name="theme-color" content="#dfe3e6">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0b1623">
+<meta name="color-scheme" content="dark">
 <meta property="og:title" content="DashCore, el tablero para tu radio Android">
 <meta property="og:description" content="Velocidad, música, mapas sin conexión y tu carro en 3D. Pesa menos de 2 MB.">
 <meta property="og:type" content="website">
@@ -20,221 +20,260 @@
 @font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(assets/barlow-condensed-600.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(assets/barlow-condensed-700.woff2) format("woff2")}
 :root{
-  --plastico:#dfe3e6;   /* consola clara */
-  --relieve:#cbd1d6;    /* junta de la consola */
-  --tinta:#10171c;
-  --gris:#4c5962;
-  --cristal:#0b0e11;    /* marco de la radio */
-  --petroleo:#006b84;   /* enlaces y botón */
-  --petroleo-2:#00566b;
-  --mapa:#2d3135;
-  --ruta:#ff3a14;
+  --noche:#0b1623;      /* cabina de noche */
+  --tablero:#12202f;
+  --filo:#24384c;
+  --luz:#f2f6fa;
+  --suave:#a3b4c4;
+  --azul:#1fa6f5;       /* azul de la barra de DashCore */
+  --azul-2:#54bdf9;
+  --ruta:#ff4a22;       /* solo para rutas y la opción activa */
   --titulo:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
   --texto:"Barlow","Segoe UI",Roboto,Arial,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--plastico);color:var(--tinta);font:400 1.0625rem/1.55 var(--texto)}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--noche);color:var(--luz);font:400 1.0625rem/1.55 var(--texto)}
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
-a{color:var(--petroleo);text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--petroleo);outline-offset:3px}
+a{color:var(--azul-2);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--azul-2);outline-offset:3px}
 .ancho{width:min(1160px,100% - 48px);margin-inline:auto}
-.saltar{position:absolute;left:-999px;top:0;background:#fff;padding:12px 18px;z-index:9}
+.saltar{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:12px 18px;z-index:9}
 .saltar:focus{left:0}
 
-.cabecera{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0}
-.marca{display:flex;align-items:center;gap:11px;color:var(--tinta);text-decoration:none;font:700 1.55rem/1 var(--titulo)}
-.marca img{width:34px;height:34px;border-radius:8px}
-.cabecera nav{display:flex;gap:28px}
-.cabecera nav a{color:var(--gris);text-decoration:none;font-weight:500}
-.cabecera nav a:hover{color:var(--tinta);text-decoration:underline}
+.barra{position:sticky;top:0;z-index:5;background:var(--noche);border-bottom:1px solid var(--filo)}
+.cabecera{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:70px}
+.marca{display:flex;align-items:center;gap:11px;color:var(--luz);text-decoration:none;font:700 1.6rem/1 var(--titulo)}
+.marca img{width:36px;height:36px;border-radius:9px}
+.cabecera nav{display:flex;align-items:center;gap:28px}
+.cabecera nav a{color:var(--suave);text-decoration:none;font-weight:500}
+.cabecera nav a:hover{color:var(--luz)}
+.cabecera nav .bajar{padding:10px 20px;border-radius:10px;background:var(--luz);color:#0b1623;font-weight:600}
+.cabecera nav .bajar:hover{background:#fff;color:#000}
 
-.portada{padding:34px 0 0}
-.portada-texto{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 64px;align-items:end}
-h1{font:700 clamp(3rem,7.2vw,6.1rem)/.92 var(--titulo);letter-spacing:-.012em;max-width:15ch}
-.portada-texto p{color:var(--gris);font-size:1.17rem;max-width:42ch}
-.descarga{display:inline-flex;align-items:center;gap:16px;margin-top:22px;padding:17px 30px 17px 24px;border-radius:14px;background:var(--petroleo);color:#fff;text-decoration:none;
-  font:600 1.3rem/1.15 var(--texto);transition:background .15s}
-.descarga:hover{background:var(--petroleo-2)}
+.portada{padding:76px 0 0;text-align:center;background:radial-gradient(900px 520px at 50% 330px,#17395a 0,rgba(23,57,90,0) 100%)}
+h1{font:700 clamp(3.2rem,8.6vw,7rem)/.9 var(--titulo);letter-spacing:-.012em}
+.portada .lema{margin:24px auto 0;color:var(--suave);font-size:1.28rem;max-width:44ch}
+.descarga{display:inline-flex;align-items:center;gap:16px;margin-top:32px;padding:19px 36px 19px 30px;border-radius:14px;background:var(--azul);color:#04121e;text-decoration:none;
+  font:600 1.36rem/1.15 var(--texto);transition:background .15s}
+.descarga:hover{background:var(--azul-2)}
 .descarga:active{transform:translateY(1px)}
 .descarga svg{width:28px;height:28px;flex:none}
-.version{margin-top:14px;font-size:1rem!important}
+.version{margin-top:14px;color:var(--suave)}
 
-/* La radio: el único elemento con volumen de toda la página */
-.radio{margin-top:52px;padding:22px 22px 0;border-radius:26px 26px 18px 18px;background:var(--cristal);
-  box-shadow:0 0 0 7px var(--relieve),0 0 0 8px #b5bdc3,0 34px 44px -26px rgba(16,23,28,.55)}
+/* La radio */
+.radio{margin-top:60px;padding:22px 22px 0;border-radius:28px 28px 20px 20px;background:#05090e;box-shadow:0 0 0 1px #2e4257,0 0 0 9px #16232f,0 0 0 10px #35495c,0 50px 70px -36px #000}
 .pantalla{position:relative;aspect-ratio:1024/600;overflow:hidden;border-radius:7px;background:#000}
-.pantalla img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .28s}
+.pantalla img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .28s}
 .pantalla img.vista{opacity:1}
 .memorias{display:flex;gap:2px;padding:14px 0 16px;overflow-x:auto;scrollbar-width:none}
 .memorias::-webkit-scrollbar{display:none}
-.memorias button{flex:1 0 auto;min-width:104px;min-height:52px;padding:6px 14px 8px;border:0;border-radius:7px;background:transparent;color:#97a3ab;cursor:pointer;
-  font:600 1.12rem/1.1 var(--titulo);text-align:center;white-space:nowrap}
-.memorias button::before{content:"";display:block;width:24px;height:3px;margin:0 auto 9px;border-radius:2px;background:#39434a}
+.memorias button{flex:1 0 auto;min-width:100px;min-height:54px;padding:6px 12px 8px;border:0;border-radius:7px;background:transparent;color:#93a3b2;cursor:pointer;
+  font:600 1.14rem/1.1 var(--titulo);text-align:center;white-space:nowrap}
+.memorias button::before{content:"";display:block;width:24px;height:3px;margin:0 auto 9px;border-radius:2px;background:#33434f}
 .memorias button:hover{color:#fff}
-.memorias button[aria-pressed=true]{color:#fff;background:#1b2126}
+.memorias button[aria-pressed=true]{color:#fff;background:#17222c}
 .memorias button[aria-pressed=true]::before{background:var(--ruta)}
-.memorias button:focus-visible{outline-color:#fff;outline-offset:-3px}
-.pie-radio{margin-top:26px;color:var(--gris);max-width:68ch}
+.memorias button:focus-visible{outline-offset:-3px}
+.pie-radio{margin:26px auto 0;color:var(--suave)}
 
-section{padding:104px 0 0}
-h2{font:700 clamp(2.3rem,4.6vw,3.7rem)/.98 var(--titulo);letter-spacing:-.008em;max-width:18ch}
-.entrada{margin-top:16px;color:var(--gris);font-size:1.12rem;max-width:58ch}
+.cifras{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:64px 0 0;border:1px solid var(--filo);border-radius:16px}
+.cifras div{padding:26px 10px 22px;text-align:center}
+.cifras div+div{border-left:1px solid var(--filo)}
+.cifras dt{color:var(--suave)}
+.cifras dd{margin:0;font:700 clamp(2.1rem,3.6vw,3rem)/1 var(--titulo);margin-bottom:6px}
+.cifras div{display:flex;flex-direction:column-reverse}
 
-.mapas{margin-top:104px;padding:88px 0 92px;background:var(--mapa);color:#f1f2f5}
-.mapas .entrada{color:#b9bfc6}
-.mapas-fila{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:44px}
-.mapas-fila.uno{grid-template-columns:1fr}
-.mapas img{border-radius:10px;width:100%}
-figcaption{margin-top:12px;color:var(--gris)}
-figcaption b{color:var(--tinta);font-weight:600}
-.mapas figcaption{color:#b9bfc6}.mapas figcaption b{color:#fff}
+section{padding:124px 0 0}
+h2,.entrada,.lema{text-wrap:balance}
+h2{font:700 clamp(2.5rem,5.2vw,4.2rem)/.96 var(--titulo);letter-spacing:-.008em}
+.entrada{margin-top:18px;color:var(--suave);font-size:1.16rem;max-width:60ch}
+.centro{text-align:center}.centro .entrada{margin-inline:auto}
 
-.carros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px;margin-top:44px;list-style:none}
-.carros li{text-align:center;font-weight:500}
-.carros img{width:100%;aspect-ratio:16/9;object-fit:contain;margin-bottom:8px}
+.viaje{margin-top:46px;position:relative}
+.viaje img,.tramo img,.capas img{width:100%;border-radius:14px;box-shadow:0 0 0 1px var(--filo)}
+.capas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:34px}
+.capas h3,.tramo h3{font:700 1.6rem/1.08 var(--titulo)}
+.capas p{margin-top:8px;color:var(--suave)}
 
-.par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:56px;align-items:center}
-.par img{border-radius:10px;width:100%}
+.tramo{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:64px;align-items:center;margin-top:76px}
+.tramo:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,1.32fr)}
+.tramo:nth-of-type(even) figure{order:2}
+.tramo h3{font-size:clamp(2rem,3.2vw,2.7rem)}
+.tramo p{margin-top:14px;color:var(--suave);font-size:1.12rem;max-width:44ch}
 
-.lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 48px;margin-top:40px}
-.lista h3{font:700 1.5rem/1.1 var(--titulo)}
-.lista p{margin-top:7px;color:var(--gris)}
+.garaje{margin-top:124px;padding:92px 0 84px;background:var(--tablero);border-block:1px solid var(--filo)}
+.plato{position:relative;margin:26px auto 0;max-width:860px;cursor:grab;touch-action:pan-y}
+.plato:active{cursor:grabbing}
+.plato::before{content:"";position:absolute;left:9%;right:9%;bottom:-3%;height:20%;border-radius:50%;background:radial-gradient(closest-side,#060d15 0,rgba(6,13,21,0) 100%)}
+.plato canvas{position:relative;display:block;width:100%;height:auto}
+.plato p{position:absolute;left:0;right:0;bottom:-34px;color:var(--suave);transition:opacity .3s;pointer-events:none}
+.plato.tocado p{opacity:0}
+.modelos,.colores{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:62px}
+.colores{gap:14px;margin-top:24px}
+.modelos button{min-height:48px;padding:8px 20px;border:1px solid var(--filo);border-radius:10px;background:transparent;color:var(--suave);cursor:pointer;font:500 1.02rem/1.2 var(--texto)}
+.modelos button:hover{color:#fff;border-color:#4a6580}
+.modelos button[aria-pressed=true]{color:#fff;border-color:var(--azul);background:#14324b}
+.colores button{width:44px;height:44px;padding:0;border:3px solid var(--tablero);border-radius:50%;box-shadow:0 0 0 1px #56708a;cursor:pointer}
+.colores button[aria-pressed=true]{box-shadow:0 0 0 3px var(--luz)}
 
-.instalar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px 72px;align-items:start}
+.lados{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px 72px;align-items:start}
 .pasos{list-style:none;counter-reset:p}
-.pasos li{counter-increment:p;display:grid;grid-template-columns:54px 1fr;padding:18px 0;border-top:2px solid var(--relieve)}
-.pasos li:last-child{border-bottom:2px solid var(--relieve)}
-.pasos li::before{content:counter(p);font:700 2rem/1 var(--titulo);color:var(--petroleo)}
+.pasos li{counter-increment:p;display:grid;grid-template-columns:54px 1fr;padding:20px 0;border-top:1px solid var(--filo)}
+.pasos li:last-child{border-bottom:1px solid var(--filo)}
+.pasos li::before{content:counter(p);font:700 2rem/1 var(--titulo);color:var(--azul-2)}
 .pasos b{font-weight:600}
-.pasos span{color:var(--gris)}
+.pasos span{color:var(--suave)}
 
-.dudas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px 72px;align-items:start}
-details{border-top:2px solid var(--relieve)}
-details:last-child{border-bottom:2px solid var(--relieve)}
-summary{padding:18px 34px 18px 0;cursor:pointer;font-weight:600;font-size:1.12rem;position:relative;list-style:none}
+details{border-top:1px solid var(--filo)}
+details:last-child{border-bottom:1px solid var(--filo)}
+summary{padding:19px 40px 19px 0;cursor:pointer;font-weight:600;font-size:1.13rem;position:relative;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:4px;top:12px;font:600 1.8rem/1.1 var(--titulo);color:var(--petroleo)}
+summary::after{content:"+";position:absolute;right:4px;top:13px;font:600 1.8rem/1.1 var(--titulo);color:var(--azul-2)}
 details[open] summary::after{content:"\2212"}
-details p{padding:0 34px 20px 0;color:var(--gris)}
+details p{padding:0 40px 20px 0;color:var(--suave)}
 
-.cierre{margin-top:112px;padding:64px 0 40px;border-top:2px solid var(--relieve)}
+.final{margin-top:124px;padding:96px 0 100px;text-align:center;background:radial-gradient(700px 360px at 50% 60%,#17395a 0,rgba(23,57,90,0) 100%)}
+.cierre{padding:48px 0 44px;border-top:1px solid var(--filo)}
 .apoyo{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline}
 .apoyo p{font-size:1.12rem}
-.enlaces{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px}
-.enlaces a{color:var(--gris)}
-.legal{margin-top:26px;color:var(--gris);font-size:.93rem;max-width:84ch}
+.enlaces{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px}
+.enlaces a{color:var(--suave)}
+.legal{margin-top:24px;color:var(--suave);font-size:.94rem;max-width:88ch}
 [hidden]{display:none!important}
 
-@media(max-width:860px){
-  .cabecera nav a:not(.repo){display:none}
-  .portada-texto,.par,.instalar,.dudas{grid-template-columns:1fr}
-  .mapas-fila,.lista{grid-template-columns:1fr}
-  .carros{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .radio{padding:12px 12px 0;border-radius:18px 18px 14px 14px;margin-top:40px}
-  section{padding-top:80px}.mapas{margin-top:80px;padding:64px 0}
+@media(max-width:900px){
+  .cabecera nav a:not(.bajar){display:none}
+  .tramo,.tramo:nth-of-type(even),.lados,.capas{grid-template-columns:minmax(0,1fr)}
+  .tramo{gap:24px;margin-top:60px}.tramo:nth-of-type(even) figure{order:0}
+  .cifras{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cifras div+div{border-left:0}.cifras div:nth-child(even){border-left:1px solid var(--filo)}.cifras div:nth-child(n+3){border-top:1px solid var(--filo)}
+  .cifras div:last-child:nth-child(odd){grid-column:1/-1}
+  .portada{padding-top:52px}.radio{padding:12px 12px 0;border-radius:18px 18px 14px 14px;margin-top:44px}
+  section{padding-top:88px}.garaje{margin-top:88px;padding:64px 0}.final{margin-top:88px;padding:72px 0}
 }
-@media(max-width:520px){.ancho{width:calc(100% - 32px)}.descarga{width:100%;justify-content:center}.memorias button{min-width:92px;flex:0 0 auto}}
+@media(max-width:520px){.ancho{width:calc(100% - 32px)}.portada .descarga{width:100%;justify-content:center}.memorias button{flex:0 0 auto}.portada .lema{font-size:1.15rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 <a class="saltar" href="#descargar">Ir a la descarga</a>
-<header class="ancho cabecera">
-  <a class="marca" href="./"><img src="assets/icon.png" alt="" width="34" height="34">DashCore</a>
+<header class="barra"><div class="ancho cabecera">
+  <a class="marca" href="./"><img src="assets/icon.png" alt="" width="36" height="36">DashCore</a>
   <nav aria-label="Secciones">
-    <a href="#mapas">Mapas</a><a href="#carro">Tu carro</a><a href="#instalar">Instalar</a><a href="#dudas">Dudas</a>
-    <a class="repo" href="https://github.com/FRITO-SALAMI/DashCore">GitHub</a>
+    <a href="#mapas">Mapas</a><a href="#funciones">Funciones</a><a href="#carro">Tu carro</a><a href="#instalar">Instalar</a><a href="#dudas">Dudas</a>
+    <a href="https://github.com/FRITO-SALAMI/DashCore">GitHub</a>
+    <a class="bajar" data-apk href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.10.0/DashCore-1.10.0-arm32.apk">Descargar</a>
   </nav>
-</header>
+</div></header>
 
 <main>
-<div class="ancho portada">
-  <div class="portada-texto">
-    <h1>El tablero que tu radio no traía</h1>
-    <div id="descargar">
-      <p>Velocidad, música, mapas sin conexión y tu propio carro en 3D, en la pantalla que ya tienes montada.</p>
-      <a class="descarga" data-apk href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.10.0/DashCore-1.10.0-arm32.apk">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
-        Descargar para mi radio
-      </a>
-      <p class="version">Versión <span data-version>1.10.0</span> de 32 bits, <span data-peso>1.69 MB</span>. La que usan casi todos los radios Android.</p>
-    </div>
-  </div>
+<div class="portada">
+  <div class="ancho" id="descargar">
+    <h1>El tablero que<br>tu radio no traía</h1>
+    <p class="lema">Velocidad, música, mapas sin conexión y tu propio carro en 3D, en la pantalla que ya tienes montada.</p>
+    <a class="descarga" data-apk href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.10.0/DashCore-1.10.0-arm32.apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+      Descargar para mi radio
+    </a>
+    <p class="version">Versión <span data-version>1.10.0</span> de 32 bits, <span data-peso>1.69 MB</span>. Para Android 6.0 o superior.</p>
 
-  <div class="radio">
-    <div class="pantalla" id="pantalla">
-      <img class="vista" src="assets/estilo-dashcore.webp" width="1024" height="600" alt="Estilo DashCore: carro en 3D, velocidad, reproductor y mapa">
-    </div>
-    <div class="memorias" role="group" aria-label="Cambiar el estilo de la pantalla">
-      <button type="button" aria-pressed="true" data-img="estilo-dashcore">DashCore</button>
+    <div class="radio">
+      <div class="pantalla" id="pantalla">
+        <img class="vista" src="assets/estilo-dashcore.webp" width="1024" height="600" alt="Estilo DashCore: carro en 3D, velocidad, reproductor y mapa">
+      </div>
+      <div class="memorias" role="group" aria-label="Cambiar el estilo de la pantalla">
+      <button type="button" aria-pressed="true" data-img="estilo-dashcore" data-alt="Estilo DashCore: carro en 3D, velocidad, reproductor y mapa">DashCore</button>
       <button type="button" aria-pressed="false" data-img="estilo-special" data-alt="Estilo Special Edition: cristal negro con acentos rojos">Special Edition</button>
       <button type="button" aria-pressed="false" data-img="estilo-sporty" data-alt="Estilo Sporty: accesos grandes y datos del motor">Sporty</button>
+      <button type="button" aria-pressed="false" data-img="estilo-halo" data-alt="Estilo Halo: mapa en arco con el próximo giro" data-desde="1.11.0" hidden>Halo</button>
+      <button type="button" aria-pressed="false" data-img="estilo-tesla" data-alt="Estilo Tesla Style: panel claro con mapa" data-desde="1.11.0" hidden>Tesla Style</button>
+      <button type="button" aria-pressed="false" data-img="estilo-cristal" data-alt="Estilo Glass Glup: mapa a pantalla completa y música" data-desde="1.11.0" hidden>Glass Glup</button>
       <button type="button" aria-pressed="false" data-img="estilo-orbit" data-alt="Estilo Orbit World: el planeta con tu posición">Orbit World</button>
       <button type="button" aria-pressed="false" data-img="estilo-neon" data-alt="Estilo Neon World: mapa mundial luminoso">Neon World</button>
       <button type="button" aria-pressed="false" data-img="estilo-ev" data-alt="Estilo EV-Modern: velocímetro y energía">EV-Modern</button>
-      <button type="button" aria-pressed="false" data-img="estilo-cristal" data-alt="Estilo Glass Glup: mapa a pantalla completa y música" data-desde="1.11.0" hidden>Glass Glup</button>
-      <button type="button" aria-pressed="false" data-img="estilo-tesla" data-alt="Estilo Tesla Style: panel claro con mapa" data-desde="1.11.0" hidden>Tesla Style</button>
+      </div>
     </div>
-  </div>
-  <p class="pie-radio">Toca los botones de la radio para cambiar de estilo, como lo harías en tu carro. Son capturas de la app con datos de ejemplo.</p>
-</div>
+    <p class="pie-radio">Toca los botones de la radio para cambiar de estilo. Son capturas de la app con datos de ejemplo.</p>
 
-<div class="mapas" id="mapas">
-  <div class="ancho">
-    <h2>El mapa funciona donde no hay señal</h2>
-    <p class="entrada">Descarga tu región una vez, entre 83 países, y busca calles y calcula rutas sin internet, en plano o en 3D. La voz te avisa de giros, radares y peajes.</p>
-    <div class="mapas-fila uno" data-hasta="1.11.0">
-      <figure><img src="assets/mapa.webp" width="1024" height="600" loading="lazy" alt="Mapa 3D de Santo Domingo con botones grandes a los lados"></figure>
-    </div>
-    <div class="mapas-fila" data-desde="1.11.0" hidden>
-      <figure><img src="assets/mapa-ciudad.webp" width="1024" height="600" loading="lazy" alt="Mapa con avenidas doradas y ruta roja"><figcaption><b>Ciudad nocturna.</b> Avenidas doradas y la ruta en rojo.</figcaption></figure>
-      <figure><img src="assets/mapa-pizarra.webp" width="1024" height="600" loading="lazy" alt="Mapa gris oscuro con ruta ámbar"><figcaption><b>Pizarra.</b> Calles finas para no distraerte.</figcaption></figure>
-    </div>
+    <dl class="cifras">
+      <div><dt>de descarga</dt><dd data-peso>1.69 MB</dd></div>
+      <div><dt>en abrir</dt><dd>0.8 s</dd></div>
+      <div><dt>estilos</dt><dd>19</dd></div>
+      <div><dt>países con mapa</dt><dd>83</dd></div>
+      <div><dt>de memoria del radio</dt><dd>1 GB</dd></div>
+    </dl>
   </div>
 </div>
 
-<section id="carro" class="ancho">
-  <h2>Tu carro, no uno parecido</h2>
-  <p class="entrada">Elige el modelo, gíralo con el dedo y ponle tu color, tus cristales y tus aros. Si no está en la biblioteca, añade el tuyo con fotos.</p>
-  <ul class="carros" data-desde="1.11.0" hidden>
-    <li><img src="assets/carro-kia_k5_2012.webp" width="560" height="315" loading="lazy" alt="">Kia K5 2012</li>
-    <li><img src="assets/carro-honda_civic_si_2006.webp" width="560" height="315" loading="lazy" alt="">Honda Civic Si 2006</li>
-    <li><img src="assets/carro-suzuki_jimny_2023.webp" width="560" height="315" loading="lazy" alt="">Suzuki Jimny 2023</li>
-    <li><img src="assets/carro-toyota_4runner.webp" width="560" height="315" loading="lazy" alt="">Toyota 4Runner</li>
-    <li><img src="assets/carro-hyundai_tucson_2015.webp" width="560" height="315" loading="lazy" alt="">Hyundai Tucson 2015</li>
-    <li><img src="assets/carro-renault_clio_v6_2003.webp" width="560" height="315" loading="lazy" alt="">Renault Clio V6 2003</li>
-    <li><img src="assets/carro-toyota_corolla_ke80.webp" width="560" height="315" loading="lazy" alt="">Toyota Corolla KE80</li>
-    <li><img src="assets/carro-daihatsu_hijet.webp" width="560" height="315" loading="lazy" alt="">Daihatsu Hijet</li>
-  </ul>
-  <div style="margin-top:40px" data-hasta="1.11.0"><img style="border-radius:10px" src="assets/taller.webp" width="1024" height="600" loading="lazy" alt="Mi Taller: color, cristales y aros del carro con vista previa"></div>
-</section>
-
-<section class="ancho par" data-desde="1.11.0" hidden>
-  <div>
-    <h2>Conecta la memoria USB y suena</h2>
-    <p class="entrada">DashCore trae su propio reproductor: álbumes, carátulas y controles grandes, sin instalar nada más. Si prefieres otra app de música, también la controla.</p>
+<section id="mapas" class="ancho">
+  <div class="centro">
+    <h2>Guía hasta donde no hay señal</h2>
+    <p class="entrada">Descarga el mapa una vez y busca, traza la ruta y síguela sin internet. La voz avisa de giros, radares y peajes.</p>
   </div>
-  <img src="assets/usb.webp" width="1024" height="600" loading="lazy" alt="Reproductor USB con lista de álbumes y carátulas">
-</section>
-
-<section class="ancho">
-  <h2>También hace esto</h2>
-  <div class="lista">
-    <div><h3>Lee el motor</h3><p>Con un adaptador OBD2 muestra temperatura, revoluciones y voltaje, y explica 119 códigos de falla en español.</p></div>
-    <div><h3>Controla tu música</h3><p>Detecta el reproductor que suena y lo maneja con botones grandes: Bluetooth, streaming o archivos.</p></div>
-    <div data-desde="1.11.0" hidden><h3>Convive con Android Auto</h3><p>Abre el receptor de tu radio al conectar el teléfono y calla su voz para que solo hable una guía.</p></div>
-    <div><h3>Trae el teléfono a la radio</h3><p>Con DashLink ves la pantalla del teléfono por Wi-Fi local, cifrada. <a data-link href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.10.0/DashLink-1.1.0.apk">Descargar DashLink para el teléfono</a>.</p></div>
-    <div><h3>Va ligero</h3><p>Pensado para radios con 1 GB de memoria. Lo pesado se descarga solo cuando lo usas.</p></div>
-    <div><h3>Arranca a tu gusto</h3><p>16 animaciones de encendido y saludo por voz. Un toque y pasas directo al tablero.</p></div>
+  <figure class="viaje" data-desde="1.11.0" hidden><img src="assets/mapa-guia.webp" width="1024" height="600" loading="lazy" alt="Mapa en 3D con la ruta en rojo y una tarjeta con el próximo giro, la distancia que falta y la hora de llegada"></figure>
+  <figure class="viaje" data-hasta="1.11.0"><img src="assets/mapa.webp" width="1024" height="600" loading="lazy" alt="Mapa 3D de Santo Domingo con botones grandes a los lados"></figure>
+  <div class="capas" data-desde="1.11.0" hidden>
+    <div><h3>Viajes largos, un solo botón</h3><p>¿Falta mapa para llegar? Tocas «Descargar y guiarme» y la guía empieza sola en cuanto llega el camino.</p></div>
+    <div><h3>De una provincia a otra</h3><p>Las zonas descargadas se unen. Toda la República Dominicana ocupa 18 MB.</p></div>
+    <div><h3>El giro, también en el tablero</h3><p>La próxima indicación aparece en el mapa de cada estilo, sin abrir la pantalla completa.</p></div>
   </div>
 </section>
 
-<section id="instalar" class="ancho instalar">
+<section id="funciones" class="ancho">
+  <div class="centro"><h2>Pensado para usarse en el carro</h2></div>
+  <article class="tramo" data-desde="1.11.0" hidden>
+    <figure><img src="assets/usb.webp" width="1024" height="600" loading="lazy" alt="Reproductor USB con lista de álbumes y carátulas"></figure>
+    <div><h3>Conecta la memoria USB y suena</h3><p>Álbumes, carátulas y botones grandes en un reproductor propio. Si usas otra app o Bluetooth, DashCore la detecta y la controla.</p></div>
+  </article>
+  <article class="tramo">
+    <figure><img src="assets/estilo-night.webp" width="1024" height="600" loading="lazy" alt="Estilo Night Drive con temperatura del motor, velocidad, batería y revoluciones"></figure>
+    <div><h3>Lee lo que dice el motor</h3><p>Con un adaptador OBD2 ves temperatura, revoluciones y voltaje, y 119 códigos de falla explicados en español.</p></div>
+  </article>
+  <article class="tramo">
+    <figure><img src="assets/taller.webp" width="1024" height="600" loading="lazy" alt="Mi Taller: color, cristales y aros del carro con vista previa"></figure>
+    <div><h3>Un taller para la pantalla</h3><p>Pinta el carro, oscurece los cristales, cambia los aros y mueve cada widget al sitio que te quede a mano.</p></div>
+  </article>
+  <article class="tramo">
+    <figure><img src="assets/estilo-link.webp" width="1024" height="600" loading="lazy" alt="Estilo DashCore Link con el espacio para la pantalla del teléfono y accesos rápidos"></figure>
+    <div><h3>El teléfono, en la radio</h3><p>DashLink lleva la pantalla del teléfono por Wi-Fi local, cifrada. <a data-link href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.10.0/DashLink-1.1.0.apk">Descargar DashLink para el teléfono</a></p></div>
+  </article>
+</section>
+
+<div class="garaje centro" id="carro">
+  <div class="ancho" data-desde="1.11.0" hidden>
+    <h2>Tu carro, no uno parecido</h2>
+    <p class="entrada">28 modelos con vuelta completa y tu color. Si el tuyo no está, añádelo con fotos.</p>
+    <div class="plato"><canvas id="vuelta" width="520" height="260" tabindex="0" role="img" aria-label="Carro en 3D. Usa las flechas izquierda y derecha para girarlo."></canvas><p>Arrástralo para girarlo</p></div>
+    <div class="modelos" role="group" aria-label="Modelo">
+      <button type="button" aria-pressed="true" data-carro="kia_k5_2012">Kia K5</button>
+      <button type="button" aria-pressed="false" data-carro="honda_civic_si_2006">Civic Si</button>
+      <button type="button" aria-pressed="false" data-carro="suzuki_jimny_2023">Jimny</button>
+      <button type="button" aria-pressed="false" data-carro="toyota_4runner">4Runner</button>
+      <button type="button" aria-pressed="false" data-carro="hyundai_tucson_2015">Tucson</button>
+      <button type="button" aria-pressed="false" data-carro="renault_clio_v6_2003">Clio V6</button>
+    </div>
+    <div class="colores" role="group" aria-label="Color">
+      <button type="button" aria-pressed="true" aria-label="Rojo" data-color="#a51220" style="background:#a51220"></button>
+      <button type="button" aria-pressed="false" aria-label="Azul" data-color="#1c57ad" style="background:#1c57ad"></button>
+      <button type="button" aria-pressed="false" aria-label="Blanco" data-color="#e9edf0" style="background:#e9edf0"></button>
+      <button type="button" aria-pressed="false" aria-label="Negro" data-color="#20252b" style="background:#20252b"></button>
+      <button type="button" aria-pressed="false" aria-label="Gris" data-color="#8f9aa5" style="background:#8f9aa5"></button>
+      <button type="button" aria-pressed="false" aria-label="Verde" data-color="#4d6a4a" style="background:#4d6a4a"></button>
+      <button type="button" aria-pressed="false" aria-label="Amarillo" data-color="#d8a72c" style="background:#d8a72c"></button>
+    </div>
+  </div>
+  <div class="ancho" data-hasta="1.11.0">
+    <h2>Tu carro, no uno parecido</h2>
+    <p class="entrada">Elige el modelo, gíralo con el dedo y ponle tu color. Si no está en la biblioteca, añade el tuyo con fotos.</p>
+  </div>
+</div>
+
+<section id="instalar" class="ancho lados">
   <div>
     <h2>Instálalo en cinco minutos</h2>
-    <p class="entrada">Hazlo con el carro estacionado. Necesitas Android 6.0 o superior.</p>
+    <p class="entrada">Hazlo con el carro estacionado.</p>
   </div>
   <ol class="pasos">
     <li><div><b>Descarga la APK.</b> <span>Desde la radio, o desde el teléfono y la pasas en una memoria USB.</span></div></li>
@@ -244,16 +283,27 @@ details p{padding:0 34px 20px 0;color:var(--gris)}
   </ol>
 </section>
 
-<section id="dudas" class="ancho dudas">
+<section id="dudas" class="ancho lados">
   <h2>Antes de que preguntes</h2>
   <div>
+    <details><summary>¿Funciona en mi radio?</summary><p>Si tiene Android 6.0 o superior y al menos 1 GB de memoria, sí. La versión del botón es de 32 bits, la que aceptan casi todos los radios chinos.</p></details>
     <details><summary>La radio dice «aplicación no compatible»</summary><p>Es de las pocas que solo aceptan 64 bits. <a data-apk64 href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.10.0/DashCore-1.10.0-arm64.apk">Descarga la versión de 64 bits</a>.</p></details>
     <details><summary>¿Necesito un adaptador OBD2?</summary><p>No. Con el GPS de la radio ya tienes velocidad, mapa y rutas. El OBD2 añade los datos del motor.</p></details>
+    <details data-desde="1.11.0" hidden><summary>¿Puedo usar Android Auto?</summary><p>Sí, si tu radio tiene una app receptora. DashCore la abre al conectar el teléfono y calla su voz para que solo hable una guía.</p></details>
     <details><summary>¿Cuesta algo?</summary><p>La app es gratuita, con 11 de sus 19 estilos incluidos. Los otros 8 son Premium.</p></details>
     <details><summary>¿Pierdo mis ajustes al actualizar?</summary><p>No. Instala la versión nueva encima de la que tienes.</p></details>
     <details><summary>Algo no me funciona</summary><p>Cuéntalo en <a href="https://github.com/FRITO-SALAMI/DashCore/issues/new">GitHub</a> con el modelo de tu radio, su versión de Android y los pasos para repetirlo.</p></details>
   </div>
 </section>
+
+<div class="final"><div class="ancho">
+    <h2>Pruébalo en tu próximo viaje</h2>
+    <a class="descarga" data-apk href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.10.0/DashCore-1.10.0-arm32.apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+      Descargar para mi radio
+    </a>
+    <p class="version">Versión <span data-version>1.10.0</span>, <span data-peso>1.69 MB</span></p>
+</div></div>
 </main>
 
 <footer class="cierre">
@@ -293,6 +343,56 @@ details p{padding:0 34px 20px 0;color:var(--gris)}
     });
   });
 
+  /* Carro que se gira: 36 fotos en una sola imagen, pintadas en el momento. */
+  var stage = document.getElementById('vuelta');
+  if (stage && stage.getContext) (function () {
+    var W = 520, H = 260, N = 36, c = stage.getContext('2d'), tint = document.createElement('canvas'), tc = tint.getContext('2d');
+    var turn = 4, colour = '#a51220', car = null, down = null, moved = 0, ready = {};
+    tint.width = W; tint.height = H;
+    function draw() {
+      if (!car) return;
+      var k = ((Math.round(turn) % N) + N) % N, x = k % 6, y = (k - x) / 6;
+      c.clearRect(0, 0, W, H);
+      c.globalCompositeOperation = 'source-over';
+      c.drawImage(car.body, x * W, y * H, W, H, 0, 0, W, H);
+      tc.globalCompositeOperation = 'source-over'; tc.clearRect(0, 0, W, H);
+      tc.drawImage(car.paint, x * W / 2, y * H / 2, W / 2, H / 2, 0, 0, W, H);
+      tc.globalCompositeOperation = 'source-in'; tc.fillStyle = colour; tc.fillRect(0, 0, W, H);
+      c.globalCompositeOperation = 'multiply'; c.drawImage(tint, 0, 0);
+    }
+    function load(id) {
+      if (ready[id]) { car = ready[id]; return draw(); }
+      stage.setAttribute('aria-busy', 'true');
+      var one = { body: new Image(), paint: new Image() }, left = 2;
+      function done() { if (--left) return; ready[id] = one; car = one; stage.removeAttribute('aria-busy'); draw(); }
+      one.body.onload = one.paint.onload = done;
+      one.body.src = 'assets/vuelta-' + id + '.webp'; one.paint.src = 'assets/vuelta-' + id + '-p.webp';
+    }
+    function pick(q, attr, f) { each(q, function (b) { b.addEventListener('click', function () {
+      each(q, function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); }); f(b.getAttribute(attr)); }); }); }
+    pick('.modelos button', 'data-carro', load);
+    pick('.colores button', 'data-color', function (v) { colour = v; draw(); });
+    function start(x) { down = x; moved = turn; stage.parentNode.className = 'plato tocado'; }
+    function move(x) { if (down === null) return; turn = moved - (x - down) / 14; draw(); }
+    stage.addEventListener('mousedown', function (e) { start(e.clientX); e.preventDefault(); });
+    window.addEventListener('mousemove', function (e) { move(e.clientX); });
+    window.addEventListener('mouseup', function () { down = null; });
+    stage.addEventListener('touchstart', function (e) { start(e.touches[0].clientX); });
+    stage.addEventListener('touchmove', function (e) { move(e.touches[0].clientX); });
+    stage.addEventListener('touchend', function () { down = null; });
+    stage.addEventListener('keydown', function (e) {
+      if (e.keyCode !== 37 && e.keyCode !== 39) return;
+      turn += e.keyCode === 37 ? 1 : -1; stage.parentNode.className = 'plato tocado'; draw(); e.preventDefault();
+    });
+    /* Las fotos pesan: solo se piden cuando el carro está por aparecer. */
+    var asked = false;
+    window.dashcoreCar = function () {
+      if (asked || !stage.offsetParent || stage.getBoundingClientRect().top > window.innerHeight + 500) return;
+      asked = true; load('kia_k5_2012');
+    };
+    window.addEventListener('scroll', window.dashcoreCar);
+  })();
+
   /* Lo que solo existe desde una versión aparece cuando esa versión está publicada. */
   function apply(r) {
     if (!r || !r.version) return;
@@ -304,6 +404,7 @@ details p{padding:0 34px 20px 0;color:var(--gris)}
     if (r.bytes) each('[data-peso]', function (e) { e.textContent = (r.bytes / 1e6).toFixed(2) + ' MB'; });
     each('[data-desde]', function (e) { e.hidden = now < number(e.getAttribute('data-desde')); });
     each('[data-hasta]', function (e) { e.hidden = now >= number(e.getAttribute('data-hasta')); });
+    if (window.dashcoreCar) window.dashcoreCar();
   }
   function fromGitHub(j) {
     if (!j || !j.tag_name || !j.assets) return null;
