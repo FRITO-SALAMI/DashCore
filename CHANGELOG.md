@@ -1,6 +1,6 @@
 # Novedades de DashCore
 
-## 1.10.0 · En pruebas, aún sin publicar
+## 1.10.0 · 23 de diciembre de 2026
 
 ### Mapa y navegación
 
@@ -30,15 +30,17 @@
 - Guía rápida para practicar los gestos en el primer uso; se puede repetir desde Ajustes.
 - Doble toque: Ajustes, en el centro, abre los ajustes del dispositivo.
 - Un toque omite la animación de arranque y el saludo.
-- Instaladores de 1,6 MB. Fotos, vistas previas y otros recursos se descargan al usarlos y quedan guardados.
+- Instaladores de 1,69 MB (antes 4,49 MB). Fotos, vistas previas y otros recursos se descargan al usarlos y quedan guardados.
 - Mucho menos trabajo del procesador con el coche parado, conduciendo y al girar el vehículo.
 
 ### Conexión, cuenta y seguridad
 
 - Lecturas OBD2 más fiables; el adaptador se vuelve a buscar cada minuto.
-- Enlace con el teléfono cifrado de extremo a extremo con un código de seis dígitos. Requiere DashLink 1.1.0.
+- Enlace con el teléfono cifrado de extremo a extremo con un código de seis dígitos. Requiere DashLink 1.1.0 en el teléfono; si tienes la 1.0.1, desinstálala antes porque cambia la firma.
 - Contraseñas de ocho caracteres como mínimo, con aviso si aparecen en filtraciones conocidas.
 - DashLeague envía los kilómetros solo cuando hay Internet y muestra el ranking guardado sin conexión.
+
+[Descargar 1.10.0](https://github.com/FRITO-SALAMI/DashCore/releases/tag/v1.10.0)
 
 ## 1.0.9 · 21 de diciembre de 2026
 

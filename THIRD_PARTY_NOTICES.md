@@ -7,9 +7,9 @@ Las condiciones de [DashCore](LICENSE) se refieren al contenido propio del proye
 | Recurso | Atribución y condiciones |
 |---|---|
 | **Datos de OpenStreetMap** | © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright). Base de datos bajo [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). |
-| **Motor de mapa de la versión 1.10.0 (en pruebas)** | Basado en el trabajo de Irving Guerra. [Código original](https://github.com/IrvingGuerra/litedash) · [GPL-3.0](https://github.com/IrvingGuerra/litedash/blob/main/LICENSE). |
-| **Mapa en línea de la versión 1.10.0** | [OpenFreeMap](https://openfreemap.org/) · © [OpenMapTiles](https://openmaptiles.org/) · © colaboradores de OpenStreetMap. |
-| **Mapsforge 0.25.0** | Lector de cartografía local. [Proyecto y código de la versión utilizada](https://github.com/mapsforge/mapsforge/tree/0.25.0) · [LGPL v3 y avisos del proyecto](https://github.com/mapsforge/mapsforge/blob/0.25.0/COPYING). Mapas de [download.mapsforge.org](https://download.mapsforge.org/). |
+| **Motor de mapa, desde la versión 1.10.0** | Basado en el trabajo de Irving Guerra. [Código original](https://github.com/IrvingGuerra/litedash) · [GPL-3.0](https://github.com/IrvingGuerra/litedash/blob/main/LICENSE). Si recibiste la APK y quieres el código fuente correspondiente, pídelo en un [issue](https://github.com/FRITO-SALAMI/DashCore/issues/new). |
+| **Mapa en línea** | [OpenFreeMap](https://openfreemap.org/) · © [OpenMapTiles](https://openmaptiles.org/) · © colaboradores de OpenStreetMap. |
+| **Mapsforge 0.25.0** | Solo hasta la versión 1.0.9. Lector de cartografía local. [Proyecto y código de la versión utilizada](https://github.com/mapsforge/mapsforge/tree/0.25.0) · [LGPL v3 y avisos del proyecto](https://github.com/mapsforge/mapsforge/blob/0.25.0/COPYING). Mapas de [download.mapsforge.org](https://download.mapsforge.org/). |
 | **Open-Meteo** | Clima proporcionado por [Open-Meteo](https://open-meteo.com/). Datos de la API bajo [CC BY 4.0](https://open-meteo.com/en/licence). Se utiliza la temperatura exterior y se presenta en la unidad elegida en la app. |
 | **Natural Earth** | Contornos y geografía decorativa del mapa mundial. [Datos de dominio público](https://www.naturalearthdata.com/about/terms-of-use/). |
 
@@ -19,7 +19,7 @@ Las condiciones de [DashCore](LICENSE) se refieren al contenido propio del proye
 |---|---|
 | **AndroidX** | [Bibliotecas Android Jetpack](https://developer.android.com/jetpack/androidx), Apache License 2.0, según sus avisos de distribución. |
 | **Kotlin** | [Proyecto Kotlin](https://github.com/JetBrains/kotlin), [Apache License 2.0](https://github.com/JetBrains/kotlin/blob/master/license/LICENSE.txt). |
-| **XZ for Java 1.12** | [Tukaani](https://tukaani.org/xz/java.html), BSD Zero Clause License (0BSD). |
+| **XZ for Java 1.12** | Solo hasta la versión 1.0.9. [Tukaani](https://tukaani.org/xz/java.html), BSD Zero Clause License (0BSD). |
 | **USB Serial for Android** | Copyright 2011–2013 Google Inc. y 2013 Mike Wakerly. [Proyecto](https://github.com/mik3y/usb-serial-for-android) · [MIT](licenses/USB-SERIAL-MIT.txt). |
 | **Inter** | The Inter Project Authors. [Proyecto Inter](https://rsms.me/inter/) · [SIL Open Font License 1.1](https://github.com/rsms/inter/blob/master/LICENSE.txt). |
 | **Barlow** | The Barlow Project Authors. [Proyecto](https://github.com/jpt/barlow) · [SIL Open Font License 1.1](licenses/BARLOW-OFL.txt). |

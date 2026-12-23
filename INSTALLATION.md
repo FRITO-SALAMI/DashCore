@@ -2,23 +2,24 @@
 
 ## Elige tu instalador
 
-DashCore requiere **Android 6.0 o posterior**. La arquitectura corresponde al sistema Android de la radio: un procesador de 64 bits puede utilizar Android de 32 bits.
+**Para radios Android chinos, descarga la de 32 bits.** Es la que usan casi todos, aunque el procesador o la publicidad digan 64 bits: lo que cuenta es el Android que trae instalado.
 
 | Instalador | Para qué equipo |
 |---|---|
-| [DashCore 1.0.9 · ARM32](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.0.9/DashCore-1.0.9-arm32.apk) | Radio con Android ARM de 32 bits. |
-| [DashCore 1.0.9 · ARM64](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.0.9/DashCore-1.0.9-arm64.apk) | Radio con Android ARM de 64 bits. |
+| ⭐ [**DashCore 1.10.0 · 32 bits (ARM32)**](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.10.0/DashCore-1.10.0-arm32.apk) | **Recomendada.** Casi todos los radios Android. 1,69 MB. |
+| [DashCore 1.10.0 · 64 bits (ARM64)](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.10.0/DashCore-1.10.0-arm64.apk) | Solo si la de 32 bits no se instala. 1,69 MB. |
 
-Si no conoces la arquitectura, consulta la información del sistema o al fabricante de la radio. Las notas y archivos oficiales están en [Releases](https://github.com/FRITO-SALAMI/DashCore/releases/latest).
+Requiere **Android 6.0 o posterior**. Si Android muestra «aplicación no compatible» con una, prueba con la otra. Las notas y archivos oficiales están en [Releases](https://github.com/FRITO-SALAMI/DashCore/releases/latest).
 
 ## Primera instalación
 
-1. Descarga la APK y cópiala a la memoria interna de la radio.
+1. Descarga la APK de 32 bits y cópiala a la memoria interna de la radio.
 2. Abre el archivo y concede a ese gestor el permiso para instalar aplicaciones cuando Android lo solicite.
 3. Abre DashCore. Verás el logo y la bienvenida; pulsa **Siguiente**.
 4. Elige el idioma. **Español** ya está disponible; los demás tienen su botón de descarga.
 5. Selecciona tu vehículo. En el aviso de mejoras puedes descargar sus complementos o continuar y hacerlo después desde Mi Taller.
 6. Elige GPS u OBD2. Para GPS, activa la ubicación y permite el acceso; para OBD2, empareja y selecciona tu adaptador compatible.
+7. Practica los gestos en la **guía rápida** y descarga el mapa de tu región.
 
 Realiza estos pasos con el vehículo estacionado. [Continúa con la guía de uso](USER_GUIDE.md).
 
@@ -32,10 +33,14 @@ Descarga el instalador correspondiente a tu arquitectura y ábrelo sobre la vers
 
 Si Android indica que la actualización no es compatible, **no desinstales antes de guardar tu configuración y tus archivos personales**. Algunas ediciones anteriores pueden utilizar otro paquete o firma; consulta las notas de esa publicación y [solicita ayuda](https://github.com/FRITO-SALAMI/DashCore/issues/new) indicando la versión de origen.
 
+La 1.10.0 usa mapas por regiones: los mapas de país descargados con versiones anteriores no sirven y hay que descargar tu región de nuevo.
+
 Los mapas, GIFs y complementos se administran dentro de la app y se descargan por separado del instalador.
 
 ## DashLink
 
-La aplicación complementaria [DashLink 1.0.1](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.0.1/DashLink-1.0.1.apk) requiere Android 7 o posterior en el teléfono. Instálala solo si vas a utilizar esa función y sigue sus indicaciones de conexión.
+[DashLink 1.1.0](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.10.0/DashLink-1.1.0.apk) se instala en el teléfono (Android 7 o posterior) y es necesaria para DashCore 1.10.0. Instálala solo si vas a compartir la pantalla.
+
+Si tienes DashLink 1.0.1, **desinstálala primero**: la firma cambió y Android no la actualiza encima. Tendrás que volver a emparejar con el código de seis dígitos.
 
 [Volver a DashCore](README.md)

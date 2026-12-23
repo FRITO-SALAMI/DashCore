@@ -1,6 +1,16 @@
 # Guía de uso de DashCore
 
-> Esta guía describe la versión publicada, 1.0.9. Los cambios de la 1.10.0, en pruebas, están en [Novedades](CHANGELOG.md).
+## Los gestos en un minuto
+
+| Gesto | Qué hace |
+|---|---|
+| **Dos toques en una zona libre** | Abre el menú, con aplicaciones, música, radio y los ajustes del dispositivo. |
+| **Dos toques en el mapa o la música** | Los abre a pantalla completa. |
+| **Deslizar sobre el vehículo** | Lo gira. |
+| **Mantener pulsado el vehículo** | Abre vista, pintura, cristales y posición. |
+| **Mantener pulsado un widget** | Lo mueve o lo cambia, en los estilos para radios. |
+
+Puedes practicarlos en **Ajustes → Inicio y bienvenida → Guía rápida**.
 
 ## Empieza por tu vehículo
 
@@ -18,44 +28,45 @@ Si el GPS tarda en fijar la posición, comprueba los permisos, la antena y la re
 
 ## Configura el mapa
 
-Abre **Ajustes → Mapas y navegación → Mapas**.
+Toca dos veces el mapa para abrirlo. Los botones están a los lados: a la izquierda, volver, buscar, capas, mapas y ajustes; a la derecha, vista 2D/3D, acercar, alejar y centrar.
 
 | Ajuste | Qué cambia |
 |---|---|
-| **2D / 3D** | Vista plana o inclinada. Elige 2D si la radio necesita reducir trabajo. |
-| **Orientación** | Norte arriba o dirección del vehículo arriba. |
-| **Posición del vehículo** | Centro de la pantalla o parte inferior para ver más hacia delante. |
-| **Zoom automático** | Adapta la escala a la velocidad. También puedes elegir el modo manual. |
-| **Suavizar zoom** | Hace gradual la transición de escala. |
-| **Automático** | Prefiere el mapa local disponible y ofrece Internet como alternativa. |
-| **Internet + caché** | Conserva aproximadamente 60 MB de teselas que hayas visualizado. |
-| **Archivo local** | Utiliza el país descargado desde el almacenamiento del equipo. |
+| **2D / 3D** | Vista plana o inclinada. |
+| **Orientación** | Automática, según el rumbo o con el norte arriba. |
+| **Zoom** | Automático, cerca, medio o lejos. |
+| **Automático** | Usa la región descargada y completa con Internet. |
+| **Online + caché** | Guarda hasta 72 MB de las zonas que veas (24 MB si queda poco espacio). |
+| **Solo offline** | Dibuja solo las regiones descargadas. |
 
-### Descarga un país
+### Descarga tu región
 
-1. Entra en **Tienda → MAPAS** y busca el país.
-2. Descarga el **país completo** si necesitas su cobertura general. La pantalla muestra el espacio aproximado.
-3. Cuando esté instalado, las ciudades cubiertas aparecen incluidas y no necesitan otra descarga.
-4. Selecciona el mapa instalado y utiliza **Archivo local** o **Automático**.
+1. Entra en **Tienda → MAPAS** y elige tu país.
+2. Descarga la región por donde conduces. La pantalla muestra lo que ocupa.
+3. Si cruzas de una región a otra, descarga ambas: el mapa las une.
 
-Las ciudades son una alternativa de menor tamaño cuando aún no tienes el país completo. No hace falta instalar tres archivos para visualizar el mapa.
+Si falta conexión o región, el mapa te lo avisa y te lleva a la descarga. Cuando vuelve Internet, se completa solo.
 
-El GPS sigue siendo necesario para ubicarte. La caché de Internet solo cubre lo descargado durante la visualización: no contiene las zonas que nunca has abierto y su contenido puede desaparecer al borrar los datos de la app.
+### Busca y sigue una ruta
 
-### Navegación opcional
+1. Pulsa **Buscar** y escribe una calle o un lugar. Funciona sin Internet dentro de las regiones descargadas.
+2. Elige el resultado y pulsa **Ir**.
+3. Para terminar, pulsa **Detener**.
 
-Puedes ver el mapa y tu posición sin activar una ruta. Las rutas y la búsqueda ampliada dependen de los datos compatibles instalados; un mapa de dibujo no garantiza por sí solo todas las funciones de navegación. Si una función solicita un paquete adicional, la app te lo indicará.
+La voz en tu idioma se descarga al abrir el mapa por primera vez con Internet y después funciona sin conexión. Puedes cambiarla en los ajustes del mapa.
 
 ## Música y accesos
 
-Selecciona la fuente de reproducción que uses y concede los accesos que la app solicite para leer los metadatos. Los controles y la información disponible dependen del reproductor y del sistema de la radio.
+DashCore detecta el reproductor que suena y lo sigue. En la pantalla completa, el botón junto al volumen muestra su icono y lo abre. Arrastra la barra para cambiar el minuto.
+
+Concede los accesos que la app solicite para leer y controlar la música. Los controles y la información disponible dependen del reproductor y del sistema de la radio.
 
 Si faltan título, artista o carátula con Bluetooth, revisa la fuente y los permisos antes de volver a instalar. Algunos equipos no entregan todos esos datos.
 
 ## Estilos, widgets y GIFs
 
 - Elige **Cyan Cockpit** desde **Tienda → GRATIS** o explora los otros diseños.
-- En el inicio editable, mantén pulsado el widget para abrir sus opciones. La personalización disponible depende del estilo.
+- En el inicio editable, mantén pulsado el widget dos segundos para abrir sus opciones. La personalización disponible depende del estilo.
 - En la sección de GIFs, pulsa **Descargar biblioteca**. Los siete GIFs se descargan, verifican y extraen dentro de la app.
 - Elige un GIF, abre su vista previa y pulsa **Usar este GIF**.
 - Activa **Repetir GIF sin parar** para reproducción continua. Si lo desactivas, la reproducción se detiene al terminar.
@@ -64,7 +75,7 @@ La biblioteca es opcional y ocupa espacio adicional al de la APK. También puede
 
 ## Bienvenida y voces
 
-En **Ajustes → Inicio y bienvenida → Saludo**, activa el saludo, elige el nombre y escucha una muestra. En español, la selección automática dispone de una voz neural latina incluida. Puedes elegir otra voz disponible; la pronunciación de nombres personalizados utiliza una voz local instalada en Android.
+En **Ajustes → Inicio y bienvenida → Saludo**, activa el saludo, elige el nombre y escucha una muestra. En español, la selección automática dispone de una voz neural latina incluida. Un toque omite la animación y el saludo. Puedes elegir otra voz disponible; la pronunciación de nombres personalizados utiliza una voz local instalada en Android.
 
 Las animaciones de arranque y sus recursos se eligen por separado. Las voces descargadas se utilizan desde el almacenamiento del equipo.
 

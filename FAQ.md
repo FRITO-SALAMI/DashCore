@@ -8,25 +8,25 @@ No para usar el tablero, la música y la ubicación GPS. Los datos del motor y e
 
 <details><summary><b>¿Qué APK debo descargar?</b></summary>
 
-ARM32 para Android ARM de 32 bits y ARM64 para Android ARM de 64 bits. La arquitectura del procesador no siempre coincide con la del sistema instalado. Consulta al fabricante si tienes dudas.
+Para radios Android chinos, **la de [32 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.10.0/DashCore-1.10.0-arm32.apk)**. Casi todos traen un Android de 32 bits aunque el procesador sea de 64. Si Android dice que no es compatible, usa la de [64 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.10.0/DashCore-1.10.0-arm64.apk).
 
 </details>
 
 <details><summary><b>¿Por qué la APK pesa poco y después hay descargas?</b></summary>
 
-El instalador de la versión 1.0.9 pesa 4,49 MB. Los mapas, la biblioteca de GIFs y los complementos completos se descargan cuando los eliges y ocupan espacio adicional.
+El instalador de la versión 1.10.0 pesa 1,69 MB. Los mapas, la biblioteca de GIFs y los complementos completos se descargan cuando los eliges y ocupan espacio adicional.
 
 </details>
 
-<details><summary><b>¿Debo descargar el país y todas sus ciudades?</b></summary>
+<details><summary><b>¿Qué mapa debo descargar?</b></summary>
 
-No. El país completo incluye esas zonas y bloquea las descargas redundantes. Una ciudad es una alternativa más pequeña cuando no tienes el país completo.
+La región por donde conduces. Cada país está dividido en regiones con calles, búsqueda y rutas; puedes instalar varias y se unen en el mapa.
 
 </details>
 
 <details><summary><b>¿El mapa funciona sin Internet?</b></summary>
 
-Sí con un país descargado. La caché del mapa de Internet también puede mostrar las teselas almacenadas, pero no cubre zonas que nunca descargaste. La posición necesita señal GPS.
+Sí, con tu región descargada: también la búsqueda y las rutas dentro de ella. La caché del mapa de Internet también puede mostrar las teselas almacenadas, pero no cubre zonas que nunca descargaste. La posición necesita señal GPS.
 
 </details>
 
@@ -50,7 +50,7 @@ Abre la sección de GIFs, descarga la biblioteca o importa uno compatible, selec
 
 <details><summary><b>¿Por qué falta la carátula o el título de la música?</b></summary>
 
-Depende de lo que facilite el reproductor y la radio. Revisa la fuente seleccionada y los accesos de música. Algunos sistemas Bluetooth entregan información limitada.
+Depende de lo que facilite el reproductor y la radio. DashCore sigue solo al reproductor que suena. Revisa los accesos de música. Algunos sistemas Bluetooth entregan información limitada.
 
 </details>
 
