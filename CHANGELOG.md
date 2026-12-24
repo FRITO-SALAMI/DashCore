@@ -1,5 +1,35 @@
 # Novedades de DashCore
 
+## 1.12.0 · 23 de diciembre de 2026
+
+### Radio y Bluetooth
+
+- Radio por Internet: emisoras ordenadas por cercanía, con su frecuencia, la canción que suena y favoritas. Si la señal se corta un momento, se reconecta sola.
+- En Bluetooth, un botón abre la app de música Bluetooth de tu radio. Mantenlo pulsado para elegir otra.
+
+### Tablero
+
+- Special Edition estrena un cuadro de velocidad grande, de estilo racing.
+- La presión de cada goma va en los bordes del vehículo, junto a su rueda.
+- Cambiar el color de un widget ya no cambia su tamaño ni su posición. El tamaño tiene su propia opción.
+- Botón para centrar el vehículo en los mapas pequeños.
+- Luces por OBD2: DashCore aprende la señal de tu carro y las enciende en la vista desde arriba. Depende de cada carro.
+
+### Suspensiones BT (en pruebas)
+
+- Sube y baja la suspensión de aire por goma, eje, lado o completa. El panel se abre arrastrando desde el borde derecho en cualquier estilo.
+- El panel muestra tu carro según la presión de las cuatro gomas: abajo, 25, 38 y 50 psi. Pon tus propias fotos y cambia los límites. También sirve con TPMS.
+- Se mueve solo mientras mantienes el dedo. Todavía no está comprobada en carros reales.
+
+### Ayuda y correcciones
+
+- Ayuda y soluciones: revisa tu radio, explica los problemas frecuentes y te lleva a cada ajuste. Funciona sin Internet.
+- Un dato que el carro no tiene ya no aparece como 215 °C.
+- Sin señal GPS, el mapa ya no se va al medio del mar.
+- Las fotos del teléfono se importan derechas.
+- La guía espera un instante antes de hablar, para los radios que se comían la primera palabra.
+- Aviso si la fecha del radio está mal, que suele impedir las descargas.
+
 ## 1.11.0 · 23 de diciembre de 2026
 
 ### Viajes largos y mapa

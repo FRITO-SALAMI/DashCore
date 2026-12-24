@@ -11,7 +11,7 @@
 <meta property="og:description" content="Velocidad, música, mapas sin conexión y tu carro en 3D. Pesa unos 2 MB.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://dashapk.vercel.app/">
-<meta property="og:image" content="https://dashapk.vercel.app/assets/estilo-dashcore.webp">
+<meta property="og:image" content="https://dashapk.vercel.app/assets/compartir.png">
 <link rel="icon" href="assets/icon.png">
 <link rel="preload" href="assets/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -104,6 +104,10 @@ h2{font:700 clamp(2.5rem,5.2vw,4.2rem)/.96 var(--titulo);letter-spacing:-.008em}
 .tramo h3{font-size:clamp(2rem,3.2vw,2.7rem)}
 .tramo p{margin-top:14px;color:var(--suave);font-size:1.12rem;max-width:44ch}
 
+.laminas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:46px}
+.laminas img{width:100%;border-radius:14px;box-shadow:0 0 0 1px var(--filo)}
+.nota{margin-top:22px;color:var(--suave)}
+
 .garaje{margin-top:124px;padding:92px 0 84px;background:var(--tablero);border-block:1px solid var(--filo)}
 .plato{position:relative;margin:26px auto 0;max-width:860px;cursor:grab;touch-action:pan-y}
 .plato:active{cursor:grabbing}
@@ -152,8 +156,13 @@ details p{padding:0 40px 20px 0;color:var(--suave)}
   .cifras div+div{border-left:0}.cifras div:nth-child(even){border-left:1px solid var(--filo)}.cifras div:nth-child(n+3){border-top:1px solid var(--filo)}
   .cifras div:last-child:nth-child(odd){grid-column:1/-1}
   .portada{padding-top:52px}.radio{padding:12px 12px 0;border-radius:18px 18px 14px 14px;margin-top:44px}
-  section{padding-top:88px}.garaje{margin-top:88px;padding:64px 0}.final{margin-top:88px;padding:72px 0}
+  section{padding-top:88px}.laminas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:46px}
+.laminas img{width:100%;border-radius:14px;box-shadow:0 0 0 1px var(--filo)}
+.nota{margin-top:22px;color:var(--suave)}
+
+.garaje{margin-top:88px;padding:64px 0}.final{margin-top:88px;padding:72px 0}
 }
+@media(max-width:700px){.laminas{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.ancho{width:calc(100% - 32px)}.portada .descarga{width:100%;justify-content:center}.memorias button{flex:0 0 auto}.portada .lema{font-size:1.15rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -163,9 +172,9 @@ details p{padding:0 40px 20px 0;color:var(--suave)}
 <header class="barra"><div class="ancho cabecera">
   <a class="marca" href="./"><img src="assets/icon.png" alt="" width="36" height="36">DashCore</a>
   <nav aria-label="Secciones">
-    <a href="#mapas">Mapas</a><a href="#funciones">Funciones</a><a href="#carro">Tu carro</a><a href="#instalar">Instalar</a><a href="#dudas">Dudas</a>
+    <a href="#mapas">Mapas</a><a href="#funciones">Funciones</a><a href="#nuevo" data-desde="1.12.0" hidden>Nuevo</a><a href="#carro">Tu carro</a><a href="#instalar">Instalar</a><a href="#dudas">Dudas</a>
     <a href="https://github.com/FRITO-SALAMI/DashCore">GitHub</a>
-    <a class="bajar" data-apk href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.11.0/DashCore-1.11.0-arm32.apk">Descargar</a>
+    <a class="bajar" data-apk href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.0/DashCore-1.12.0-arm32.apk">Descargar</a>
   </nav>
 </div></header>
 
@@ -174,11 +183,11 @@ details p{padding:0 40px 20px 0;color:var(--suave)}
   <div class="ancho" id="descargar">
     <h1>El tablero que<br>tu radio no traía</h1>
     <p class="lema">Velocidad, música, mapas sin conexión y tu propio carro en 3D, en la pantalla que ya tienes montada.</p>
-    <a class="descarga" data-apk href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.11.0/DashCore-1.11.0-arm32.apk">
+    <a class="descarga" data-apk href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.0/DashCore-1.12.0-arm32.apk">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
       Descargar para mi radio
     </a>
-    <p class="version">Versión <span data-version>1.11.0</span> de 32 bits, <span data-peso>2.05 MB</span>. Para Android 6.0 o superior.</p>
+    <p class="version">Versión <span data-version>1.12.0</span> de 32 bits, <span data-peso>2.13 MB</span>. Para Android 6.0 o superior.</p>
 
     <div class="radio">
       <div class="pantalla" id="pantalla">
@@ -199,8 +208,8 @@ details p{padding:0 40px 20px 0;color:var(--suave)}
     <p class="pie-radio">Toca los botones de la radio para cambiar de estilo. Son capturas de la app con datos de ejemplo.</p>
 
     <dl class="cifras">
-      <div><dt>de descarga</dt><dd data-peso>2.05 MB</dd></div>
-      <div><dt>en abrir</dt><dd>1.5 s</dd></div>
+      <div><dt>de descarga</dt><dd data-peso>2.13 MB</dd></div>
+      <div><dt>en abrir</dt><dd>1.6 s</dd></div>
       <div><dt>estilos</dt><dd>19</dd></div>
       <div><dt>países con mapa</dt><dd>83</dd></div>
       <div><dt>de memoria del radio</dt><dd>1 GB</dd></div>
@@ -238,8 +247,23 @@ details p{padding:0 40px 20px 0;color:var(--suave)}
   </article>
   <article class="tramo">
     <figure><img src="assets/estilo-link.webp" width="1024" height="600" loading="lazy" alt="Estilo DashCore Link con el espacio para la pantalla del teléfono y accesos rápidos"></figure>
-    <div><h3>El teléfono, en la radio</h3><p>DashLink lleva la pantalla del teléfono por Wi-Fi local, cifrada. <a data-link href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.11.0/DashLink-1.1.0.apk">Descargar DashLink para el teléfono</a></p></div>
+    <div><h3>El teléfono, en la radio</h3><p>DashLink lleva la pantalla del teléfono por Wi-Fi local, cifrada. <a data-link href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.0/DashLink-1.1.0.apk">Descargar DashLink para el teléfono</a></p></div>
   </article>
+</section>
+
+<section id="nuevo" class="ancho" data-desde="1.12.0" hidden>
+  <div class="centro"><h2>Lo nuevo de la 1.12.0</h2><p class="entrada">Radio, gomas, suspensión y una ayuda que conoce las mañas de los radios Android.</p></div>
+  <div class="laminas">
+    <img src="assets/lamina-radio.webp" width="1000" height="817" loading="lazy" alt="Las emisoras de tu ciudad: radio por Internet ordenada por cercanía, con favoritas.">
+    <img src="assets/lamina-velocidad.webp" width="1000" height="817" loading="lazy" alt="Tu velocidad, de un vistazo: el cuadro grande de estilo racing en Special Edition.">
+    <img src="assets/lamina-gomas.webp" width="1000" height="817" loading="lazy" alt="La presión, junto a su goma: presión y temperatura con tu receptor TPMS.">
+    <img src="assets/lamina-ayuda.webp" width="1000" height="817" loading="lazy" alt="Si algo falla, te dice qué hacer: revisa tu radio y te lleva a la solución sin Internet.">
+    <img src="assets/lamina-suspension.webp" width="1000" height="817" loading="lazy" alt="Sube y baja cada goma: suspensión de aire por Bluetooth en pantalla completa. Función en pruebas.">
+    <img src="assets/lamina-alturas.webp" width="1000" height="817" loading="lazy" alt="Una foto para cada altura: la imagen cambia con la presión de las cuatro gomas. Función en pruebas.">
+    <img src="assets/lamina-usb.webp" width="1000" height="817" loading="lazy" alt="Conecta la memoria y suena: canciones, álbumes y carpetas con sus portadas.">
+    <img src="assets/lamina-panel.webp" width="1000" height="817" loading="lazy" alt="Arrastra desde el borde: el panel de suspensión sale en cualquier estilo. Función en pruebas.">
+  </div>
+  <p class="nota">La suspensión está en pruebas: todavía no la hemos comprobado en carros reales. Son pantallas de la app con datos de ejemplo.</p>
 </section>
 
 <div class="garaje centro" id="carro">
@@ -288,22 +312,25 @@ details p{padding:0 40px 20px 0;color:var(--suave)}
   <h2>Antes de que preguntes</h2>
   <div>
     <details><summary>¿Funciona en mi radio?</summary><p>Si tiene Android 6.0 o superior y al menos 1 GB de memoria, sí. La versión del botón es de 32 bits, la que aceptan casi todos los radios chinos.</p></details>
-    <details><summary>La radio dice «aplicación no compatible»</summary><p>Es de las pocas que solo aceptan 64 bits. <a data-apk64 href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.11.0/DashCore-1.11.0-arm64.apk">Descarga la versión de 64 bits</a>.</p></details>
+    <details><summary>La radio dice «aplicación no compatible»</summary><p>Es de las pocas que solo aceptan 64 bits. <a data-apk64 href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.0/DashCore-1.12.0-arm64.apk">Descarga la versión de 64 bits</a>.</p></details>
+    <details><summary>Al encender sale el menú de fábrica</summary><p>Pulsa el botón Inicio, elige DashCore y después «Siempre». Si el radio insiste, activa «Inicio y persistencia» en los ajustes de DashCore.</p></details>
+    <details><summary>La música del teléfono no suena por Bluetooth</summary><p>Muchos radios necesitan que abras primero su propia app de música Bluetooth. Vuelve con Inicio, no con Atrás.</p></details>
+    <details><summary>El mapa no encuentra mi posición</summary><p>Revisa el permiso de ubicación y que la antena GPS esté conectada detrás del radio y vea el cielo.</p></details>
     <details><summary>¿Necesito un adaptador OBD2?</summary><p>No. Con el GPS de la radio ya tienes velocidad, mapa y rutas. El OBD2 añade los datos del motor.</p></details>
     <details><summary>¿Puedo usar Android Auto?</summary><p>Sí, si tu radio tiene una app receptora. DashCore la abre al conectar el teléfono y calla su voz para que solo hable una guía.</p></details>
     <details><summary>¿Cuesta algo?</summary><p>La app es gratuita, con 11 de sus 19 estilos incluidos. Los otros 8 son Premium.</p></details>
     <details><summary>¿Pierdo mis ajustes al actualizar?</summary><p>No. Instala la versión nueva encima de la que tienes.</p></details>
-    <details><summary>Algo no me funciona</summary><p>Cuéntalo en <a href="https://github.com/FRITO-SALAMI/DashCore/issues/new">GitHub</a> con el modelo de tu radio, su versión de Android y los pasos para repetirlo.</p></details>
+    <details><summary>Algo no me funciona</summary><p>Mira las <a href="https://github.com/FRITO-SALAMI/DashCore/blob/main/SOLUCIONES.md">soluciones por temas</a>. Si sigue igual, cuéntalo en <a href="https://github.com/FRITO-SALAMI/DashCore/issues/new/choose">GitHub</a> con el modelo de tu radio, su versión de Android y los pasos para repetirlo.</p></details>
   </div>
 </section>
 
 <div class="final"><div class="ancho">
     <h2>Pruébalo en tu próximo viaje</h2>
-    <a class="descarga" data-apk href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.11.0/DashCore-1.11.0-arm32.apk">
+    <a class="descarga" data-apk href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.0/DashCore-1.12.0-arm32.apk">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
       Descargar para mi radio
     </a>
-    <p class="version">Versión <span data-version>1.11.0</span>, <span data-peso>2.05 MB</span></p>
+    <p class="version">Versión <span data-version>1.12.0</span>, <span data-peso>2.13 MB</span></p>
 </div></div>
 </main>
 
@@ -313,6 +340,7 @@ details p{padding:0 40px 20px 0;color:var(--suave)}
     <nav class="enlaces" aria-label="Más información">
       <a href="https://github.com/FRITO-SALAMI/DashCore/releases">Novedades y versiones</a>
       <a href="https://github.com/FRITO-SALAMI/DashCore/blob/main/USER_GUIDE.md">Guía de uso</a>
+      <a href="https://github.com/FRITO-SALAMI/DashCore/blob/main/SOLUCIONES.md">Soluciones</a>
       <a href="https://github.com/FRITO-SALAMI/DashCore/blob/main/THIRD_PARTY_NOTICES.md">Licencias y créditos</a>
       <a href="privacy.html">Privacidad</a>
     </nav>

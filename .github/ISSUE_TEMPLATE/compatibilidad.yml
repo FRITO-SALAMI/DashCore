@@ -1,0 +1,29 @@
+name: Lo probé en mi radio o en mi equipo
+description: Cuenta si un radio, adaptador OBD2, receptor TPMS o módulo de suspensión funciona
+labels: [compatibilidad]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: ¿Qué probaste?
+      options: [Radio Android, Adaptador OBD2, Receptor o sensores TPMS, Módulo de suspensión, App de música Bluetooth, Android Auto]
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Marca y modelo
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Resultado
+      options: [Funciona todo, Funciona en parte, No funciona]
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: Detalles
+      description: Versión de DashCore, Android real y lo que falló.

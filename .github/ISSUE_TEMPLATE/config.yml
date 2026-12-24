@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Soluciones a problemas frecuentes
+    url: https://github.com/FRITO-SALAMI/DashCore/blob/main/SOLUCIONES.md
+    about: Míralo antes de escribir. Está ordenado por temas y la mayoría se arregla en un minuto.
+  - name: Preguntas frecuentes
+    url: https://github.com/FRITO-SALAMI/DashCore/blob/main/FAQ.md
+    about: Compatibilidad, mapas, descargas y privacidad.

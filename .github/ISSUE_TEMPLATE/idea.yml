@@ -1,0 +1,15 @@
+name: Tengo una idea
+description: Una función, un estilo o una mejora
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: ¿Qué te gustaría?
+      description: Si es un diseño, adjunta un dibujo o una foto de referencia.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: ¿En qué momento lo usarías?

@@ -60,11 +60,39 @@ La voz en tu idioma se descarga al abrir el mapa por primera vez con Internet y 
 
 DashCore detecta el reproductor que suena y lo sigue. En la pantalla completa, el botón junto al volumen muestra su icono y lo abre; mantenlo pulsado para elegir otra aplicación. Arrastra la barra para cambiar el minuto.
 
-Para escuchar una memoria, conéctala y elige **USB** en la parte de arriba. Tienes canciones, álbumes, artistas y carpetas.
+Arriba eliges la fuente:
+
+- **Música:** el reproductor o la app que estés usando.
+- **Bluetooth:** el teléfono. El botón de arriba a la derecha abre la app de música Bluetooth de tu radio; mantenlo pulsado para elegir otra.
+- **Radio:** emisoras por Internet, primero las cercanas. Toca la estrella para guardarlas y el país para cambiarlo. El botón de arriba abre la radio FM del equipo.
+- **USB:** canciones, álbumes, artistas y carpetas de tu memoria.
 
 Concede los accesos que la app solicite para leer y controlar la música. Los controles y la información disponible dependen del reproductor y del sistema de la radio.
 
 Si faltan título, artista o carátula con Bluetooth, revisa la fuente y los permisos antes de volver a instalar. Algunos equipos no entregan todos esos datos.
+
+## Presión de gomas
+
+En **Mi taller → TPMS**, conecta el receptor USB o busca los sensores Bluetooth y asigna cada uno a su rueda. Activa **Mostrar TPMS en el inicio** y las lecturas aparecen en los bordes del vehículo.
+
+## Suspensión de aire
+
+*Función en pruebas: todavía no la hemos comprobado en carros reales. Empieza con una sola goma, el carro parado y nadie debajo.*
+
+1. En **Mi taller → Suspensiones BT**, pulsa **Buscar módulos** y elige el tuyo. Air Lift pide su modo de emparejar la primera vez.
+2. Activa **Usar la suspensión en el tablero**.
+3. En cualquier estilo, arrastra el dedo desde el borde derecho hacia el centro. Elige las gomas y mantén pulsado **Subir** o **Bajar**: se detiene al soltar.
+4. **Pantalla completa** muestra las cuatro gomas con sus propios botones.
+
+### Una foto para cada altura
+
+Toca la imagen del panel, o entra en **Mi taller → Suspensiones BT → Imágenes según la presión**. Hay cuatro espacios: las cuatro gomas abajo y desde 25, 38 y 50 psi. En cada uno eliges tu foto y, con **−** y **+**, la presión desde la que aparece. Decide la goma con menos presión. Sin fotos, DashCore usa un dibujo; sin suspensión conectada, usa las lecturas de tu TPMS.
+
+Con velocidad por GPS u OBD2, DashCore no la mueve en marcha. Sin esa lectura no puede saberlo: compruébalo tú.
+
+## Si algo no funciona
+
+**Ajustes → Sistema y soporte → Ayuda y soluciones** revisa tu radio y te lleva a cada arreglo. También están aquí, en [Soluciones](SOLUCIONES.md).
 
 ## Estilos, widgets y GIFs
 

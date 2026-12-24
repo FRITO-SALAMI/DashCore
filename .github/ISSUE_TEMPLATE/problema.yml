@@ -1,0 +1,60 @@
+name: Algo no funciona
+description: Un fallo en tu radio
+labels: [problema]
+body:
+  - type: markdown
+    attributes:
+      value: Cada radio es distinto, así que los detalles ayudan mucho. No publiques contraseñas, la placa del vehículo ni tu ubicación.
+  - type: dropdown
+    id: area
+    attributes:
+      label: ¿Con qué tiene que ver?
+      options:
+        - Instalación o actualización
+        - Encendido y pantalla de inicio
+        - Estilos y widgets
+        - Música y Bluetooth
+        - Radio
+        - Mapa, GPS y navegación
+        - Android Auto
+        - OBD2 y diagnóstico
+        - TPMS
+        - Suspensiones BT
+        - Vehículos y tienda
+        - DashLink
+        - Otro
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: ¿Qué pasó?
+      description: Qué tocaste, qué esperabas y qué ocurrió. Una foto o un video corto ayuda.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión de DashCore
+      description: Ajustes → Sistema y soporte → Acerca de
+      placeholder: 1.12.0
+    validations:
+      required: true
+  - type: input
+    id: radio
+    attributes:
+      label: Radio, Android real y memoria
+      description: Aparecen en Ajustes → Sistema y soporte → Ayuda y soluciones
+      placeholder: Radio genérico de 9 pulgadas · Android 8.1 (API 27) · 1 GB
+    validations:
+      required: true
+  - type: dropdown
+    id: often
+    attributes:
+      label: ¿Cada cuánto pasa?
+      options: [Siempre, A veces, Pasó una vez]
+  - type: textarea
+    id: report
+    attributes:
+      label: Informe de la app (opcional)
+      description: Ajustes → Sistema y soporte → Ayuda y soluciones → Informar de un problema. Arrastra aquí el archivo.

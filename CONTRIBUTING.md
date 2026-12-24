@@ -4,7 +4,7 @@ Puedes contribuir probando la app en tu radio, compartiendo ideas o proponiendo 
 
 ## Reportar un problema
 
-Antes de abrir un reporte, revisa las [preguntas frecuentes](FAQ.md) y las notas de tu versión. En un [nuevo issue](https://github.com/FRITO-SALAMI/DashCore/issues/new), incluye:
+Antes de abrir un reporte, revisa las [soluciones por temas](SOLUCIONES.md), las [preguntas frecuentes](FAQ.md) y las notas de tu versión. En un [nuevo issue](https://github.com/FRITO-SALAMI/DashCore/issues/new/choose), incluye:
 
 - Modelo de radio y versión de Android.
 - Versión de DashCore y arquitectura del instalador, si la conoces.

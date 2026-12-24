@@ -6,8 +6,8 @@
 
 | Instalador | Para qué equipo |
 |---|---|
-| ⭐ [**DashCore 1.11.0 · 32 bits (ARM32)**](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.11.0/DashCore-1.11.0-arm32.apk) | **Recomendada.** Casi todos los radios Android. 2,05 MB. |
-| [DashCore 1.11.0 · 64 bits (ARM64)](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.11.0/DashCore-1.11.0-arm64.apk) | Solo si la de 32 bits no se instala. 2,05 MB. |
+| ⭐ [**DashCore 1.12.0 · 32 bits (ARM32)**](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.0/DashCore-1.12.0-arm32.apk) | **Recomendada.** Casi todos los radios Android. 2,1 MB. |
+| [DashCore 1.12.0 · 64 bits (ARM64)](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.0/DashCore-1.12.0-arm64.apk) | Solo si la de 32 bits no se instala. 2,1 MB. |
 
 Requiere **Android 6.0 o posterior**. Si Android muestra «aplicación no compatible» con una, prueba con la otra. Las notas y archivos oficiales están en [Releases](https://github.com/FRITO-SALAMI/DashCore/releases/latest).
 
@@ -25,21 +25,21 @@ Realiza estos pasos con el vehículo estacionado. [Continúa con la guía de uso
 
 ## Usarlo como pantalla de inicio
 
-Selecciona DashCore como aplicación de inicio en los ajustes de Android. El nombre y la ubicación de esa opción dependen del fabricante de la radio. Puedes volver a elegir el inicio anterior desde el mismo ajuste.
+Selecciona DashCore como aplicación de inicio en los ajustes de Android. El nombre y la ubicación de esa opción dependen del fabricante de la radio. Si el menú de fábrica vuelve al encender, mira [estas soluciones](SOLUCIONES.md#al-encender-el-radio). Puedes volver a elegir el inicio anterior desde el mismo ajuste.
 
 ## Actualizar sin empezar de cero
 
 Descarga el instalador correspondiente a tu arquitectura y ábrelo sobre la versión oficial compatible que ya tienes. La actualización de una instalación compatible conserva sus datos.
 
-Si Android indica que la actualización no es compatible, **no desinstales antes de guardar tu configuración y tus archivos personales**. Algunas ediciones anteriores pueden utilizar otro paquete o firma; consulta las notas de esa publicación y [solicita ayuda](https://github.com/FRITO-SALAMI/DashCore/issues/new) indicando la versión de origen.
+Si Android indica que la actualización no es compatible, **no desinstales antes de guardar tu configuración y tus archivos personales**. Algunas ediciones anteriores pueden utilizar otro paquete o firma; consulta las notas de esa publicación y [solicita ayuda](https://github.com/FRITO-SALAMI/DashCore/issues/new/choose) indicando la versión de origen.
 
-Si vienes de la 1.0.9 o anterior, descarga tu región de nuevo: desde la 1.10.0 los mapas son por regiones. Si vienes de la 1.10.0, los conservas.
+Si vienes de la 1.0.9 o anterior, descarga tu región de nuevo: desde la 1.10.0 los mapas son por regiones. Desde la 1.10.0 en adelante, los conservas.
 
 Los mapas, GIFs y complementos se administran dentro de la app y se descargan por separado del instalador.
 
 ## DashLink
 
-[DashLink 1.1.0](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.11.0/DashLink-1.1.0.apk) se instala en el teléfono (Android 7 o posterior) y es necesaria desde DashCore 1.10.0. Instálala solo si vas a compartir la pantalla.
+[DashLink 1.1.0](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.0/DashLink-1.1.0.apk) se instala en el teléfono (Android 7 o posterior) y es necesaria desde DashCore 1.10.0. Instálala solo si vas a compartir la pantalla.
 
 Si tienes DashLink 1.0.1, **desinstálala primero**: la firma cambió y Android no la actualiza encima. Tendrás que volver a emparejar con el código de seis dígitos.
 

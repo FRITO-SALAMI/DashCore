@@ -1,29 +1,29 @@
 {
-  "version": "1.11.0",
-  "releaseTag": "v1.11.0",
+  "version": "1.12.0",
+  "releaseTag": "v1.12.0",
   "date": "2026-12-23",
   "downloads": [
     {
-      "file": "DashCore-1.11.0-arm32.apk",
+      "file": "DashCore-1.12.0-arm32.apk",
       "app": "DashCore",
-      "version": "1.11.0",
+      "version": "1.12.0",
       "abi": "armeabi-v7a",
       "minimumAndroid": "6.0",
-      "bytes": 2052612,
-      "sha256": "e87d46218d6a442c6af94ccbd15da3fd7748364b9c57e3da9afda6d82e0fc3d3",
-      "url": "https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.11.0/DashCore-1.11.0-arm32.apk",
-      "versionCode": 111000
+      "bytes": 2131216,
+      "sha256": "f00af5aed3b5f25fc1404bcfd4e7f71cdc62fa57d64f30a5836bf7015c7be429",
+      "url": "https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.0/DashCore-1.12.0-arm32.apk",
+      "versionCode": 112000
     },
     {
-      "file": "DashCore-1.11.0-arm64.apk",
+      "file": "DashCore-1.12.0-arm64.apk",
       "app": "DashCore",
-      "version": "1.11.0",
+      "version": "1.12.0",
       "abi": "arm64-v8a",
       "minimumAndroid": "6.0",
-      "bytes": 2052606,
-      "sha256": "b11f0a3de9faae7e14442a5d148f3ad1f89394d176d17a7e47f8cf6b45ec3027",
-      "url": "https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.11.0/DashCore-1.11.0-arm64.apk",
-      "versionCode": 111000
+      "bytes": 2131218,
+      "sha256": "3f74b54c1ae9d7316d2707222f1fc2b0c9b713e474a25b869838e29b062911b5",
+      "url": "https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.0/DashCore-1.12.0-arm64.apk",
+      "versionCode": 112000
     },
     {
       "file": "DashLink-1.1.0.apk",
@@ -33,7 +33,7 @@
       "minimumAndroid": "7.0",
       "bytes": 214189,
       "sha256": "40c49db9c66e200c290d3e677b8551e64db01254e5e3c1fadd12601a9915bc63",
-      "url": "https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.11.0/DashLink-1.1.0.apk",
+      "url": "https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.0/DashLink-1.1.0.apk",
       "versionCode": 110000
     }
   ]
