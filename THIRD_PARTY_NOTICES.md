@@ -7,7 +7,7 @@ Las condiciones de [DashCore](LICENSE) se refieren al contenido propio del proye
 | Recurso | Atribución y condiciones |
 |---|---|
 | **Datos de OpenStreetMap** | © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright). Base de datos bajo [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). |
-| **Motor de mapa, desde la versión 1.10.0** | Basado en el trabajo de Irving Guerra. [Código original](https://github.com/IrvingGuerra/litedash) · [GPL-3.0](https://github.com/IrvingGuerra/litedash/blob/main/LICENSE). Si recibiste la APK y quieres el código fuente correspondiente, pídelo en un [issue](https://github.com/FRITO-SALAMI/DashCore/issues/new). |
+| **Motor de mapa de las versiones 1.10.0 a 1.12.1** | Solo en esas versiones. Basado en el trabajo de Irving Guerra. [Código original](https://github.com/IrvingGuerra/litedash) · [GPL-3.0](https://github.com/IrvingGuerra/litedash/blob/main/LICENSE). Si recibiste la APK y quieres el código fuente correspondiente, pídelo en un [issue](https://github.com/FRITO-SALAMI/DashCore/issues/new). |
 | **Mapa en línea** | [OpenFreeMap](https://openfreemap.org/) · © [OpenMapTiles](https://openmaptiles.org/) · © colaboradores de OpenStreetMap. |
 | **Mapsforge 0.25.0** | Solo hasta la versión 1.0.9. Lector de cartografía local. [Proyecto y código de la versión utilizada](https://github.com/mapsforge/mapsforge/tree/0.25.0) · [LGPL v3 y avisos del proyecto](https://github.com/mapsforge/mapsforge/blob/0.25.0/COPYING). Mapas de [download.mapsforge.org](https://download.mapsforge.org/). |
 | **Open-Meteo** | Clima proporcionado por [Open-Meteo](https://open-meteo.com/). Datos de la API bajo [CC BY 4.0](https://open-meteo.com/en/licence). Se utiliza la temperatura exterior y se presenta en la unidad elegida en la app. |
@@ -28,6 +28,8 @@ Las condiciones de [DashCore](LICENSE) se refieren al contenido propio del proye
 ## Voces y recursos descargables
 
 El saludo latino incluido utiliza grabaciones sintetizadas previamente con **Piper**, a partir del modelo **es_MX-claude-high**. La aplicación reproduce esas grabaciones; no incluye el modelo de síntesis. La licencia declarada para ese modelo y sus recursos es **Apache 2.0**. [Procedencia del modelo](https://huggingface.co/spaces/HirCoir/Piper-TTS-Spanish).
+
+El modelo del **Chevrolet Sail 2014** es propio de DashCore. El de la **Ford Ranger Raptor 2019** es de [TSB3DMODELS](https://sketchfab.com/3d-models/2019-ford-ranger-raptor-civil-cities-skylines-c2d4113e6acd401cb1999f81bb318325), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); DashCore generó las imágenes y cambió colores y materiales.
 
 Los paquetes opcionales de vehículos y voces conservan los créditos y condiciones indicados por cada autor. Consulta los créditos del modelo o paquete dentro de la biblioteca. La descarga de un recurso no transfiere los derechos de su autor.
 

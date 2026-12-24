@@ -1,5 +1,18 @@
 # Novedades de DashCore
 
+## 1.12.5 · 24 de diciembre de 2026
+
+- Motor de mapa propio, escrito desde cero: mismos diseños, vistas 2D y 3D, colores, búsqueda, mapas descargados y guía. Se conservan los mapas y ajustes que ya tenías.
+- El mapa se dibuja por hojas preparadas en segundo plano: las zonas vecinas se unen sin huecos y el horizonte se ve completo en 3D.
+- Las indicaciones ya no se saltan el giro al entrar en una avenida de dos calzadas.
+- La búsqueda entiende abreviaturas como «ave».
+- Las rutas largas miran todas las provincias descargadas y encuentran la carretera rápida aunque dé un rodeo.
+- La guía avisa cuando la calle principal se desvía y otra sigue recta, y da menos indicaciones que sobran.
+- Vehículos nuevos: Chevrolet Sail 2014 sedán y Ford Ranger Raptor 2019, con vuelta completa, tu color, tus cristales y su vista en el mapa. La biblioteca llega a 31 modelos.
+- Todas las miniaturas de la biblioteca son del modelo 3D y con el mismo encuadre. Kia Optima 2015, Hyundai H-1 y Sonata Y20 ya no enseñan una foto plana.
+- Toca el voltaje con el triángulo para saber por qué es de muestra: sin OBD2 no se mide la batería.
+- Suspensiones BT reconoce las centrales Tebão i-System y abre su app oficial. Los comandos de los módulos serie también se pueden escribir en bytes.
+
 ## 1.12.1 · 23 de diciembre de 2026
 
 - Vehículo nuevo: **Nissan Tsuru 2004**, con vuelta completa, tu color, tus cristales y su vista en el mapa. La biblioteca llega a 29 modelos.

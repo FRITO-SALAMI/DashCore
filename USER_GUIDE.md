@@ -81,6 +81,8 @@ En **Mi taller → TPMS**, conecta el receptor USB o busca los sensores Bluetoot
 
 1. En **Mi taller → Suspensiones BT**, pulsa **Buscar módulos** y elige el tuyo. Air Lift pide su modo de emparejar la primera vez.
 2. Activa **Usar la suspensión en el tablero**.
+
+Si tienes una central **Tebão i-System**, DashCore la reconoce y abre su app oficial con un botón. Tebão no publica sus comandos, así que DashCore no mueve sus válvulas por su cuenta. **Guardar informe del módulo** crea un texto que puedes enviarnos para añadir el control directo.
 3. En cualquier estilo, arrastra el dedo desde el borde derecho hacia el centro. Elige las gomas y mantén pulsado **Subir** o **Bajar**: se detiene al soltar.
 4. **Pantalla completa** muestra las cuatro gomas con sus propios botones.
 

@@ -6,8 +6,8 @@
 
 | Instalador | Para qué equipo |
 |---|---|
-| ⭐ [**DashCore 1.12.1 · 32 bits (ARM32)**](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.1/DashCore-1.12.1-arm32.apk) | **Recomendada.** Casi todos los radios Android. 2,1 MB. |
-| [DashCore 1.12.1 · 64 bits (ARM64)](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.1/DashCore-1.12.1-arm64.apk) | Solo si la de 32 bits no se instala. 2,1 MB. |
+| ⭐ [**DashCore 1.12.5 · 32 bits (ARM32)**](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.5/DashCore-1.12.5-arm32.apk) | **Recomendada.** Casi todos los radios Android. 2,1 MB. |
+| [DashCore 1.12.5 · 64 bits (ARM64)](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.5/DashCore-1.12.5-arm64.apk) | Solo si la de 32 bits no se instala. 2,1 MB. |
 
 Requiere **Android 6.0 o posterior**. Si Android muestra «aplicación no compatible» con una, prueba con la otra. Las notas y archivos oficiales están en [Releases](https://github.com/FRITO-SALAMI/DashCore/releases/latest).
 
@@ -39,7 +39,7 @@ Los mapas, GIFs y complementos se administran dentro de la app y se descargan po
 
 ## DashLink
 
-[DashLink 1.1.0](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.1/DashLink-1.1.0.apk) se instala en el teléfono (Android 7 o posterior) y es necesaria desde DashCore 1.10.0. Instálala solo si vas a compartir la pantalla.
+[DashLink 1.1.0](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.5/DashLink-1.1.0.apk) se instala en el teléfono (Android 7 o posterior) y es necesaria desde DashCore 1.10.0. Instálala solo si vas a compartir la pantalla.
 
 Si tienes DashLink 1.0.1, **desinstálala primero**: la firma cambió y Android no la actualiza encima. Tendrás que volver a emparejar con el código de seis dígitos.
 

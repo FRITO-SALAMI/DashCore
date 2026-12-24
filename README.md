@@ -1,7 +1,7 @@
 <div align="center">
   <a href="https://dashapk.vercel.app/"><img src="assets/portada.webp" alt="DashCore, el tablero que tu radio no traía: velocidad, mapas, música y tu propio carro en la pantalla de tu radio Android" width="100%"></a>
   <br><br>
-  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.1/DashCore-1.12.1-arm32.apk"><img src="https://img.shields.io/badge/DESCARGAR_PARA_MI_RADIO-32_BITS-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar DashCore para radios Android, 32 bits" height="42"></a>
+  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.5/DashCore-1.12.5-arm32.apk"><img src="https://img.shields.io/badge/DESCARGAR_PARA_MI_RADIO-32_BITS-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar DashCore para radios Android, 32 bits" height="42"></a>
   &nbsp;
   <a href="https://dashapk.vercel.app/"><img src="https://img.shields.io/badge/P%C3%81GINA_OFICIAL-142c3b?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="Página oficial de DashCore" height="42"></a>
   <br><br>
@@ -59,6 +59,16 @@
 | 📱 **Android Auto** | Abre la app receptora de tu radio al conectar el teléfono y deja que hable una sola guía. |
 | 🌍 **7 idiomas** | Español, inglés, portugués, francés, italiano, alemán y ruso. |
 
+### Un mapa hecho para radios modestos
+
+El motor de mapa es de DashCore, escrito desde cero para los radios Android chinos con poca memoria.
+
+- **Ligero:** el mapa se prepara en segundo plano y los datos se leen del disco según hacen falta, sin cargarlos enteros en memoria.
+- **2D y 3D**, con el mismo diseño en la pantalla completa y en los tableros. Tu carro va dentro del mapa.
+- **Sin conexión de punta a punta:** búsqueda, rutas entre provincias, giros, rotondas, carriles, radares, pare, reductores y peajes, según los datos de cada zona.
+- **Probado con 240 trayectos por República Dominicana:** traza ruta en 218. En los otros 22, el origen o el destino está en el mar o a más de 2 km de una calle.
+- **Al actualizar no pierdes nada:** se conservan tus mapas descargados, tus lugares y tus ajustes.
+
 ### Y si algo falla, te ayuda
 
 <img src="assets/guia/ayuda.webp" alt="Ayuda y soluciones: revisión rápida del radio y problemas frecuentes por temas." width="60%" align="right">
@@ -110,15 +120,15 @@ Once son gratuitos y ocho, Premium. Siete están pensados para radios, con widge
 
 ## Tu vehículo
 
-<p align="center"><img src="assets/vehiculos-1.12.webp" alt="Kia K5, Honda Civic Si, CR-V, Hyundai Tucson, Kia Optima, Renault Clio V6, Suzuki Jimny, Daihatsu Hijet, Toyota Corolla KE80, 4Runner y Nissan Tsuru." width="100%"></p>
+<p align="center"><img src="assets/vehiculos.webp" alt="Los 31 modelos de la biblioteca, todos en 3D: Hyundai, Kia, Honda, Toyota, Ford, Nissan, Chevrolet, Suzuki, Daihatsu, Dodge, Peugeot y Renault." width="100%"></p>
 
-**29 modelos** que giran 360° con el dedo, con tu color de pintura, tus cristales y tus aros. Descargas solo el tuyo. Si no está en la biblioteca, regístralo con tus fotos y tu logo.
+**31 modelos** que giran 360° con el dedo, con tu color de pintura, tus cristales y tus aros. Descargas solo el tuyo. Si no está en la biblioteca, regístralo con tus fotos y tu logo.
 
 ## DashLink: tu teléfono en la radio
 
 Lleva la pantalla de tu teléfono Android a la radio **por Wi-Fi local, sin cables y cifrada de extremo a extremo**.
 
-1. Instala **[DashLink](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.1/DashLink-1.1.0.apk)** en el teléfono (Android 7 o posterior).
+1. Instala **[DashLink](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.5/DashLink-1.1.0.apk)** en el teléfono (Android 7 o posterior).
 2. Conecta la radio al punto Wi-Fi del teléfono.
 3. Abre DashCore Link en la radio y escribe el código de seis dígitos.
 
@@ -128,8 +138,8 @@ Mientras conduces, úsalo solo para mapas, música y llamadas.
 
 | | Para quién | Descarga |
 |---|---|---|
-| ⭐ **32 bits** | Casi todos los radios Android chinos, aunque el anuncio diga 64 | [DashCore-1.12.1-arm32.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.1/DashCore-1.12.1-arm32.apk) |
-| **64 bits** | Solo si la anterior dice «no compatible» | [DashCore-1.12.1-arm64.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.1/DashCore-1.12.1-arm64.apk) |
+| ⭐ **32 bits** | Casi todos los radios Android chinos, aunque el anuncio diga 64 | [DashCore-1.12.5-arm32.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.5/DashCore-1.12.5-arm32.apk) |
+| **64 bits** | Solo si la anterior dice «no compatible» | [DashCore-1.12.5-arm64.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.5/DashCore-1.12.5-arm64.apk) |
 
 1. **Descarga la APK** en la radio, o en el teléfono y pásala en una memoria USB.
 2. **Ábrela en la radio** y permite instalar desde ese origen.
@@ -146,11 +156,11 @@ Mientras conduces, úsalo solo para mapas, música y llamadas.
 | Requisito | Detalle |
 |---|---|
 | **Android** | 6.0 o posterior. |
-| **Memoria** | Pensada para radios con 1 GB de RAM o menos. En nuestras pruebas con Android 6 y 1 GB usa entre 45 y 70 MB. |
+| **Memoria** | Pensada para radios con 1 GB de RAM o menos. En nuestras pruebas con Android 6 y 1 GB usa entre 60 y 90 MB, mapa y ruta incluidos. |
 | **Pantalla** | Horizontal, desde 800×480; también anchas y cuadradas. |
 | **Motor** | Adaptador ELM327 por Bluetooth. Cada carro entrega unos datos y otros no. |
 | **Gomas** | Receptor USB serie o sensores Bluetooth compatibles. |
-| **Suspensión** | Previsto para Air Lift 3P/3H, Airtekk y parecidos, OAS-Man y módulos serie. Todavía no la hemos probado en carros reales. |
+| **Suspensión** | Previsto para Air Lift 3P/3H, Airtekk y parecidos, OAS-Man y módulos serie. Con las centrales Tebão i-System abre su app oficial. Todavía no la hemos probado en carros reales. |
 | **Internet** | Solo para descargar, la radio en línea, el clima y tu cuenta. |
 
 ¿La probaste en tu radio, adaptador o módulo? [Cuéntanos cómo te fue](https://github.com/FRITO-SALAMI/DashCore/issues/new/choose): ayuda al siguiente.
@@ -214,6 +224,3 @@ Mapas © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyrigh
 
 <p align="center"><img src="assets/dashcore-logo.svg" width="52" alt="Logo de DashCore"><br><b>DashCore · By Frito-Salami</b></p>
 
----
-
-<p align="center">Mapa de DashCore basado en el trabajo de <a href="https://github.com/IrvingGuerra/litedash"><b>Irving Guerra</b></a>, código bajo GPL-3.0. ¡Gracias!</p>

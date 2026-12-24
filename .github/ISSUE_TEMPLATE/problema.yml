@@ -37,7 +37,7 @@ body:
     attributes:
       label: Versión de DashCore
       description: Ajustes → Sistema y soporte → Acerca de
-      placeholder: 1.12.1
+      placeholder: 1.12.5
     validations:
       required: true
   - type: input
