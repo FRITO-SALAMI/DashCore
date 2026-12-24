@@ -1,7 +1,7 @@
 <div align="center">
   <a href="https://dashapk.vercel.app/"><img src="assets/portada.webp" alt="DashCore on an Android car radio" width="100%"></a>
   <br><br>
-  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.0/DashCore-1.12.0-arm32.apk"><img src="https://img.shields.io/badge/DOWNLOAD_FOR_MY_RADIO-32--BIT-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download DashCore, 32-bit" height="42"></a>
+  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.1/DashCore-1.12.1-arm32.apk"><img src="https://img.shields.io/badge/DOWNLOAD_FOR_MY_RADIO-32--BIT-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download DashCore, 32-bit" height="42"></a>
   <br><br>
   <a href="README.md">Español</a> · <b>English</b>
 </div>
@@ -21,7 +21,7 @@
 | 🛞 **Tire pressure** | With a USB or Bluetooth TPMS receiver, next to each wheel. |
 | ↕️ **Air suspension** | Raise or lower each corner over Bluetooth, from a panel in any style. *In testing.* |
 | 🎨 **Your way** | 19 styles, movable widgets, colors, backgrounds and fonts. |
-| 🚗 **Your car** | 28 models with a full 360° turn, in your color. |
+| 🚗 **Your car** | 29 models with a full 360° turn, in your color. |
 | 🌍 **7 languages** | Spanish, English, Portuguese, French, Italian, German and Russian. |
 
 <table>
@@ -31,7 +31,7 @@
 
 ## Install
 
-1. Download the **[32-bit APK](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.0/DashCore-1.12.0-arm32.apk)**, the one most Chinese head units use. If Android says it is not compatible, try the [64-bit APK](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.0/DashCore-1.12.0-arm64.apk).
+1. Download the **[32-bit APK](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.1/DashCore-1.12.1-arm32.apk)**, the one most Chinese head units use. If Android says it is not compatible, try the [64-bit APK](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.1/DashCore-1.12.1-arm64.apk).
 2. Open it on the head unit and allow installing from that source.
 3. Follow the setup: language, car, and GPS or OBD2.
 4. Set DashCore as the home screen.

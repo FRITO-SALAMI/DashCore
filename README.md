@@ -1,7 +1,7 @@
 <div align="center">
   <a href="https://dashapk.vercel.app/"><img src="assets/portada.webp" alt="DashCore, el tablero que tu radio no traía: velocidad, mapas, música y tu propio carro en la pantalla de tu radio Android" width="100%"></a>
   <br><br>
-  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.0/DashCore-1.12.0-arm32.apk"><img src="https://img.shields.io/badge/DESCARGAR_PARA_MI_RADIO-32_BITS-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar DashCore para radios Android, 32 bits" height="42"></a>
+  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.1/DashCore-1.12.1-arm32.apk"><img src="https://img.shields.io/badge/DESCARGAR_PARA_MI_RADIO-32_BITS-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar DashCore para radios Android, 32 bits" height="42"></a>
   &nbsp;
   <a href="https://dashapk.vercel.app/"><img src="https://img.shields.io/badge/P%C3%81GINA_OFICIAL-142c3b?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="Página oficial de DashCore" height="42"></a>
   <br><br>
@@ -110,15 +110,15 @@ Once son gratuitos y ocho, Premium. Siete están pensados para radios, con widge
 
 ## Tu vehículo
 
-<p align="center"><img src="assets/vehiculos-1.11.webp" alt="Kia K5, Honda Civic Si, CR-V, Hyundai Tucson, Kia Optima, Renault Clio V6, Suzuki Jimny, Daihatsu Hijet, Toyota Corolla KE80 y 4Runner." width="100%"></p>
+<p align="center"><img src="assets/vehiculos-1.12.webp" alt="Kia K5, Honda Civic Si, CR-V, Hyundai Tucson, Kia Optima, Renault Clio V6, Suzuki Jimny, Daihatsu Hijet, Toyota Corolla KE80, 4Runner y Nissan Tsuru." width="100%"></p>
 
-**28 modelos** que giran 360° con el dedo, con tu color de pintura, tus cristales y tus aros. Descargas solo el tuyo. Si no está en la biblioteca, regístralo con tus fotos y tu logo.
+**29 modelos** que giran 360° con el dedo, con tu color de pintura, tus cristales y tus aros. Descargas solo el tuyo. Si no está en la biblioteca, regístralo con tus fotos y tu logo.
 
 ## DashLink: tu teléfono en la radio
 
 Lleva la pantalla de tu teléfono Android a la radio **por Wi-Fi local, sin cables y cifrada de extremo a extremo**.
 
-1. Instala **[DashLink](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.0/DashLink-1.1.0.apk)** en el teléfono (Android 7 o posterior).
+1. Instala **[DashLink](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.1/DashLink-1.1.0.apk)** en el teléfono (Android 7 o posterior).
 2. Conecta la radio al punto Wi-Fi del teléfono.
 3. Abre DashCore Link en la radio y escribe el código de seis dígitos.
 
@@ -128,8 +128,8 @@ Mientras conduces, úsalo solo para mapas, música y llamadas.
 
 | | Para quién | Descarga |
 |---|---|---|
-| ⭐ **32 bits** | Casi todos los radios Android chinos, aunque el anuncio diga 64 | [DashCore-1.12.0-arm32.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.0/DashCore-1.12.0-arm32.apk) |
-| **64 bits** | Solo si la anterior dice «no compatible» | [DashCore-1.12.0-arm64.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.0/DashCore-1.12.0-arm64.apk) |
+| ⭐ **32 bits** | Casi todos los radios Android chinos, aunque el anuncio diga 64 | [DashCore-1.12.1-arm32.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.1/DashCore-1.12.1-arm32.apk) |
+| **64 bits** | Solo si la anterior dice «no compatible» | [DashCore-1.12.1-arm64.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.1/DashCore-1.12.1-arm64.apk) |
 
 1. **Descarga la APK** en la radio, o en el teléfono y pásala en una memoria USB.
 2. **Ábrela en la radio** y permite instalar desde ese origen.

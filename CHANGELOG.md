@@ -1,5 +1,9 @@
 # Novedades de DashCore
 
+## 1.12.1 · 23 de diciembre de 2026
+
+- Vehículo nuevo: **Nissan Tsuru 2004**, con vuelta completa, tu color, tus cristales y su vista en el mapa. La biblioteca llega a 29 modelos.
+
 ## 1.12.0 · 23 de diciembre de 2026
 
 ### Radio y Bluetooth
