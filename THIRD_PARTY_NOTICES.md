@@ -1,13 +1,13 @@
 # Licencias y atribuciones de terceros
 
-Las condiciones de [DashCore](LICENSE) se refieren al contenido propio del proyecto. No sustituyen las licencias de las bibliotecas, datos, fuentes o recursos de sus respectivos autores.
+Las condiciones de [Dashcore Car](LICENSE) se refieren al contenido propio del proyecto. No sustituyen las licencias de las bibliotecas, datos, fuentes o recursos de sus respectivos autores.
 
 ## Mapas y clima
 
 | Recurso | Atribución y condiciones |
 |---|---|
 | **Datos de OpenStreetMap** | © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright). Base de datos bajo [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). |
-| **Motor de mapa de las versiones 1.10.0 a 1.12.1** | Solo en esas versiones. Basado en el trabajo de Irving Guerra. [Código original](https://github.com/IrvingGuerra/litedash) · [GPL-3.0](https://github.com/IrvingGuerra/litedash/blob/main/LICENSE). Si recibiste la APK y quieres el código fuente correspondiente, pídelo en un [issue](https://github.com/FRITO-SALAMI/DashCore/issues/new). |
+| **Motor de mapa** | Propio de Dashcore Car: dibujo, rutas, búsqueda y guía. El código fuente de las versiones 1.10.0 a 1.12.1 se puede pedir en un [issue](https://github.com/FRITO-SALAMI/DashCore/issues/new). |
 | **Mapa en línea** | [OpenFreeMap](https://openfreemap.org/) · © [OpenMapTiles](https://openmaptiles.org/) · © colaboradores de OpenStreetMap. |
 | **Mapsforge 0.25.0** | Solo hasta la versión 1.0.9. Lector de cartografía local. [Proyecto y código de la versión utilizada](https://github.com/mapsforge/mapsforge/tree/0.25.0) · [LGPL v3 y avisos del proyecto](https://github.com/mapsforge/mapsforge/blob/0.25.0/COPYING). Mapas de [download.mapsforge.org](https://download.mapsforge.org/). |
 | **Open-Meteo** | Clima proporcionado por [Open-Meteo](https://open-meteo.com/). Datos de la API bajo [CC BY 4.0](https://open-meteo.com/en/licence). Se utiliza la temperatura exterior y se presenta en la unidad elegida en la app. |
@@ -29,12 +29,36 @@ Las condiciones de [DashCore](LICENSE) se refieren al contenido propio del proye
 
 El saludo latino incluido utiliza grabaciones sintetizadas previamente con **Piper**, a partir del modelo **es_MX-claude-high**. La aplicación reproduce esas grabaciones; no incluye el modelo de síntesis. La licencia declarada para ese modelo y sus recursos es **Apache 2.0**. [Procedencia del modelo](https://huggingface.co/spaces/HirCoir/Piper-TTS-Spanish).
 
-El modelo del **Chevrolet Sail 2014** es propio de DashCore. El de la **Ford Ranger Raptor 2019** es de [TSB3DMODELS](https://sketchfab.com/3d-models/2019-ford-ranger-raptor-civil-cities-skylines-c2d4113e6acd401cb1999f81bb318325), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); DashCore generó las imágenes y cambió colores y materiales.
+El modelo del **Chevrolet Sail 2014** es propio de Dashcore Car. El de la **Ford Ranger Raptor 2019** es de [TSB3DMODELS](https://sketchfab.com/3d-models/2019-ford-ranger-raptor-civil-cities-skylines-c2d4113e6acd401cb1999f81bb318325), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); Dashcore Car generó las imágenes y cambió colores y materiales.
+
+Vehículos añadidos o corregidos en la 1.12.6. Dashcore Car generó las imágenes a partir de cada modelo y cambió colores y materiales:
+
+| Vehículo | Modelo 3D |
+|---|---|
+| Chevrolet Camaro SS · 2016 | [2014 Chevrolet Camaro Z/28](https://sketchfab.com/3d-models/2014-chevrolet-camaro-z28-334d1776265f45e5b6bf0ed5e66dcbd3), de [Ddiaz Design](https://sketchfab.com/ddiaz-design) · [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) |
+| Toyota Hiace · 2005 | Autoría por confirmar. Si el modelo es tuyo, [escríbenos](https://github.com/FRITO-SALAMI/DashCore/issues/new/choose) y añadimos tu crédito. |
+| Toyota Hilux · 2005 | Autoría por confirmar. Si el modelo es tuyo, [escríbenos](https://github.com/FRITO-SALAMI/DashCore/issues/new/choose) y añadimos tu crédito. |
+| Toyota Corolla DX · 1993–97 | Autoría por confirmar. Si el modelo es tuyo, [escríbenos](https://github.com/FRITO-SALAMI/DashCore/issues/new/choose) y añadimos tu crédito. |
+| Toyota Corolla · 2008 | [2008 Toyota Corolla](https://sketchfab.com/3d-models/2008-toyota-corolla-a6783f7b49164729889df0713febd742), de [ActsOfDoge](https://sketchfab.com/ActsOfDoge) · [SKETCHFAB Standard](https://sketchfab.com/licenses) |
+| Mazda 2 / Demio · 2011 | [2011 Mazda 2 / Demio](https://sketchfab.com/3d-models/2011-mazda-2-demio-1f3ef39f1c95445197ac5076a2d696c2), de [Ddiaz Design](https://sketchfab.com/ddiaz-design) · [CC-BY-NC-SA-4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| Chrysler 200S · 2014 | [2014 Chrysler 200S](https://sketchfab.com/3d-models/2014-chrysler-200s-2beac70ed3694254b1b294f088aed5ae), de [Xeeter](https://sketchfab.com/Xeetert) · [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) |
+| Toyota Prius · 2016 | [2016 Toyota Prius](https://sketchfab.com/3d-models/2016-toyota-prius-90e9f77205014ecc8e3e08dd27dc4d52), de [tonielpro520](https://sketchfab.com/tonielpro520) · [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) |
+| Nissan Sentra / Sylphy · 2020 | [2020 Nissan Sentra Sylphy](https://sketchfab.com/3d-models/2020-nissan-sentra-sylphy-74de3cda4e0c4d3eb493ea1ebc7c72e4), de [Ddiaz Design](https://sketchfab.com/ddiaz-design) · [CC-BY-NC-SA-4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| Toyota Corolla Cross · 2021 | [2021 Toyota Corolla Cross](https://sketchfab.com/3d-models/2021-toyota-corolla-cross-6412b1bba68848af88169be2c75e10a6), de [Ddiaz Design](https://sketchfab.com/ddiaz-design) · [CC-BY-NC-SA-4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| Chrysler Town & Country · 2005 | [Chrysler Town & Country 2005](https://sketchfab.com/3d-models/chrysler-town-country-2005-0ff1d566fc6c473eb1c5407d83085585), de [zhe_kan](https://sketchfab.com/zhe_kan) · [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) |
+| Ford Escape Hybrid | [Ford Escape Hybrid](https://sketchfab.com/3d-models/ford-escape-hybrid-e4e909bda4ea4656b1980786c2e935d6), de [David_Holiday](https://sketchfab.com/David_Holiday) · [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) |
+| Hummer H3 | [Hummer H3](https://sketchfab.com/3d-models/hummer-h3-278c15b01448495b8484b153962de919), de [David_Holiday](https://sketchfab.com/David_Holiday) · [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) |
+| Kia Cerato · 2014 | [Kia Cerato 2014](https://sketchfab.com/3d-models/kia-cerato-2014-0bc7438d41914a6ab094b6fb59e3857d), de [teenlin3](https://sketchfab.com/teenlin3) · [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) |
+| Nissan Sentra B17 | [Nissan_sentra_b17](https://sketchfab.com/3d-models/nissan-sentra-b17-2c78ee42dcc148329526eebcd1cd0081), de [Jean-llace cars™](https://sketchfab.com/JeanWallace10) · [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) |
+| Toyota Corolla · 2020 | [Toyota Corolla 2020](https://sketchfab.com/3d-models/toyota-corolla-2020-6d7d34ee42734d1ab28a6b1f1c5fc4fc), de [ItsDiyor](https://sketchfab.com/ItsDiyor) · [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) |
+| Toyota Noah | [Toyota Noah](https://sketchfab.com/3d-models/toyota-noah-db6cc42de8e84c30a74cf03b19684118), de [iori308408](https://sketchfab.com/iori308408) · [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) |
+| Toyota Voxy GR-S · 2017 | Autoría por confirmar. Si el modelo es tuyo, [escríbenos](https://github.com/FRITO-SALAMI/DashCore/issues/new/choose) y añadimos tu crédito. |
+| Yamaha YZF-R7 · 2021 | [Yamaha YZF 2021](https://sketchfab.com/3d-models/yamaha-yzf-2021-0af46985abc54219be3aaf0991f5a3de), de [VTX](https://sketchfab.com/VTX_car) · [CC-BY-NC-SA-4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/) |
 
 Los paquetes opcionales de vehículos y voces conservan los créditos y condiciones indicados por cada autor. Consulta los créditos del modelo o paquete dentro de la biblioteca. La descarga de un recurso no transfiere los derechos de su autor.
 
 Los nombres, emblemas y marcas de los vehículos pertenecen a sus respectivos titulares. Los emblemas procedentes de [Simple Icons](https://simpleicons.org/) mantienen sus [condiciones CC0](https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md); esto no elimina los derechos de marca. Android es una marca de Google LLC.
 
-DashCore es independiente de los fabricantes y de los proyectos citados. Su mención reconoce el trabajo utilizado y no implica patrocinio.
+Dashcore Car es independiente de los fabricantes y de los proyectos citados. Su mención reconoce el trabajo utilizado y no implica patrocinio.
 
-[Volver a DashCore](README.md)
+[Volver a Dashcore Car](README.md)

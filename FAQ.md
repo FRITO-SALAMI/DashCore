@@ -8,13 +8,13 @@ No para usar el tablero, la música y la ubicación GPS. Los datos del motor y e
 
 <details><summary><b>¿Qué APK debo descargar?</b></summary>
 
-Para radios Android chinos, **la de [32 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.5/DashCore-1.12.5-arm32.apk)**. Casi todos traen un Android de 32 bits aunque el procesador sea de 64. Si Android dice que no es compatible, usa la de [64 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.5/DashCore-1.12.5-arm64.apk).
+Para radios Android chinos, **la de [32 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.6/DashCore-1.12.6-arm32.apk)**. Casi todos traen un Android de 32 bits aunque el procesador sea de 64. Si Android dice que no es compatible, usa la de [64 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.6/DashCore-1.12.6-arm64.apk).
 
 </details>
 
 <details><summary><b>¿Por qué la APK pesa poco y después hay descargas?</b></summary>
 
-El instalador de la versión 1.12.5 pesa 2,1 MB. Los mapas, la biblioteca de GIFs y los complementos completos se descargan cuando los eliges y ocupan espacio adicional.
+El instalador de la versión 1.12.6 pesa 2.5 MB. Los mapas, la biblioteca de GIFs y los complementos completos se descargan cuando los eliges y ocupan espacio adicional.
 
 </details>
 
@@ -50,7 +50,7 @@ Abre la sección de GIFs, descarga la biblioteca o importa uno compatible, selec
 
 <details><summary><b>¿Por qué falta la carátula o el título de la música?</b></summary>
 
-Depende de lo que facilite el reproductor y la radio. DashCore sigue solo al reproductor que suena. Revisa los accesos de música. Algunos sistemas Bluetooth entregan información limitada.
+Depende de lo que facilite el reproductor y la radio. Dashcore Car sigue solo al reproductor que suena. Revisa los accesos de música. Algunos sistemas Bluetooth entregan información limitada.
 
 </details>
 
@@ -60,16 +60,28 @@ Los enlaces de los instaladores oficiales están en Releases. Los botones de Ko-
 
 </details>
 
-<details><summary><b>¿DashCore es de código abierto?</b></summary>
+<details><summary><b>¿Dashcore Car es de código abierto?</b></summary>
 
-Este repositorio público distribuye la presentación, las guías y los instaladores. La licencia pública de DashCore declara derechos reservados; los componentes de terceros conservan sus propias condiciones. Consulta LICENSE y los créditos.
+Este repositorio público distribuye la presentación, las guías y los instaladores. La licencia pública de Dashcore Car declara derechos reservados; los componentes de terceros conservan sus propias condiciones. Consulta LICENSE y los créditos.
+
+</details>
+
+<details><summary><b>¿Funciona en una pantalla vertical?</b></summary>
+
+Sí. Entra en **Ajustes → Pantalla y diseño → Posición de la pantalla** y elige **Vertical**. Si tu radio ya gira solo, usa **Como el radio**.
+
+</details>
+
+<details><summary><b>¿Sirve para una moto?</b></summary>
+
+Sí. En **Tienda → MOTOS** hay cuatro tableros editables. Con el GPS tienes velocidad, mapa, viajes, brújula y autonomía. Las RPM y la marcha necesitan un adaptador OBD2 compatible, y pocas motos lo traen.
 
 </details>
 
 <details><summary><b>¿Dónde pido ayuda?</b></summary>
 
-Abre un issue con el modelo de radio, Android, versión de DashCore y pasos para reproducir el problema. No publiques contraseñas, datos del vehículo ni ubicaciones personales.
+Abre un issue con el modelo de radio, Android, versión de Dashcore Car y pasos para reproducir el problema. No publiques contraseñas, datos del vehículo ni ubicaciones personales.
 
 </details>
 
-[Guía de uso](USER_GUIDE.md) · [Instalación](INSTALLATION.md) · [Volver a DashCore](README.md)
+[Guía de uso](USER_GUIDE.md) · [Instalación](INSTALLATION.md) · [Volver a Dashcore Car](README.md)

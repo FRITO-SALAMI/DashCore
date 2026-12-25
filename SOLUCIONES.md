@@ -6,9 +6,9 @@ Lo que más les pasa a los radios Android y cómo salir de ello. Dentro de la ap
 
 ## Al encender el radio
 
-<details><summary><b>Sale el menú de fábrica y no DashCore</b></summary>
+<details><summary><b>Sale el menú de fábrica y no Dashcore Car</b></summary>
 
-- Pulsa el botón Inicio del radio, elige DashCore y después «Siempre».
+- Pulsa el botón Inicio del radio, elige Dashcore Car y después «Siempre».
 - Si el radio vuelve a su menú cada vez, activa también «Inicio y persistencia» en Ajustes → Inicio y bienvenida.
 - Algunos radios solo obedecen la app de inicio marcada en sus ajustes de fábrica: búscala allí como «Launcher» o «Inicio».
 
@@ -24,7 +24,7 @@ Lo que más les pasa a los radios Android y cómo salir de ello. Dentro de la ap
 <details><summary><b>Quiero volver al menú de fábrica</b></summary>
 
 - Abre los ajustes del radio, entra en Pantalla de inicio y elige el menú original.
-- DashCore no cambia el sistema: si la desinstalas, el radio queda como estaba.
+- Dashcore Car no cambia el sistema: si la desinstalas, el radio queda como estaba.
 
 </details>
 
@@ -34,13 +34,13 @@ Lo que más les pasa a los radios Android y cómo salir de ello. Dentro de la ap
 
 - Muchos radios solo sacan ese sonido después de abrir su propia app de música Bluetooth.
 - En el reproductor, entra en Bluetooth y pulsa «App de Bluetooth», arriba a la derecha.
-- Vuelve a DashCore con el botón Inicio, no con Atrás: con Atrás algunos radios cortan el sonido.
+- Vuelve a Dashcore Car con el botón Inicio, no con Atrás: con Atrás algunos radios cortan el sonido.
 
 </details>
 
 <details><summary><b>No sale el título o la carátula</b></summary>
 
-- DashCore necesita el acceso a notificaciones para leer lo que suena.
+- Dashcore Car necesita el acceso a notificaciones para leer lo que suena.
 - Por Bluetooth el teléfono envía título y artista, pero no la carátula. No es un fallo del radio.
 - Con Android Auto y con las apps instaladas en el radio la carátula sí aparece.
 
@@ -48,7 +48,7 @@ Lo que más les pasa a los radios Android y cómo salir de ello. Dentro de la ap
 
 <details><summary><b>Los botones controlan otra aplicación</b></summary>
 
-- Cierra la app que quedó en pausa y dale a reproducir en la que quieres usar: DashCore sigue a la que suena.
+- Cierra la app que quedó en pausa y dale a reproducir en la que quieres usar: Dashcore Car sigue a la que suena.
 - También puedes mantener pulsado el botón del reproductor y elegirla.
 
 </details>
@@ -126,7 +126,7 @@ Lo que más les pasa a los radios Android y cómo salir de ello. Dentro de la ap
 
 <details><summary><b>Un dato sale con una raya</b></summary>
 
-- Tu carro no entrega ese dato por OBD2. DashCore no lo inventa.
+- Tu carro no entrega ese dato por OBD2. Dashcore Car no lo inventa.
 
 </details>
 
@@ -156,13 +156,13 @@ Lo que más les pasa a los radios Android y cómo salir de ello. Dentro de la ap
 
 - Cierra la app original y aleja su mando: el módulo atiende a uno solo.
 - Air Lift pide el modo de emparejar la primera vez.
-- Con el carro en marcha DashCore no mueve la suspensión.
+- Con el carro en marcha Dashcore Car no mueve la suspensión.
 
 </details>
 
 ## Lentitud, instalación y cambios
 
-<details><summary><b>DashCore va lenta</b></summary>
+<details><summary><b>Dashcore Car va lenta</b></summary>
 
 - Baja los FPS y elige un estilo sin mapa si tu radio tiene 1 GB o menos.
 - Usa mapas descargados: gastan menos que los de Internet.
@@ -173,7 +173,7 @@ Lo que más les pasa a los radios Android y cómo salir de ello. Dentro de la ap
 <details><summary><b>Mi radio dice Android 13 pero no instala apps nuevas</b></summary>
 
 - Muchos radios muestran una versión que no es la verdadera. Mira la real en Ayuda y soluciones → Revisión rápida.
-- DashCore necesita Android 6 o posterior.
+- Dashcore Car necesita Android 6 o posterior.
 
 </details>
 
@@ -181,7 +181,7 @@ Lo que más les pasa a los radios Android y cómo salir de ello. Dentro de la ap
 
 - Instala la versión nueva encima, sin desinstalar la anterior.
 - Si Android dice que no es compatible, descarga la de 32 bits.
-- Descárgala solo de la página o el GitHub de DashCore: una copia de otro sitio no se instalará encima.
+- Descárgala solo de la página o el GitHub de Dashcore Car: una copia de otro sitio no se instalará encima.
 
 </details>
 
@@ -189,4 +189,4 @@ Lo que más les pasa a los radios Android y cómo salir de ello. Dentro de la ap
 
 Abre **Informar de un problema** en la app, guarda el informe y [cuéntanoslo aquí](https://github.com/FRITO-SALAMI/DashCore/issues/new/choose). El informe no lleva tu ubicación, tu cuenta ni tu vehículo.
 
-[Preguntas frecuentes](FAQ.md) · [Guía de uso](USER_GUIDE.md) · [Volver a DashCore](README.md)
+[Preguntas frecuentes](FAQ.md) · [Guía de uso](USER_GUIDE.md) · [Volver a Dashcore Car](README.md)

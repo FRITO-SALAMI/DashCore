@@ -1,4 +1,23 @@
-# Novedades de DashCore
+# Novedades de Dashcore Car
+
+## 1.12.6 · 25 de diciembre de 2026
+
+- **DashCore ahora se llama Dashcore Car.** Es la misma app: se instala encima y conserva tus ajustes, tu cuenta y tu vehículo.
+- Mapa de los tableros en 2D con diseño nuevo: manzanas lisas, la calle por la que vas escrita abajo y la ruta con el color de tu estilo. Parado no se vuelve a dibujar y en marcha solo cuando el carro avanza un píxel. La vista 3D sigue en el mapa completo.
+- El mapa completo vuelve a mostrar los comercios y servicios.
+- Avisos de velocidad y temperatura en todos los estilos: a partir de 120 km/h y de 94 °C, con sonido. Sección nueva «Avisos» en Ajustes, con los límites, un interruptor para cada uno y un botón para probarlos.
+- «Fondo de vehículo»: Estudio, Oscuro, Espejo o Líquido. El reflejo muestra el carro entero, también en pantallas de 9 y 12 pulgadas. Se elige al configurar la app por primera vez, en Mi taller y en Ajustes.
+- Biblioteca con tres filtros: Todos, con una tarjeta por cada versión; Por modelo, con un botón por año debajo de la imagen; y Motos.
+- Accesos rápidos a tu gusto: un «+» arriba a la derecha del menú de doble toque y dos en la barra del estilo DashCore. Cada uno abre una función o cualquier app del radio; mantenlo pulsado para cambiarlo.
+- Modo ligero, en Ajustes → Sistema y soporte: cuando hay muchos datos en pantalla, el fondo de estrellas queda quieto y los adornos descansan. Las cifras, el mapa y tu vehículo siguen igual.
+- Reproductor: el volumen se abre en el centro, con botones y barra grandes para usarlo sin acercarte.
+- Road Atlas muestra el vehículo desde arriba, con sus luces sobre la carretera, también en vertical.
+- Menú lateral: Archivos y Bluetooth del equipo. Mantén pulsado un icono para elegir otra app.
+- Tienda, sección Motos: cuatro tableros propios, Moto Horizonte, Moto Anillo, Moto Ruta y Moto Pista. Se editan enteros: mueve, cambia de tamaño, colorea, quita o agrega hasta 26 widgets, desde «Mi moto» → «Editar tablero» o manteniendo pulsado uno.
+- Widgets de moto: marcha que se aprende sola al rodar, línea roja y luces de cambio, brújula, viajes A y B, autonomía desde el último llenado, cadena, aceite, velocidad máxima y media, tiempo de viaje y límite de velocidad. Las RPM y la marcha necesitan OBD2; sin él, el marcador grande muestra la velocidad del GPS y el rumbo ocupa el lugar de la marcha.
+- Pantalla vertical: en Ajustes → Pantalla y diseño eliges Horizontal, Vertical o Como el radio. Los 23 estilos, la biblioteca, el taller y los editores se acomodan, y cada posición guarda sus propios widgets.
+- 18 vehículos nuevos, entre ellos Toyota Noah y Voxy, y la primera moto: Yamaha YZF-R7. La biblioteca llega a 49. El Camaro ya no se encoge al girar.
+- DashLeague suma tus kilómetros en segundo plano, sin escribir en el disco varias veces por segundo ni hacer esperar a otras funciones.
 
 ## 1.12.5 · 24 de diciembre de 2026
 

@@ -1,4 +1,4 @@
-# Guía de uso de DashCore
+# Guía de uso de Dashcore Car
 
 ## Los gestos en un minuto
 
@@ -16,7 +16,9 @@ Puedes practicarlos en **Ajustes → Inicio y bienvenida → Guía rápida**.
 
 El asistente sigue este orden: **bienvenida → idioma → vehículo → complementos → conexión**. Puedes volver a la biblioteca desde **Mi Garaje / Mi Taller** para cambiar de modelo o añadir tus imágenes.
 
-Descarga los complementos del vehículo seleccionado cuando quieras sus vistas y opciones adicionales. No necesitas instalar la biblioteca completa. Las opciones disponibles pueden variar según el modelo.
+Descarga los complementos del vehículo seleccionado cuando quieras sus vistas y opciones adicionales. No necesitas instalar la biblioteca completa. Las opciones disponibles pueden variar según el modelo. Si un modelo tiene varios años, aparecen como botones debajo de la imagen.
+
+En **Ajustes → Fondo de vehículo** eliges el reflejo del piso: Estudio, Oscuro, Espejo o Líquido.
 
 ## GPS y OBD2
 
@@ -58,7 +60,7 @@ La voz en tu idioma se descarga al abrir el mapa por primera vez con Internet y 
 
 ## Música y accesos
 
-DashCore detecta el reproductor que suena y lo sigue. En la pantalla completa, el botón junto al volumen muestra su icono y lo abre; mantenlo pulsado para elegir otra aplicación. Arrastra la barra para cambiar el minuto.
+Dashcore Car detecta el reproductor que suena y lo sigue. En la pantalla completa, el botón junto al volumen muestra su icono y lo abre; mantenlo pulsado para elegir otra aplicación. Arrastra la barra para cambiar el minuto.
 
 Arriba eliges la fuente:
 
@@ -75,6 +77,34 @@ Si faltan título, artista o carátula con Bluetooth, revisa la fuente y los per
 
 En **Mi taller → TPMS**, conecta el receptor USB o busca los sensores Bluetooth y asigna cada uno a su rueda. Activa **Mostrar TPMS en el inicio** y las lecturas aparecen en los bordes del vehículo.
 
+## Accesos rápidos
+
+Toca un **+** para elegir qué abre: una función de Dashcore Car o cualquier app del radio. Hay uno arriba a la derecha del menú de doble toque y dos en la barra del estilo DashCore. Mantenlo pulsado para cambiarlo o vaciarlo.
+
+## Modo ligero
+
+En **Ajustes → Sistema y soporte → Modo ligero**. En **Automático**, el fondo de estrellas queda quieto y los adornos descansan cuando hay muchos datos en pantalla. Las cifras, el mapa y tu vehículo no cambian.
+
+## Avisos
+
+En **Ajustes → Avisos** decides cuándo avisa: velocidad (120 km/h) y temperatura del motor (94 °C, con OBD2). Cada uno tiene su interruptor y un botón para probarlo.
+
+## Pantalla vertical
+
+En **Ajustes → Pantalla y diseño → Posición de la pantalla** eliges **Horizontal**, **Vertical** o **Como el radio**. Los tableros se reacomodan y cada posición guarda sus widgets por separado.
+
+## En tu moto
+
+Los tableros están en **Tienda → MOTOS**. El engranaje abre **Mi moto**:
+
+- **Llené el tanque** empieza a contar la autonomía. Pon la capacidad y el consumo de tu moto.
+- **Cadena y aceite:** cada cuántos kilómetros toca. El tablero muestra el que falte menos.
+- **Viajes A y B:** toca el viaje en el tablero para cambiar entre los dos.
+- **Motor y marchas:** cuántas marchas tiene, su línea roja y el máximo del marcador.
+- **Editar tablero:** arrastra para mover, **Tamaño** para agrandar, **✕** para quitar y **+ Widget** para agregar.
+
+La marcha se aprende al rodar un rato en cada una y, como las RPM, necesita un OBD2 compatible. Los kilómetros se cuentan con un tablero de moto en pantalla. Ajústalo todo con la moto parada.
+
 ## Suspensión de aire
 
 *Función en pruebas: todavía no la hemos comprobado en carros reales. Empieza con una sola goma, el carro parado y nadie debajo.*
@@ -82,15 +112,15 @@ En **Mi taller → TPMS**, conecta el receptor USB o busca los sensores Bluetoot
 1. En **Mi taller → Suspensiones BT**, pulsa **Buscar módulos** y elige el tuyo. Air Lift pide su modo de emparejar la primera vez.
 2. Activa **Usar la suspensión en el tablero**.
 
-Si tienes una central **Tebão i-System**, DashCore la reconoce y abre su app oficial con un botón. Tebão no publica sus comandos, así que DashCore no mueve sus válvulas por su cuenta. **Guardar informe del módulo** crea un texto que puedes enviarnos para añadir el control directo.
+Si tienes una central **Tebão i-System**, Dashcore Car la reconoce y abre su app oficial con un botón. Tebão no publica sus comandos, así que Dashcore Car no mueve sus válvulas por su cuenta. **Guardar informe del módulo** crea un texto que puedes enviarnos para añadir el control directo.
 3. En cualquier estilo, arrastra el dedo desde el borde derecho hacia el centro. Elige las gomas y mantén pulsado **Subir** o **Bajar**: se detiene al soltar.
 4. **Pantalla completa** muestra las cuatro gomas con sus propios botones.
 
 ### Una foto para cada altura
 
-Toca la imagen del panel, o entra en **Mi taller → Suspensiones BT → Imágenes según la presión**. Hay cuatro espacios: las cuatro gomas abajo y desde 25, 38 y 50 psi. En cada uno eliges tu foto y, con **−** y **+**, la presión desde la que aparece. Decide la goma con menos presión. Sin fotos, DashCore usa un dibujo; sin suspensión conectada, usa las lecturas de tu TPMS.
+Toca la imagen del panel, o entra en **Mi taller → Suspensiones BT → Imágenes según la presión**. Hay cuatro espacios: las cuatro gomas abajo y desde 25, 38 y 50 psi. En cada uno eliges tu foto y, con **−** y **+**, la presión desde la que aparece. Decide la goma con menos presión. Sin fotos, Dashcore Car usa un dibujo; sin suspensión conectada, usa las lecturas de tu TPMS.
 
-Con velocidad por GPS u OBD2, DashCore no la mueve en marcha. Sin esa lectura no puede saberlo: compruébalo tú.
+Con velocidad por GPS u OBD2, Dashcore Car no la mueve en marcha. Sin esa lectura no puede saberlo: compruébalo tú.
 
 ## Si algo no funciona
 
@@ -119,4 +149,4 @@ Si utilizas una cuenta, guarda y recupera las preferencias compatibles desde las
 
 Consulta **Actualizaciones** para ver nuevas versiones y recursos. Los instaladores oficiales están en [GitHub Releases](https://github.com/FRITO-SALAMI/DashCore/releases/latest).
 
-[Instalación](INSTALLATION.md) · [Preguntas frecuentes](FAQ.md) · [Volver a DashCore](README.md)
+[Instalación](INSTALLATION.md) · [Preguntas frecuentes](FAQ.md) · [Volver a Dashcore Car](README.md)
