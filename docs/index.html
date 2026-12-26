@@ -52,9 +52,43 @@ a{color:inherit}
 h1{margin-top:20px;font-weight:900;font-size:63px;line-height:.98;letter-spacing:-.028em;white-space:nowrap}
 .lema{margin-top:10px;max-width:38em;font-size:19px;line-height:1.4}
 .bajar{display:flex;flex-wrap:wrap;align-items:center;margin-top:20px}
-.boton{display:inline-block;margin-right:20px;padding:15px 26px 12px;border-radius:12px;background:var(--raya);color:#1c1700;font-weight:800;font-size:20px;line-height:1.2;text-decoration:none}
-.boton:hover{background:#ffd457}
-.boton:active{transform:translateY(2px)}
+/* Botón de encendido */
+.arranque{position:relative;display:block;flex:none;width:196px;height:196px;border-radius:50%;color:#fff;text-align:center;text-decoration:none;background:#0d0f10;box-shadow:0 0 0 5px #dfe5e6,0 0 0 8px #7f898c,0 14px 26px rgba(0,0,0,.42);-webkit-tap-highlight-color:transparent}
+.aro{position:absolute;left:0;top:0;width:100%;height:100%;transform:rotate(-90deg)}
+.aro circle{fill:none;stroke:#4a3a08;stroke-width:9}
+.aro .luz{stroke:var(--raya);stroke-linecap:round;stroke-dasharray:150 378;animation:vuelta 2.600s linear infinite;filter:drop-shadow(0 0 7px rgba(255,195,31,.95))}
+.cara{position:absolute;left:14.500%;top:14.500%;width:71%;height:71%;border-radius:50%;background:#d11f2a;background:radial-gradient(circle at 50% 22%,#ff5a55 0,#d9222c 46%,#a3121c 100%);box-shadow:inset 0 3px 3px rgba(255,255,255,.45),inset 0 -8px 14px rgba(0,0,0,.32),0 0 0 4px #000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .12s,box-shadow .12s}
+.cara svg{width:32px;height:32px;margin-bottom:3px;fill:none;stroke:#fff;stroke-width:3.200;stroke-linecap:round;stroke-linejoin:round}
+.cara b{font-weight:900;font-size:23px;line-height:1.050;letter-spacing:-.010em}
+.cara i{font-style:normal;font-weight:600;font-size:15px;line-height:1.200}
+.arranque:hover .luz,.arranque:focus-visible .luz{stroke-dasharray:528 0}
+.arranque:hover .cara{background:radial-gradient(circle at 50% 22%,#ff7a70 0,#ea2b34 46%,#b5141f 100%)}
+.arranque:active .cara{transform:scale(.945);box-shadow:inset 0 5px 14px rgba(0,0,0,.5),0 0 0 4px #000}
+.arranque.baja .luz{animation:llena 2.800s ease-in-out both}
+@keyframes vuelta{to{stroke-dashoffset:-528}}
+@keyframes llena{from{stroke-dasharray:0 528}to{stroke-dasharray:528 0}}
+.letrero .bajar{margin-top:14px;min-height:70px;padding-right:250px}
+.letrero .arranque{position:absolute;right:40px;bottom:-52px}
+.letrero .lema{padding-right:235px;max-width:none}
+.flota{position:fixed;right:22px;bottom:22px;z-index:9;transform:scale(.52) translateY(300px);transform-origin:100% 100%;transition:transform .35s cubic-bezier(.3,1.300,.5,1)}
+.flota.ve{transform:scale(.52)}
+.flota .cara b{font-size:26px}
+.estrellas{display:flex;align-items:center;margin-left:24px;padding:7px 13px 5px;border-radius:9px;background:#0b4ea2;color:#fff;font-weight:600;font-size:16px;line-height:1;text-decoration:none;box-shadow:inset 0 0 0 2px #fff}
+.estrellas svg{width:19px;height:19px;margin:-3px 7px 0 0;fill:var(--raya)}
+.estrellas b{font-weight:900;font-size:18px}.estrellas span,.estrellas em{display:none}
+.estrellas:hover{background:#1263c8}
+@media(min-width:1240px){
+  .estrellas{position:absolute;left:100%;top:118px;width:166px;margin-left:30px;padding:16px 10px 14px;display:block;border-radius:14px;text-align:center;box-shadow:inset 0 0 0 4px #0b4ea2,inset 0 0 0 7px #fff}
+  .estrellas:hover{box-shadow:inset 0 0 0 4px #1263c8,inset 0 0 0 7px #fff}
+  .estrellas::after{content:"";position:absolute;left:50%;top:100%;width:10px;height:190px;margin-left:-5px;background:#8b9599}
+  .estrellas svg{display:inline-block;vertical-align:middle;width:38px;height:38px;margin:-8px 7px 0 0}.estrellas b{display:inline-block;vertical-align:middle;font-size:44px;line-height:1}
+  .estrellas span{display:block;margin-top:4px;font-size:15px;line-height:1.150}.estrellas em{display:block;margin:10px 8px 0;padding:7px 0 4px;border-radius:7px;background:#fff;color:#0b4ea2;font-style:normal;font-weight:800;font-size:15px}
+  .estrellas:hover em{background:var(--raya);color:#1c1700}
+}
+.novedades{width:100%;margin-top:44px;border-bottom:3px solid #b4beb8}
+.novedades summary{font-size:26px}
+.novedades ul{padding:0 0 6px 22px;-webkit-columns:2;columns:2;-webkit-column-gap:44px;column-gap:44px}
+.novedades li{margin-bottom:11px;line-height:1.420;-webkit-column-break-inside:avoid;break-inside:avoid}
 .bajar p{font-size:16px;line-height:1.4}
 
 .tablero{position:relative;z-index:2;margin-top:-54px;padding:0 0 46px}
@@ -118,7 +152,7 @@ h2{font-weight:900;font-size:56px;font-size:clamp(36px,4.8vw,64px);line-height:1
 .movil{flex:0 0 172px}
 .movil img{width:172px;height:172px;border-radius:12px}
 .movil p{margin-top:12px;font-size:16px;line-height:1.35}
-.grande .bajar{margin-top:16px}
+.grande .bajar{margin-top:26px}.grande .arranque{margin:8px 34px 8px 8px}.grande .bajar p{font-size:18px;line-height:1.5}
 
 .dudas{display:flex;flex-wrap:wrap;justify-content:space-between;margin-top:64px}
 .dudas h2{width:100%;margin-bottom:22px;font-size:40px}
@@ -149,8 +183,8 @@ details p{padding:0 0 14px}
   .tope nav{display:none}.portico{padding-top:26px}.portico::before,.portico::after{height:30px}
   .letrero{padding:20px 20px 18px;border-width:4px;box-shadow:0 0 0 4px var(--senal);border-radius:16px}
   h2{font-size:36px;font-size:clamp(28px,9.4vw,44px)}
-  h1{margin-top:14px;font-size:44px;font-size:clamp(34px,11.4vw,58px);white-space:normal}.lema{font-size:18px}.boton{display:block;width:100%;margin:0 0 10px;text-align:center}
-  .parabrisas{height:590px}.radio{padding:9px;border-radius:14px}.tablero{padding-bottom:34px}
+  h1{margin-top:14px;font-size:44px;font-size:clamp(34px,11.4vw,58px);white-space:normal}.letrero .lema{padding:0;font-size:18px}.letrero .bajar{display:block;padding:0;margin-top:22px;text-align:center}.letrero .arranque{position:relative;right:auto;bottom:auto;margin:8px auto 20px;width:176px;height:176px}.grande .bajar{display:block;text-align:center}.grande .arranque{margin:8px auto 22px}.novedades ul{-webkit-columns:1;columns:1}.flota{right:12px;bottom:12px;transform:scale(.44) translateY(300px)}.flota.ve{transform:scale(.44)}
+  .parabrisas{height:760px}.radio{padding:9px;border-radius:14px}.tablero{padding-bottom:34px}
   .pantalla,.parqueo{padding:64px 0}.duo{margin-top:26px}
   .visor{height:292px}.equipo{transform:scale(.5)}.equipo.parado{transform:rotate(-90deg) scale(.42)}
   .lista{padding-bottom:142px}.lista p{height:134px}.lista li,.lista li.activo{margin:0 7px 8px 0}.lista button{padding:9px 11px 6px;font-size:16px}
@@ -170,13 +204,14 @@ details p{padding:0 0 14px}
     <div class="portico"><div class="letrero">
       <div class="tope">
         <a class="marca" href="./"><img src="assets/icon.png" alt="" width="34" height="34">Dashcore Car</a>
-        <nav aria-label="Secciones"><a href="#pantalla">Funciones</a><a href="#parqueo">Vehículos</a><a href="#instalar">Instalar</a><a href="https://github.com/FRITO-SALAMI/DashCore">GitHub</a></nav>
+        <nav aria-label="Secciones"><a href="#pantalla">Funciones</a><a href="#parqueo">Vehículos</a><a href="#instalar">Instalar</a></nav>
+        <a class="estrellas" href="https://github.com/FRITO-SALAMI/DashCore" target="_blank" rel="noopener" aria-label="Dashcore Car en GitHub: dale una estrella"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.150 6.700 7.250.950-5.350 5.050 1.350 7.300L12 18.200l-6.400 3.600 1.350-7.300L1.600 9.450l7.250-.950z"/></svg><b data-estrellas>7</b><span>estrellas en GitHub</span><em>Dale la tuya</em></a>
       </div>
       <h1>La misma radio, otro viaje</h1>
       <p class="lema">Dashcore Car convierte la radio Android de tu carro o tu moto en un tablero con mapa, música y tu vehículo en 3D.</p>
       <div class="bajar">
-        <a class="boton" data-apk href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm32.apk">Descargar para mi radio</a>
-        <p>Versión <span data-version>1.12.7</span>, <span data-peso>2.51 MB</span>. Android 6 o superior.<br><a data-apk64 href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm64.apk">Descargar la de 64 bits</a> si la otra no se instala.</p>
+        <a class="arranque" data-apk href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm32.apk"><svg class="aro" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84"/><circle class="luz" cx="100" cy="100" r="84"/></svg><span class="cara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.500 10l5.500 5.500L17.500 10M5 20h14"/></svg><b data-dice>Descargar</b><i>gratis</i></span></a>
+        <p>Versión <span data-version>1.12.7</span>, <span data-peso>2.51 MB</span>. Android 6 o superior.<br>¿No se instala? <a data-apk64 href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm64.apk">Baja la de 64 bits</a>.</p>
       </div>
     </div></div>
   </div>
@@ -247,10 +282,16 @@ details p{padding:0 0 14px}
       <div class="movil"><img src="assets/qr.svg" width="172" height="172" alt="Código QR de dashapk.vercel.app"><p>Escanéalo para bajarla con el teléfono.</p></div>
     </div>
     <div class="bajar">
-      <a class="boton" data-apk href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm32.apk">Descargar para mi radio</a>
-      <p>Gratis, con 15 de sus 25 estilos. Los otros 10 son Premium.<br><a data-apk64 href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm64.apk">Descargar la de 64 bits</a></p>
+      <a class="arranque" data-apk href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm32.apk"><svg class="aro" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84"/><circle class="luz" cx="100" cy="100" r="84"/></svg><span class="cara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.500 10l5.500 5.500L17.500 10M5 20h14"/></svg><b data-dice>Descargar</b><i>gratis</i></span></a>
+      <p>Versión <span data-version>1.12.7</span>, <span data-peso>2.51 MB</span><span data-fecha></span>.<br>Trae 15 de sus 25 estilos. Los otros 10 son Premium.<br>¿No se instala? <a data-apk64 href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm64.apk">Baja la de 64 bits</a>.</p>
     </div>
   </div>
+
+  <details class="novedades" id="novedades">
+    <summary>Qué trae la <span data-version>1.12.7</span></summary>
+    <ul id="notas"><li>Dos estilos premium nuevos: Night Highway y Media Deck, con espacio para YouTube.</li><li>15 vehículos nuevos. La biblioteca llega a 64.</li><li>Tu propio vehículo en 3D desde un archivo .glb.</li><li>Acabados de pintura, color de los aros y siete barras de velocidad.</li></ul>
+    <p><a href="https://github.com/FRITO-SALAMI/DashCore/releases/latest">Ver la versión en GitHub</a></p>
+  </details>
 
   <div class="dudas" id="dudas">
     <h2>Si algo no sale</h2>
@@ -263,6 +304,7 @@ details p{padding:0 0 14px}
   </div>
 </div></section>
 </main>
+<a id="flota" tabindex="-1" aria-hidden="true" class="arranque flota" data-apk href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm32.apk"><svg class="aro" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84"/><circle class="luz" cx="100" cy="100" r="84"/></svg><span class="cara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.500 10l5.500 5.500L17.500 10M5 20h14"/></svg><b data-dice>Descargar</b><i>gratis</i></span></a>
 
 <footer class="pie"><div class="caja">
   <div class="fila"><span>Pásala a un amigo:</span><a href="https://wa.me/?text=Dashcore%20Car%2C%20un%20tablero%20para%20radios%20Android%3A%20https%3A%2F%2Fdashapk.vercel.app%2F" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdashapk.vercel.app%2F" target="_blank" rel="noopener">Facebook</a><button type="button" id="copiar">Copiar enlace</button><span>Invítanos un café:</span><a href="https://ko-fi.com/dashcoreapp" rel="noopener">Ko-fi</a><a href="https://www.paypal.com/paypalme/edwinhdrd" rel="noopener">PayPal</a></div>
@@ -462,7 +504,7 @@ details p{padding:0 0 14px}
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(ok, other); else other();
   });
 
-  var REPO = 'https://api.github.com/repos/FRITO-SALAMI/DashCore/releases/latest';
+  var REPO = 'https://api.github.com/repos/FRITO-SALAMI/DashCore';
   function number(v) { var p = String(v).replace(/^v/, '').split('.'); return (+p[0] || 0) * 1e6 + (+p[1] || 0) * 1e3 + (+p[2] || 0); }
   /* Lo que solo existe desde una versión aparece cuando esa versión está publicada. */
   function apply(r) {
@@ -472,13 +514,17 @@ details p{padding:0 0 14px}
     if (r.apk) each('[data-apk]', function (e) { e.href = r.apk; });
     if (r.apk64) each('[data-apk64]', function (e) { e.href = r.apk64; });
     if (r.link) each('[data-link]', function (e) { e.href = r.link; });
+    if (r.day) each('[data-fecha]', function (e) { e.textContent = ', del ' + r.day; });
+    if (r.notes && r.notes.length) { var box = id('notas'); while (box.firstChild) box.removeChild(box.firstChild); r.notes.forEach(function (t) { var l = document.createElement('li'); l.textContent = t; box.appendChild(l); }); }
     if (r.bytes) each('[data-peso]', function (e) { e.textContent = (r.bytes / 1e6).toFixed(2) + ' MB'; });
     each('[data-desde]', function (e) { e.hidden = now < number(e.getAttribute('data-desde')); });
     each('[data-hasta]', function (e) { e.hidden = now >= number(e.getAttribute('data-hasta')); });
   }
   function fromGitHub(j) {
     if (!j || !j.tag_name || !j.assets) return null;
-    var r = { version: j.tag_name.replace(/^v/, ''), at: Date.now() };
+    var r = { version: j.tag_name.replace(/^v/, ''), at: Date.now() }, M = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' '), at = new Date(j.published_at);
+    if (!isNaN(at)) r.day = at.getDate() + ' de ' + M[at.getMonth()];
+    r.notes = String(j.body || '').split('\n').filter(function (l) { return /^- /.test(l); }).map(function (l) { return l.replace(/^- /, '').replace(/\*\*|`/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').trim().split(/\.\s/)[0].replace(/\.$/, '') + '.'; }).slice(0, 10);
     j.assets.forEach(function (a) {
       if (/^DashCore.*arm32\.apk$/.test(a.name)) { r.apk = a.browser_download_url; r.bytes = a.size; }
       if (/^DashCore.*arm64\.apk$/.test(a.name)) r.apk64 = a.browser_download_url;
@@ -493,15 +539,26 @@ details p{padding:0 0 14px}
     x.onerror = x.ontimeout = fail;
     x.send();
   }
-  var kept = null;
-  try { kept = JSON.parse(localStorage.getItem('dashcore-release')); } catch (e) {}
-  if (kept) apply(kept);
-  if (!kept || Date.now() - kept.at > 6e5) get(REPO, function (j) {
-    var r = fromGitHub(j); if (!r) return;
-    apply(r);
-    try { localStorage.setItem('dashcore-release', JSON.stringify(r)); } catch (e) {}
-  }, function () {});
+  function saved(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function starred(n) { if (typeof n === 'number') each('[data-estrellas]', function (e) { e.textContent = n > 9999 ? Math.round(n / 1000) + ' mil' : n; }); }
+  var kept = saved('dashcore-release-2'), sky = saved('dashcore-estrellas');
+  if (kept) apply(kept); if (sky) starred(sky.n);
+  if (!kept || Date.now() - kept.at > 6e5) get(REPO + '/releases/latest', function (j) { var r = fromGitHub(j); if (r) { apply(r); save('dashcore-release-2', r); } }, function () {
+    /* Sin GitHub, la copia del repositorio que viaja con la página. */
+    if (!kept) get('release.json', function (j) { var r = { version: j.version }; (j.downloads || []).forEach(function (d) { if (/arm32/.test(d.file)) { r.apk = d.url; r.bytes = d.bytes; } if (/arm64/.test(d.file)) r.apk64 = d.url; }); if (r.apk) apply(r); }, function () {});
+  });
+  if (!sky || Date.now() - sky.at > 3e5) get(REPO, function (j) { if (typeof j.stargazers_count === 'number') { starred(j.stargazers_count); save('dashcore-estrellas', { n: j.stargazers_count, at: Date.now() }); } }, function () {});
 
+
+  /* El botón de encendido: avisa que ya está bajando y la radio acelera. */
+  each('.arranque', function (b) { b.addEventListener('click', function () {
+    var t = b.querySelector('[data-dice]'); b.className += ' baja'; t.textContent = 'Bajando'; held = true; setTimeout(function () { held = false; }, 1500);
+    setTimeout(function () { b.className = b.className.replace(/ baja/g, ''); t.textContent = 'Descargar'; }, 5000);
+  }); });
+  var mini = id('flota');
+  function hover() { var on = document.querySelector('.cabina').getBoundingClientRect().bottom < 120 && id('instalar').getBoundingClientRect().top > window.innerHeight - 160; mini.className = 'arranque flota' + (on ? ' ve' : '') + (/ baja/.test(mini.className) ? ' baja' : ''); mini.setAttribute('aria-hidden', on ? 'false' : 'true'); mini.tabIndex = on ? 0 : -1; }
+  window.addEventListener('scroll', hover); hover();
 })();
 
 </script>
