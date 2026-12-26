@@ -1,5 +1,27 @@
 # Novedades de Dashcore Car
 
+## 1.12.7 · 26 de diciembre de 2026
+
+- Dos estilos premium nuevos en la tienda. **Night Highway**: velocímetro de 0 a 200 con tu vehículo debajo, visto desde atrás en una carretera que avanza según tu velocidad, y el mapa en un recuadro arriba a la derecha. **Media Deck**: barra de cinco accesos a tu gusto, un espacio para ver YouTube o abrir la app que elijas, el mapa a la derecha y velocidad, temperatura, voltaje y música abajo. Ya son 25 estilos, y los dos funcionan en horizontal y vertical.
+- El video del espacio de apps se cubre al pasar de 8 km/h; el sonido sigue. Una app distinta de YouTube se abre en ventana si tu radio lo permite; si no, a pantalla completa.
+- Seis acabados nuevos para los tableros: Carbono, Madera, Aluminio, Cuero, Mármol y Navidad.
+- Seis animaciones de arranque nuevas, con sonido: Inicio esencial, Mirador de ámbar, Salón privado, Estudio de ónix, Ciudad bajo la lluvia e Insignia de titanio.
+- La ruta y la flecha del mapa toman el color principal de tu estilo, en el mapa completo, en los tableros y en la tarjeta del próximo giro. Si cambias el color del estilo, cambian también.
+- Special Edition estrena base azul y cuatro accesos grandes abajo: Apps, Bluetooth, Radio y YouTube. Mantén pulsado uno para cambiarlo. Teléfono y Ajustes siguen en el menú de doble toque.
+- 15 vehículos nuevos: Volkswagen Transporter T5, Mitsubishi Pajero 2005, Pajero Sport 2005 y Lancer Evolution 2015, BAIC U5 Plus, Kia Picanto 2012, Volkswagen Polo / Jetta VA3 2020, Volkswagen Jetta 2021, Chevrolet Corsa Sedán 2010, Jeep Wrangler Rubicon 4xe 2024, Toyota RAV4, BMW S1000 RR y tres diseños propios: Dashcore Trail Sport, Dashcore Urbano y Dashcore Hatch Sport. La biblioteca llega a 64, con tres motos.
+- Acabado de la pintura: Brillante, Mate, Metálico o Nacarado, con cualquier color. Está en Mi taller → Pintura y cada vehículo guarda el suyo.
+- Color de los aros: cambia el de los aros originales del vehículo, con siete colores a mano y la paleta completa. Está en Mi taller y en Pintura.
+- Los negros se ven negros: molduras, parrillas, gomas y plásticos de todos los vehículos pierden el tono gris y resaltan el diseño real. La pintura, los cristales y las luces no cambian.
+- Barra de velocidad a tu gusto: Continua, Segmentos, Puntos, Tres colores, Luz, Creciente o Marcador. Se elige al editar el velocímetro o en Apariencia → Velocímetro, y cada estilo guarda la suya.
+- Mantén pulsado cualquier widget 2 segundos y se abre su editor, con color, contorno y forma. En los estilos sin widgets se abre el editor del estilo.
+- Tamaño del vehículo en los ajustes del visor, del 50 al 200 %.
+- Tesla Style en negro: elige Claro, Oscuro o Auto en Apariencia o en el tema del mapa, y cambian juntos el tablero y el mapa.
+- Tu propio vehículo en 3D: en Biblioteca → Añadir mi vehículo elige un archivo .glb. El radio crea las 36 vistas una sola vez y después gira, se refleja y cambia de color, cristales y acabado como los demás. Si viene de lado, lo enderezas con un botón; toca la carrocería para decir cuál es la pintura.
+- CarPlay: DashCore reconoce los adaptadores USB Carlinkit y AutoKit y abre su app. En Ajustes → Android Auto y CarPlay explica qué hace falta con iPhone.
+- Atrás vuelve un paso, y dos toques seguidos llevan al tablero desde cualquier pantalla. En el mapa, el primero cierra la búsqueda.
+- El instalador se queda en 2,5 MB aunque trae 15 vehículos y dos estilos más: las letras y los datos que no se usan ya no viajan en la descarga.
+- Motor de mapa reescrito: se retiraron las partes que quedaban derivadas de LiteDash. Los mapas descargados, las rutas, la búsqueda y tus ajustes siguen igual.
+
 ## 1.12.6 · 25 de diciembre de 2026
 
 - **DashCore ahora se llama Dashcore Car.** Es la misma app: se instala encima y conserva tus ajustes, tu cuenta y tu vehículo.
@@ -21,7 +43,7 @@
 
 ## 1.12.5 · 24 de diciembre de 2026
 
-- Motor de mapa propio, escrito desde cero: mismos diseños, vistas 2D y 3D, colores, búsqueda, mapas descargados y guía. Se conservan los mapas y ajustes que ya tenías.
+- Motor de mapa renovado: mismos diseños, vistas 2D y 3D, colores, búsqueda, mapas descargados y guía. Se conservan los mapas y ajustes que ya tenías. Aún incluía partes derivadas de LiteDash, retiradas en la 1.12.7.
 - El mapa se dibuja por hojas preparadas en segundo plano: las zonas vecinas se unen sin huecos y el horizonte se ve completo en 3D.
 - Las indicaciones ya no se saltan el giro al entrar en una avenida de dos calzadas.
 - La búsqueda entiende abreviaturas como «ave».

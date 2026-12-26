@@ -7,7 +7,8 @@ Las condiciones de [Dashcore Car](LICENSE) se refieren al contenido propio del p
 | Recurso | Atribución y condiciones |
 |---|---|
 | **Datos de OpenStreetMap** | © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright). Base de datos bajo [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). |
-| **Motor de mapa** | Propio de Dashcore Car: dibujo, rutas, búsqueda y guía. El código fuente de las versiones 1.10.0 a 1.12.1 se puede pedir en un [issue](https://github.com/FRITO-SALAMI/DashCore/issues/new). |
+| **Motor de mapa, desde la 1.12.7** | Código de Dashcore Car: dibujo, rutas, búsqueda y guía. |
+| **LiteDash, solo en las versiones 1.10.0 a 1.12.6** | Esas versiones incluían un motor de mapa derivado de [LiteDash](https://github.com/IrvingGuerra/litedash), © Irving Guerra, [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html). Afectaba al dibujo del mapa, las rutas, la búsqueda, la guía y el lector de mapas descargados. En la 1.12.5 se reescribió una parte y en la 1.12.7 se retiró lo que quedaba. |
 | **Mapa en línea** | [OpenFreeMap](https://openfreemap.org/) · © [OpenMapTiles](https://openmaptiles.org/) · © colaboradores de OpenStreetMap. |
 | **Mapsforge 0.25.0** | Solo hasta la versión 1.0.9. Lector de cartografía local. [Proyecto y código de la versión utilizada](https://github.com/mapsforge/mapsforge/tree/0.25.0) · [LGPL v3 y avisos del proyecto](https://github.com/mapsforge/mapsforge/blob/0.25.0/COPYING). Mapas de [download.mapsforge.org](https://download.mapsforge.org/). |
 | **Open-Meteo** | Clima proporcionado por [Open-Meteo](https://open-meteo.com/). Datos de la API bajo [CC BY 4.0](https://open-meteo.com/en/licence). Se utiliza la temperatura exterior y se presenta en la unidad elegida en la app. |
@@ -30,6 +31,26 @@ Las condiciones de [Dashcore Car](LICENSE) se refieren al contenido propio del p
 El saludo latino incluido utiliza grabaciones sintetizadas previamente con **Piper**, a partir del modelo **es_MX-claude-high**. La aplicación reproduce esas grabaciones; no incluye el modelo de síntesis. La licencia declarada para ese modelo y sus recursos es **Apache 2.0**. [Procedencia del modelo](https://huggingface.co/spaces/HirCoir/Piper-TTS-Spanish).
 
 El modelo del **Chevrolet Sail 2014** es propio de Dashcore Car. El de la **Ford Ranger Raptor 2019** es de [TSB3DMODELS](https://sketchfab.com/3d-models/2019-ford-ranger-raptor-civil-cities-skylines-c2d4113e6acd401cb1999f81bb318325), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); Dashcore Car generó las imágenes y cambió colores y materiales.
+
+Vehículos añadidos en la 1.12.7. Dashcore Car generó las imágenes a partir de cada modelo y cambió colores y materiales:
+
+| Vehículo | Modelo 3D |
+|---|---|
+| Kia Picanto · 2012 | [2012 Kia Picanto](https://sketchfab.com/3d-models/2012-kia-picanto-9786de51f22741f38e7bdc5a0e19bc25), de [tonielpro520](https://sketchfab.com/tonielpro520) · [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) |
+| Mitsubishi Lancer Evolution · 2015 | [2015 Mitsubishi Lancer Evolution Final Edition](https://sketchfab.com/3d-models/2015-mitsubishi-lancer-evolution-final-edition-a31a821037c94684bbbd3312cd4d5896), de [Ddiaz Design](https://sketchfab.com/ddiaz-design) · [CC-BY-NC-SA-4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| Volkswagen Polo / Jetta VA3 · 2020 | [2020 Volkswagen Polo / Jetta VA3](https://sketchfab.com/3d-models/2020-volkswagen-polo-jetta-va3-4a6d7f33d25a44cab1574e74b9aed6ad), de [Ddiaz Design](https://sketchfab.com/ddiaz-design) · [CC-BY-NC-SA-4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| Volkswagen Jetta · 2021 | [2021 Volkswagen Jetta](https://sketchfab.com/3d-models/2021-volkswagen-jetta-b8c9fd98fb104e5abb55ca5926259d2f), de [Ddiaz Design](https://sketchfab.com/ddiaz-design) · [CC-BY-NC-SA-4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| Chevrolet Corsa Sedán · 2010 | [Chevrolet Corsa Sedan 2010 FidwixGamer](https://sketchfab.com/3d-models/chevrolet-corsa-sedan-2010-fidwixgamer-f1b5b562ca874643b98dc81645091ceb), de [FidwixGamer](https://sketchfab.com/fidwixgamer) · [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) |
+| Jeep Wrangler Rubicon 4xe · 2024 | [Jeep Wrangler Rubicon 4xe (2024)](https://sketchfab.com/3d-models/jeep-wrangler-rubicon-4xe-2024-adb95fac0f624ba7aae815ae63da571a), de [geyges](https://sketchfab.com/geyges) · [SKETCHFAB Standard](https://sketchfab.com/licenses) |
+| Toyota RAV4 | [Toyota RAV4](https://sketchfab.com/3d-models/toyota-rav4-04607746711b432abaac8b742b18804c), de [Nieve5677](https://sketchfab.com/niev) · [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) |
+| BMW S1000 RR | [BMW S1000 RR](https://sketchfab.com/3d-models/bmw-s1000-rr-1873aed292d6465694119bd81860a0c2), de [VTX](https://sketchfab.com/VTX_car) · [CC-BY-NC-SA-4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| Dashcore Trail Sport | Diseño propio de Dashcore Car |
+| Mitsubishi Pajero Sport · 2005 | [2005 Mitsubishi Pajero Sport](https://sketchfab.com/3d-models/2005-mitsubishi-pajero-sport-85bed21c6b4a48da88a216d4e6d28790), de [OUTPISTON](https://sketchfab.com/outpiston) · [CC-BY-NC-SA-4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| Mitsubishi Pajero · 2005 | [Mitsubishi Pajero Mk3 Wagon 5door 2005](https://sketchfab.com/3d-models/mitsubishi-pajero-mk3-wagon-5door-2005-4276159bda2f4c48a0bed3678f71fc75), de [Nieve5677](https://sketchfab.com/iori308408) · [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) |
+| BAIC U5 Plus | [BAIC U5 Plus](https://sketchfab.com/3d-models/baic-u5-plus-3ab90f8052034266a70f410144f6e1ac), de [teenlin3](https://sketchfab.com/teenlin3) · [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) |
+| Volkswagen Transporter T5 | Autoría por confirmar. Si el modelo es tuyo, [escríbenos](https://github.com/FRITO-SALAMI/DashCore/issues/new/choose) y añadimos tu crédito. |
+| Dashcore Urbano | Diseño propio de Dashcore Car |
+| Dashcore Hatch Sport | Diseño propio de Dashcore Car |
 
 Vehículos añadidos o corregidos en la 1.12.6. Dashcore Car generó las imágenes a partir de cada modelo y cambió colores y materiales:
 

@@ -1,9 +1,9 @@
 <div align="center">
   <a href="https://dashapk.vercel.app/"><img src="assets/portada.webp" alt="Dashcore Car, el tablero que tu radio no traía: velocidad, mapas, música y tu propio carro en la pantalla de tu radio Android" width="100%"></a>
   <br><br>
-  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.6/DashCore-1.12.6-arm32.apk"><img src="https://img.shields.io/badge/DESCARGAR_PARA_MI_RADIO-32_BITS-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar Dashcore Car para radios Android, 32 bits" height="42"></a>
+  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm32.apk"><img src="https://img.shields.io/badge/DESCARGAR_PARA_MI_RADIO-32_BITS-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar Dashcore Car para radios Android, 32 bits" height="42"></a>
   &nbsp;
-  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.6/DashCore-1.12.6-arm64.apk"><img src="https://img.shields.io/badge/64_BITS-142c3b?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar Dashcore Car de 64 bits, solo si la de 32 no se instala" height="42"></a>
+  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm64.apk"><img src="https://img.shields.io/badge/64_BITS-142c3b?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar Dashcore Car de 64 bits, solo si la de 32 no se instala" height="42"></a>
   &nbsp;
   <a href="https://dashapk.vercel.app/"><img src="https://img.shields.io/badge/P%C3%81GINA_OFICIAL-142c3b?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="Página oficial de Dashcore Car" height="42"></a>
   <br><br>
@@ -17,14 +17,14 @@
 
 **Dashcore Car** convierte la pantalla Android de tu carro en un tablero de verdad: velocidad, música, mapas sin conexión, datos del motor y tu propio vehículo en 3D. Se instala como cualquier app, pesa unos 2 MB y está hecha para radios con 1 GB de RAM o menos. Si no te gusta, la quitas y tu radio queda como estaba.
 
-**Contenido:** [Lo que hace](#lo-que-hace) · [Estilos](#23-estilos-para-tu-pantalla) · [Vehículos](#tu-vehículo) · [DashLink](#dashlink-tu-teléfono-en-la-radio) · [Instalación](#instalación) · [Compatibilidad](#compatibilidad) · [Preguntas](#preguntas-frecuentes) · [Apoya](#apoya-el-proyecto)
+**Contenido:** [Lo que hace](#lo-que-hace) · [Estilos](#25-estilos-para-tu-pantalla) · [Vehículos](#tu-vehículo) · [DashLink](#dashlink-tu-teléfono-en-la-radio) · [Instalación](#instalación) · [Compatibilidad](#compatibilidad) · [Preguntas](#preguntas-frecuentes) · [Apoya](#apoya-el-proyecto)
 
 ## Lo que hace
 
 <table>
 <tr>
-<td width="50%"><img src="assets/guia/mapa.webp" alt="Navegación de Dashcore Car: próximo giro, kilómetros que faltan y hora de llegada. Datos de OpenStreetMap."></td>
-<td width="50%"><img src="assets/guia/velocidad.webp" alt="Special Edition con el cuadro de velocidad de estilo racing."></td>
+<td width="50%"><img src="assets/guia/mapa.webp" alt="Navegación de Dashcore Car: ruta y flecha con el color del estilo, próximo giro y hora de llegada. Datos de OpenStreetMap."></td>
+<td width="50%"><img src="assets/guia/velocidad.webp" alt="Special Edition en azul, con el cuadro de velocidad racing y cuatro accesos."></td>
 </tr>
 <tr>
 <td width="50%"><img src="assets/guia/radio.webp" alt="Radio por Internet con emisoras de ejemplo ordenadas por cercanía."></td>
@@ -64,10 +64,10 @@
 
 ### Un mapa hecho para radios modestos
 
-El motor de mapa es de Dashcore Car, escrito desde cero para los radios Android chinos con poca memoria.
+El motor de mapa es de Dashcore Car, hecho para los radios Android chinos con poca memoria.
 
 - **Ligero:** el mapa se prepara en segundo plano y los datos se leen del disco según hacen falta, sin cargarlos enteros en memoria.
-- **2D y 3D**, con el mismo diseño en la pantalla completa y en los tableros. Tu carro va dentro del mapa.
+- **2D y 3D**, con el mismo diseño en la pantalla completa y en los tableros. Tu carro va dentro del mapa, y la ruta y la flecha llevan el color de tu estilo.
 - **Sin conexión de punta a punta:** búsqueda, rutas entre provincias, giros, rotondas, carriles, radares, pare, reductores y peajes, según los datos de cada zona.
 - **Probado con 240 trayectos por República Dominicana:** traza ruta en 218. En los otros 22, el origen o el destino está en el mar o a más de 2 km de una calle.
 - **Al actualizar no pierdes nada:** se conservan tus mapas descargados, tus lugares y tus ajustes.
@@ -84,13 +84,13 @@ También puedes leer las [soluciones por temas](SOLUCIONES.md) aquí.
 
 <br clear="all">
 
-## 23 estilos para tu pantalla
+## 25 estilos para tu pantalla
 
-Quince son gratuitos y ocho, Premium. Siete están pensados para radios y cuatro para motos, con widgets que puedes mover, quitar y agregar. Todos funcionan en horizontal y en vertical.
+Quince son gratuitos y diez, Premium. Nueve están pensados para radios y cuatro para motos, con widgets que puedes mover, quitar y agregar. Todos funcionan en horizontal y en vertical.
 
 <table>
 <tr>
-<td width="33%" align="center"><img src="assets/estilos/special_edition.webp" alt="Special Edition"><br><b>Special Edition</b> · gratis<br><sub>Cristal negro y velocidad racing</sub></td>
+<td width="33%" align="center"><img src="assets/estilos/special_edition.webp" alt="Special Edition"><br><b>Special Edition</b> · gratis<br><sub>Cristal negro, luz azul y velocidad racing</sub></td>
 <td width="33%" align="center"><img src="assets/estilos/home.webp" alt="Dashcore Car"><br><b>DashCore</b> · gratis<br><sub>Vehículo, música y mapa</sub></td>
 <td width="33%" align="center"><img src="assets/estilos/tesla.webp" alt="Tesla Style"><br><b>Tesla Style</b> · gratis<br><sub>Mapa amplio y panel claro</sub></td>
 </tr>
@@ -110,6 +110,17 @@ Quince son gratuitos y ocho, Premium. Siete están pensados para radios y cuatro
 <td width="33%" align="center"><img src="assets/estilos/ev.webp" alt="EV-Modern"><br><b>EV-Modern</b> · Premium<br><sub>Instrumentos de eléctrico</sub></td>
 </tr>
 </table>
+
+### Nuevos en Premium
+
+<table>
+<tr>
+<td width="50%" align="center"><img src="assets/estilos/night_highway.webp" alt="Night Highway: velocímetro de 0 a 200, tu vehículo visto desde atrás en la carretera, mapa, temperatura, voltaje y música"><br><b>Night Highway</b> · Premium<br><sub>Tu vehículo avanza por la carretera según tu velocidad</sub></td>
+<td width="50%" align="center"><img src="assets/estilos/media_deck.webp" alt="Media Deck: cinco accesos a la izquierda, espacio para YouTube u otra app, mapa y datos del carro"><br><b>Media Deck</b> · Premium<br><sub>Accesos, YouTube o tu app, mapa y datos en una pantalla</sub></td>
+</tr>
+</table>
+
+El video se cubre al pasar de 8 km/h y el sonido sigue.
 
 ### Para tu moto
 
@@ -136,7 +147,7 @@ En **Ajustes → Pantalla y diseño** eliges **Horizontal**, **Vertical** o **Co
 
 | Grupo | Estilos |
 |---|---|
-| **Para radios** | DashCore · Sporty · Tesla Style · SplitLyrics · Glass Glup · Halo · GLE (Premium) |
+| **Para radios** | DashCore · Sporty · Tesla Style · SplitLyrics · Glass Glup · Halo · GLE, Night Highway y Media Deck (Premium) |
 | **Para motos** | Moto Horizonte · Moto Anillo · Moto Ruta · Moto Pista |
 | **Gratuitos** | Cyan Cockpit · Special Edition · Night Drive · Glow Red · Retro LCD |
 | **Premium** | EV-Modern · Road Atlas · Orbit World · Neon World · Dash Smash · DashCore Link · Dashcore Car Pro |
@@ -145,15 +156,15 @@ En **Ajustes → Pantalla y diseño** eliges **Horizontal**, **Vertical** o **Co
 
 ## Tu vehículo
 
-<p align="center"><img src="assets/vehiculos.webp" alt="Los 49 vehículos de la biblioteca, todos en 3D: Toyota, Hyundai, Kia, Honda, Nissan, Ford, Chevrolet, Chrysler, Mazda, Hummer, Suzuki, Daihatsu, Dodge, Peugeot, Renault y la Yamaha YZF-R7." width="100%"></p>
+<p align="center"><img src="assets/vehiculos.webp" alt="Los 64 vehículos de la biblioteca, todos en 3D: Toyota, Hyundai, Kia, Honda, Nissan, Ford, Chevrolet, Volkswagen, Mitsubishi, Jeep, BAIC, Chrysler, Mazda, Hummer, Suzuki, Daihatsu, Dodge, Peugeot, Renault, y las motos BMW S1000 RR, Yamaha YZF-R7 y Dashcore Trail Sport." width="100%"></p>
 
-**49 vehículos**, 48 carros y la primera moto, que giran 360° con el dedo, con tu color de pintura, tus cristales y tus aros. Eliges el modelo y después el año, y descargas solo el tuyo. El piso se refleja a tu gusto: Estudio, Oscuro, Espejo o Líquido. Si no está en la biblioteca, regístralo con tus fotos y tu logo.
+**64 vehículos**, 61 carros y 3 motos, que giran 360° con el dedo, con tu color de pintura (brillante, mate, metálico o nacarado), tus cristales y tus aros. Eliges el modelo y después el año, y descargas solo el tuyo. El piso se refleja a tu gusto: Estudio, Oscuro, Espejo o Líquido. Si no está en la biblioteca, regístralo con tus fotos y tu logo.
 
 ## DashLink: tu teléfono en la radio
 
 Lleva la pantalla de tu teléfono Android a la radio **por Wi-Fi local, sin cables y cifrada de extremo a extremo**.
 
-1. Instala **[DashLink](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.6/DashLink-1.1.0.apk)** en el teléfono (Android 7 o posterior).
+1. Instala **[DashLink](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashLink-1.1.0.apk)** en el teléfono (Android 7 o posterior).
 2. Conecta la radio al punto Wi-Fi del teléfono.
 3. Abre DashCore Link en la radio y escribe el código de seis dígitos.
 
@@ -163,8 +174,8 @@ Mientras conduces, úsalo solo para mapas, música y llamadas.
 
 | | Para quién | Descarga |
 |---|---|---|
-| ⭐ **32 bits** | Casi todos los radios Android chinos, aunque el anuncio diga 64 | [DashCore-1.12.6-arm32.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.6/DashCore-1.12.6-arm32.apk) |
-| **64 bits** | Solo si la anterior dice «no compatible» | [DashCore-1.12.6-arm64.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.6/DashCore-1.12.6-arm64.apk) |
+| ⭐ **32 bits** | Casi todos los radios Android chinos, aunque el anuncio diga 64 | [DashCore-1.12.7-arm32.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm32.apk) |
+| **64 bits** | Solo si la anterior dice «no compatible» | [DashCore-1.12.7-arm64.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm64.apk) |
 
 1. **Descarga la APK** en la radio, o en el teléfono y pásala en una memoria USB.
 2. **Ábrela en la radio** y permite instalar desde ese origen.
@@ -219,7 +230,7 @@ No. Con el GPS ya tienes velocidad, mapa y rutas. El OBD2 añade los datos del m
 </details>
 <details><summary><b>¿Cuesta algo?</b></summary>
 
-La app es gratuita, con 15 de sus 23 estilos. Los otros ocho son Premium.
+La app es gratuita, con 15 de sus 25 estilos. Los otros diez son Premium.
 
 </details>
 

@@ -85,6 +85,32 @@ Toca un **+** para elegir qué abre: una función de Dashcore Car o cualquier ap
 
 En **Ajustes → Sistema y soporte → Modo ligero**. En **Automático**, el fondo de estrellas queda quieto y los adornos descansan cuando hay muchos datos en pantalla. Las cifras, el mapa y tu vehículo no cambian.
 
+## Volver al tablero
+
+**Atrás** vuelve un paso. Dos toques seguidos te llevan al tablero desde cualquier pantalla.
+
+## Acabado de la pintura
+
+En **Mi taller → Pintura → Acabado** eliges **Brillante**, **Mate**, **Metálico** o **Nacarado**. Funciona con cualquier color, y cada vehículo guarda el suyo.
+
+En **Color de los aros** pintas los aros originales. **Original** los deja como vienen.
+
+## Tu vehículo en 3D
+
+En **Biblioteca → Añadir mi vehículo** eliges un archivo **.glb** guardado en el radio o en una memoria USB. La primera vez crea las vistas; después gira y cambia de color como los demás. Si viene de lado, usa el botón de girar. También puedes añadirlo con fotos.
+
+## Media Deck: YouTube y tus apps
+
+Toca el espacio central para abrir YouTube ahí mismo, o el engranaje para elegir otra app. Las demás apps se abren en ventana si tu radio lo permite; si no, a pantalla completa. El video se cubre al pasar de 8 km/h. Mantén pulsado un acceso de la barra para cambiarlo.
+
+## CarPlay
+
+Dashcore Car reconoce los adaptadores USB Carlinkit y AutoKit y abre su app. Sin adaptador, un iPhone no puede mostrar CarPlay en un radio Android.
+
+## Color de la ruta
+
+La ruta y la flecha del mapa usan el color principal de tu estilo. Si cambias ese color en los ajustes del estilo, el mapa lo sigue.
+
 ## Avisos
 
 En **Ajustes → Avisos** decides cuándo avisa: velocidad (120 km/h) y temperatura del motor (94 °C, con OBD2). Cada uno tiene su interruptor y un botón para probarlo.
