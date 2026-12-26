@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dashcore Car, el tablero para tu radio Android</title>
 <meta name="description" content="Convierte tu radio Android en un tablero: mapas con motor propio, 64 vehículos en 3D, YouTube, radio por Internet, Android Auto, CarPlay con adaptador, motos y modo vertical.">
-<meta name="theme-color" content="#00643f">
+<meta name="theme-color" content="#14181b">
 <meta property="og:title" content="Dashcore Car, el tablero para tu radio Android">
 <meta property="og:description" content="Mapas con motor propio, 64 vehículos en 3D, YouTube y radio por Internet. Pesa 2,5 MB.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://dashapk.vercel.app/">
 <meta property="og:image" content="https://dashapk.vercel.app/assets/compartir.png">
 <link rel="icon" href="assets/icon.png">
-<link rel="preload" href="assets/overpass-900.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/overpass-800i.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Overpass;font-weight:400;font-display:swap;src:url(assets/overpass-400.woff2) format("woff2")}
 @font-face{font-family:Overpass;font-weight:600;font-display:swap;src:url(assets/overpass-600.woff2) format("woff2")}
 @font-face{font-family:Overpass;font-weight:800;font-display:swap;src:url(assets/overpass-800.woff2) format("woff2")}
-@font-face{font-family:Overpass;font-weight:900;font-display:swap;src:url(assets/overpass-900.woff2) format("woff2")}
+@font-face{font-family:Overpass;font-weight:800;font-style:italic;font-display:swap;src:url(assets/overpass-800i.woff2) format("woff2")}
 :root{
-  --senal:#00643f;     /* verde de letrero de autopista */
+  --noche:#16191c;     /* grafito de la cabina */
   --raya:#ffc31f;      /* amarillo de la raya del asfalto */
   --asfalto:#3a3d40;
   --acera:#dde2df;     /* concreto */
@@ -37,76 +37,51 @@ a{color:inherit}
 .caja{width:92%;max-width:1240px;margin:0 auto}
 
 /* Cabina: parabrisas arriba, tablero abajo */
-.cabina{position:relative;overflow:hidden;background:#1b1d1f}
-.parabrisas{position:relative;height:560px;overflow:hidden;background:#a9d8ec}
+.cabina{position:relative;overflow:hidden;background:var(--noche);color:#fff}
+.parabrisas{position:relative;height:640px;overflow:hidden;background:#20272c}
 #via{position:absolute;left:0;top:0;width:100%;height:100%}
-.portico{position:relative;z-index:1;width:92%;max-width:900px;margin:0 auto;padding-top:34px}
-.portico::before,.portico::after{content:"";position:absolute;top:0;width:12px;height:40px;background:#8b9599;left:16%}
-.portico::after{left:auto;right:16%}
-.letrero{position:relative;padding:24px 38px 22px;border-radius:20px;background:var(--senal);color:#fff;border:5px solid #fff;box-shadow:0 0 0 5px var(--senal)}
-.marca{display:flex;align-items:center;font-weight:800;font-size:22px;line-height:1;text-decoration:none}
-.marca img{width:34px;height:34px;margin-right:11px;border-radius:8px}
-.tope{display:flex;justify-content:space-between;align-items:center}
-.tope nav a{margin-left:24px;font-weight:600;text-decoration:none}
-.tope nav a:hover{text-decoration:underline;text-underline-offset:5px}
-h1{margin-top:20px;font-weight:900;font-size:63px;line-height:.98;letter-spacing:-.028em;white-space:nowrap}
-.lema{margin-top:10px;max-width:38em;font-size:19px;line-height:1.4}
-.bajar{display:flex;flex-wrap:wrap;align-items:center;margin-top:20px}
-/* Botón de encendido */
-.arranque{position:relative;display:block;flex:none;width:196px;height:196px;border-radius:50%;color:#fff;text-align:center;text-decoration:none;background:#0d0f10;box-shadow:0 0 0 5px #dfe5e6,0 0 0 8px #7f898c,0 14px 26px rgba(0,0,0,.42);-webkit-tap-highlight-color:transparent}
-.aro{position:absolute;left:0;top:0;width:100%;height:100%;transform:rotate(-90deg)}
-.aro circle{fill:none;stroke:#4a3a08;stroke-width:9}
-.aro .luz{stroke:var(--raya);stroke-linecap:round;stroke-dasharray:150 378;animation:vuelta 2.600s linear infinite;filter:drop-shadow(0 0 7px rgba(255,195,31,.95))}
-.cara{position:absolute;left:14.500%;top:14.500%;width:71%;height:71%;border-radius:50%;background:#d11f2a;background:radial-gradient(circle at 50% 22%,#ff5a55 0,#d9222c 46%,#a3121c 100%);box-shadow:inset 0 3px 3px rgba(255,255,255,.45),inset 0 -8px 14px rgba(0,0,0,.32),0 0 0 4px #000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .12s,box-shadow .12s}
-.cara svg{width:32px;height:32px;margin-bottom:3px;fill:none;stroke:#fff;stroke-width:3.200;stroke-linecap:round;stroke-linejoin:round}
-.cara b{font-weight:900;font-size:23px;line-height:1.050;letter-spacing:-.010em}
-.cara i{font-style:normal;font-weight:600;font-size:15px;line-height:1.200}
-.arranque:hover .luz,.arranque:focus-visible .luz{stroke-dasharray:528 0}
-.arranque:hover .cara{background:radial-gradient(circle at 50% 22%,#ff7a70 0,#ea2b34 46%,#b5141f 100%)}
-.arranque:active .cara{transform:scale(.945);box-shadow:inset 0 5px 14px rgba(0,0,0,.5),0 0 0 4px #000}
-.arranque.baja .luz{animation:llena 2.800s ease-in-out both}
-@keyframes vuelta{to{stroke-dashoffset:-528}}
-@keyframes llena{from{stroke-dasharray:0 528}to{stroke-dasharray:528 0}}
-.letrero .bajar{margin-top:14px;min-height:70px;padding-right:250px}
-.letrero .arranque{position:absolute;right:40px;bottom:-52px}
-.letrero .lema{padding-right:235px;max-width:none}
-.flota{position:fixed;right:22px;bottom:22px;z-index:9;transform:scale(.52) translateY(300px);transform-origin:100% 100%;transition:transform .35s cubic-bezier(.3,1.300,.5,1)}
-.flota.ve{transform:scale(.52)}
-.flota .cara b{font-size:26px}
-.estrellas{display:flex;align-items:center;margin-left:24px;padding:7px 13px 5px;border-radius:9px;background:#0b4ea2;color:#fff;font-weight:600;font-size:16px;line-height:1;text-decoration:none;box-shadow:inset 0 0 0 2px #fff}
-.estrellas svg{width:19px;height:19px;margin:-3px 7px 0 0;fill:var(--raya)}
-.estrellas b{font-weight:900;font-size:18px}.estrellas span,.estrellas em{display:none}
-.estrellas:hover{background:#1263c8}
-@media(min-width:1240px){
-  .estrellas{position:absolute;left:100%;top:118px;width:166px;margin-left:30px;padding:16px 10px 14px;display:block;border-radius:14px;text-align:center;box-shadow:inset 0 0 0 4px #0b4ea2,inset 0 0 0 7px #fff}
-  .estrellas:hover{box-shadow:inset 0 0 0 4px #1263c8,inset 0 0 0 7px #fff}
-  .estrellas::after{content:"";position:absolute;left:50%;top:100%;width:10px;height:190px;margin-left:-5px;background:#8b9599}
-  .estrellas svg{display:inline-block;vertical-align:middle;width:38px;height:38px;margin:-8px 7px 0 0}.estrellas b{display:inline-block;vertical-align:middle;font-size:44px;line-height:1}
-  .estrellas span{display:block;margin-top:4px;font-size:15px;line-height:1.150}.estrellas em{display:block;margin:10px 8px 0;padding:7px 0 4px;border-radius:7px;background:#fff;color:#0b4ea2;font-style:normal;font-weight:800;font-size:15px}
-  .estrellas:hover em{background:var(--raya);color:#1c1700}
-}
-.novedades{width:100%;margin-top:44px;border-bottom:3px solid #b4beb8}
-.novedades summary{font-size:26px}
-.novedades ul{padding:0 0 6px 22px;-webkit-columns:2;columns:2;-webkit-column-gap:44px;column-gap:44px}
-.novedades li{margin-bottom:11px;line-height:1.420;-webkit-column-break-inside:avoid;break-inside:avoid}
-.bajar p{font-size:16px;line-height:1.4}
+.cabecera{position:relative;display:flex;align-items:center;padding-top:26px}
+.marca{display:flex;align-items:center;margin-right:auto;font-weight:800;font-size:21px;line-height:1;text-decoration:none}
+.marca img{width:32px;height:32px;margin-right:11px;border-radius:8px}
+.cabecera nav a{margin-left:30px;font-size:17px;color:#dfe4e6;text-decoration:none}
+.cabecera nav a:hover{color:#fff}
+.estrellas{display:flex;align-items:center;margin-left:34px;padding:6px 0;font-weight:600;font-size:17px;line-height:1;text-decoration:none}
+.estrellas svg{width:18px;height:18px;margin:-4px 7px 0 0;fill:none;stroke:#fff;stroke-width:1.700;stroke-linejoin:round;transition:fill .2s,stroke .2s}
+.estrellas:hover svg{fill:var(--raya);stroke:var(--raya)}
+.saludo{position:relative;width:92%;max-width:900px;margin:0 auto;padding-top:50px;text-align:center}
+h1{font-style:italic;font-weight:800;font-size:74px;line-height:1;letter-spacing:-.030em;white-space:nowrap}
+.lema{text-wrap:balance;max-width:33em;margin:16px auto 0;font-size:20px;line-height:1.450;color:#e3e7e8}
+.bajar{margin-top:28px}
+.bajar p{margin-top:16px;font-size:16px;line-height:1.450;color:#eef1f1;text-shadow:0 1px 8px rgba(18,22,25,.7);text-wrap:balance}
+/* Descarga: cápsula clara con un aro que se completa */
+.descarga{display:inline-flex;align-items:center;height:64px;padding:0 28px 0 9px;border-radius:32px;background:#f5f6f5;color:var(--noche);text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.28);transition:background .2s}
+.descarga:hover{background:#fff}
+.aro{flex:none;width:46px;height:46px;margin-right:15px}
+.aro circle{fill:none;stroke:#ccd2d3;stroke-width:2.200}
+.aro .luz{stroke:var(--noche);stroke-dasharray:32 100;transition:stroke-dasharray .7s cubic-bezier(.4,0,.1,1);transform:rotate(-90deg);transform-origin:50% 50%}
+.aro path{fill:none;stroke:var(--noche);stroke-width:2.400;stroke-linecap:round;stroke-linejoin:round}
+.descarga:hover .luz,.descarga:focus-visible .luz{stroke-dasharray:126 0}
+.descarga b{padding-top:4px;font-weight:800;font-size:20px;line-height:1}
+.descarga i{margin-left:17px;padding:5px 0 1px 17px;border-left:1px solid #c3cacb;font-style:normal;font-size:16px;line-height:1.100;color:#4d585d}
+.descarga.baja .luz{animation:llena 3s ease-in-out both}
+@keyframes llena{from{stroke-dasharray:0 126}to{stroke-dasharray:126 0}}
 
 .tablero{position:relative;z-index:2;margin-top:-54px;padding:0 0 46px}
-.tablero::before{content:"";position:absolute;left:-6%;right:-6%;top:0;bottom:0;background:#1b1d1f;border-radius:50% 50% 0 0/70px 70px 0 0}
+.tablero::before{content:"";position:absolute;left:-6%;right:-6%;top:0;bottom:0;background:var(--noche);border-radius:50% 50% 0 0/70px 70px 0 0}
 .consola{position:relative;display:flex;justify-content:center;align-items:flex-end;padding-top:30px}
-.radio{position:relative;width:100%;max-width:760px;padding:15px;border-radius:22px;background:#0a0b0c;box-shadow:inset 0 0 0 2px #43484b}
-.radio canvas,.radio img{width:100%;border-radius:8px}
-.mandos{width:190px;margin-left:34px;color:#e9eeeb}
-.mandos p{font-size:16px;line-height:1.35;color:#c1c9c5}
-.pedal{display:block;width:100%;height:186px;margin-bottom:18px;padding:0 0 18px;border:0;border-radius:18px 18px 30px 30px;background:#b7bec0;color:#16191a;font-weight:800;font-size:21px;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;
-  background-image:repeating-linear-gradient(180deg,rgba(0,0,0,.34) 0,rgba(0,0,0,.34) 7px,transparent 7px,transparent 19px);background-size:70% 116px;background-position:50% 20px;background-repeat:no-repeat;box-shadow:0 12px 0 #6d7577;transition:transform .12s,box-shadow .12s;display:flex;align-items:flex-end;justify-content:center}
-.pedal.pisado{transform:translateY(9px);box-shadow:0 3px 0 #6d7577}
-.colores{display:flex;margin-top:10px}
-.colores button{width:34px;height:34px;margin-right:9px;padding:0;border:3px solid #1b1d1f;border-radius:50%;cursor:pointer;box-shadow:0 0 0 1px #7e888b}
-.colores button[aria-pressed=true]{box-shadow:0 0 0 3px #fff}
+.radio{position:relative;width:100%;max-width:760px;padding:13px;border-radius:20px;background:#08090a;box-shadow:inset 0 0 0 1px #3b4144}
+.radio canvas{width:100%;border-radius:9px}
+.mandos{width:176px;margin-left:34px}
+.mandos p{font-size:16px;line-height:1.400;color:#aeb7ba}
+.pedal{display:flex;align-items:flex-end;justify-content:center;width:100%;height:172px;margin-bottom:18px;padding:0 0 15px;border:0;border-radius:14px 14px 24px 24px;color:#fff;font-weight:600;font-size:18px;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,.20) 0,rgba(255,255,255,.20) 2px,transparent 2px,transparent 16px) 50% 24px/62% 98px no-repeat,linear-gradient(180deg,#353b3f,#25292c);box-shadow:inset 0 0 0 1px #4b5357,0 9px 0 #0d0f10;transition:transform .12s,box-shadow .12s}
+.pedal.pisado{transform:translateY(7px);box-shadow:inset 0 0 0 1px #6b7579,0 2px 0 #0d0f10}
+.colores{display:flex;margin-top:12px}
+.colores button{width:30px;height:30px;margin-right:12px;padding:0;border:3px solid var(--noche);border-radius:50%;cursor:pointer}
+.colores button[aria-pressed=true]{box-shadow:0 0 0 2px #fff}
 
 /* En la pantalla */
-h2{font-weight:900;font-size:56px;font-size:clamp(36px,4.8vw,64px);line-height:1;letter-spacing:-.022em}
+h2{font-style:italic;font-weight:800;font-size:56px;font-size:clamp(36px,4.8vw,64px);line-height:1;letter-spacing:-.022em}
 .pantalla{padding:96px 0 104px}
 .duo{display:flex;align-items:center;margin-top:44px}
 .lista{flex:0 0 40%;padding-right:48px;list-style:none}
@@ -133,7 +108,7 @@ h2{font-weight:900;font-size:56px;font-size:clamp(36px,4.8vw,64px);line-height:1
 .giro:active{cursor:grabbing}
 .giro canvas{width:100%}
 .datos{padding-left:44px}
-.datos h3{font-weight:900;font-size:44px;font-size:clamp(28px,3.6vw,48px);line-height:1.02;letter-spacing:-.02em}
+.datos h3{font-style:italic;font-weight:800;font-size:44px;font-size:clamp(28px,3.6vw,48px);line-height:1.02;letter-spacing:-.02em}
 .datos p{margin-top:8px;color:#cfd6d3}
 .parqueo .colores{margin-top:20px}
 .parqueo .colores button{width:44px;height:44px;margin-right:12px;border-color:var(--asfalto)}
@@ -141,25 +116,28 @@ h2{font-weight:900;font-size:56px;font-size:clamp(36px,4.8vw,64px);line-height:1
 .lote{margin-top:22px;overflow-x:auto;-webkit-overflow-scrolling:touch}
 #lote{width:100%;min-width:980px;max-width:none;cursor:pointer}
 
-/* Instalar: el último letrero */
-.salida{padding:84px 0 60px}
-.grande{padding:54px 58px 50px;border-radius:30px;background:var(--senal);color:#fff;border:7px solid #fff;box-shadow:0 0 0 7px var(--senal)}
-.cuerpo{display:flex;margin-top:34px}
+/* Instalar */
+.salida{padding:0 0 60px}
+.grande{padding:88px 0 84px;background:var(--noche);color:#fff}
+.cuerpo{display:flex;align-items:flex-start;margin-top:36px}
 .pasos{flex:1;padding-right:56px;list-style:none;counter-reset:p}
-.pasos li{position:relative;counter-increment:p;padding:0 0 28px 66px;font-size:20px;line-height:1.4}
-.pasos li::before{content:counter(p);position:absolute;left:0;top:-3px;width:44px;height:44px;border-radius:8px;background:#fff;color:var(--senal);font-weight:900;font-size:27px;line-height:49px;text-align:center}
+.pasos li{position:relative;counter-increment:p;padding:0 0 20px 46px;font-size:20px;line-height:1.450}
+.pasos li::before{content:counter(p);position:absolute;left:0;top:0;font-style:italic;font-weight:800;font-size:25px;line-height:1.200;color:var(--raya)}
 .pasos b{font-weight:800}
-.movil{flex:0 0 172px}
-.movil img{width:172px;height:172px;border-radius:12px}
-.movil p{margin-top:12px;font-size:16px;line-height:1.35}
-.grande .bajar{margin-top:26px}.grande .arranque{margin:8px 34px 8px 8px}.grande .bajar p{font-size:18px;line-height:1.5}
+.movil{flex:0 0 164px}
+.movil img{width:164px;height:164px;border-radius:10px}
+.movil p{margin-top:12px;font-size:16px;line-height:1.400;color:#c9d0d2}
+.novedades{width:100%;margin-top:44px;border-bottom:1px solid #aab4ae}
+.novedades summary{font-size:24px}
+.novedades ul{padding:0 0 6px 22px;-webkit-columns:2;columns:2;-webkit-column-gap:44px;column-gap:44px}
+.novedades li{margin-bottom:11px;line-height:1.420;-webkit-column-break-inside:avoid;break-inside:avoid}
 
 .dudas{display:flex;flex-wrap:wrap;justify-content:space-between;margin-top:64px}
 .dudas h2{width:100%;margin-bottom:22px;font-size:40px}
-details{width:48%;margin-bottom:12px;border-top:3px solid #b4beb8}
+details{width:48%;margin-bottom:12px;border-top:1px solid #aab4ae}
 summary{padding:16px 0 12px;font-weight:800;font-size:20px;line-height:1.25;cursor:pointer}
 details p{padding:0 0 14px}
-.pie{padding:32px 0 46px;border-top:3px solid #b4beb8;font-size:16px}
+.pie{padding:32px 0 46px;border-top:1px solid #aab4ae;font-size:16px}
 .fila{display:flex;flex-wrap:wrap;align-items:center;margin:0 -12px 14px}
 .fila a,.fila button,.fila span{margin:6px 12px}
 .fila button{padding:0;border:0;background:none;text-decoration:underline;cursor:pointer}
@@ -168,10 +146,10 @@ details p{padding:0 0 14px}
 
 @media(max-width:1240px){.equipo{transform:scale(.78)}.equipo.parado{transform:rotate(-90deg) scale(.66)}.lista{padding-right:30px}}
 @media(max-width:1000px){
-  h1{font-size:44px;font-size:6.1vw}
+  h1{font-size:52px;font-size:7.2vw}
   .consola{display:block}.duo{flex-direction:column;align-items:stretch;margin-top:26px}.radio{margin:0 auto}
   .mandos{display:flex;align-items:center;width:100%;max-width:800px;margin:20px auto 0}
-  .pedal{flex:0 0 128px;height:128px;margin:0 24px 10px 0;background-size:70% 64px}
+  .pedal{flex:0 0 120px;height:120px;margin:0 24px 10px 0;background-size:62% 50px,100% 100%}
   .lista{display:flex;flex-wrap:wrap;padding:0;position:relative;padding-bottom:118px}
   .lista li,.lista li.activo{border:0;padding:0;margin:0 10px 10px 0}
   .lista button{padding:10px 16px 7px;border-radius:9px;background:#cbd3ce;font-size:18px}
@@ -180,18 +158,16 @@ details p{padding:0 0 14px}
   .visor{flex:none;order:-1;height:470px;margin-bottom:18px}.equipo{transform:scale(1)}.equipo.parado{transform:rotate(-90deg) scale(.66)}
 }
 @media(max-width:760px){
-  .tope nav{display:none}.portico{padding-top:26px}.portico::before,.portico::after{height:30px}
-  .letrero{padding:20px 20px 18px;border-width:4px;box-shadow:0 0 0 4px var(--senal);border-radius:16px}
+  .cabecera nav{display:none}.cabecera{padding-top:20px}.saludo{padding-top:44px}
+  h1{font-size:44px;font-size:clamp(38px,12.6vw,64px);white-space:normal}.lema{font-size:18px}
   h2{font-size:36px;font-size:clamp(28px,9.4vw,44px)}
-  h1{margin-top:14px;font-size:44px;font-size:clamp(34px,11.4vw,58px);white-space:normal}.letrero .lema{padding:0;font-size:18px}.letrero .bajar{display:block;padding:0;margin-top:22px;text-align:center}.letrero .arranque{position:relative;right:auto;bottom:auto;margin:8px auto 20px;width:176px;height:176px}.grande .bajar{display:block;text-align:center}.grande .arranque{margin:8px auto 22px}.novedades ul{-webkit-columns:1;columns:1}.flota{right:12px;bottom:12px;transform:scale(.44) translateY(300px)}.flota.ve{transform:scale(.44)}
-  .parabrisas{height:760px}.radio{padding:9px;border-radius:14px}.tablero{padding-bottom:34px}
+  .parabrisas{height:640px}.radio{padding:8px;border-radius:14px}.tablero{padding-bottom:34px}
   .pantalla,.parqueo{padding:64px 0}.duo{margin-top:26px}
   .visor{height:292px}.equipo{transform:scale(.5)}.equipo.parado{transform:rotate(-90deg) scale(.42)}
   .lista{padding-bottom:142px}.lista p{height:134px}.lista li,.lista li.activo{margin:0 7px 8px 0}.lista button{padding:9px 11px 6px;font-size:16px}
   .ficha{display:block}.giro{width:100%}.datos{padding:8px 0 0}
-  .salida{padding-top:56px}.grande{padding:30px 22px 26px;border-width:5px;box-shadow:0 0 0 5px var(--senal);border-radius:20px}
-  .cuerpo{display:block}.pasos{padding:0}.pasos li{font-size:18px;padding-left:58px}.movil{display:none}
-  details{width:100%}
+  .grande{padding:60px 0 56px}.cuerpo{display:block}.pasos{padding:0}.pasos li{font-size:18px;padding-left:36px}.movil{display:none}
+  .novedades ul{-webkit-columns:1;columns:1}details{width:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
@@ -201,19 +177,19 @@ details p{padding:0 0 14px}
 <section class="cabina">
   <div class="parabrisas">
     <canvas id="via" aria-hidden="true"></canvas>
-    <div class="portico"><div class="letrero">
-      <div class="tope">
-        <a class="marca" href="./"><img src="assets/icon.png" alt="" width="34" height="34">Dashcore Car</a>
-        <nav aria-label="Secciones"><a href="#pantalla">Funciones</a><a href="#parqueo">Vehículos</a><a href="#instalar">Instalar</a></nav>
-        <a class="estrellas" href="https://github.com/FRITO-SALAMI/DashCore" target="_blank" rel="noopener" aria-label="Dashcore Car en GitHub: dale una estrella"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.150 6.700 7.250.950-5.350 5.050 1.350 7.300L12 18.200l-6.400 3.600 1.350-7.300L1.600 9.450l7.250-.950z"/></svg><b data-estrellas>7</b><span>estrellas en GitHub</span><em>Dale la tuya</em></a>
-      </div>
+    <header class="caja cabecera">
+      <a class="marca" href="./"><img src="assets/icon.png" alt="" width="32" height="32">Dashcore Car</a>
+      <nav aria-label="Secciones"><a href="#pantalla">Funciones</a><a href="#parqueo">Vehículos</a><a href="#instalar">Instalar</a></nav>
+      <a class="estrellas" href="https://github.com/FRITO-SALAMI/DashCore" target="_blank" rel="noopener" title="Dale una estrella en GitHub" aria-label="Estrellas en GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.950 6.250 6.850.9-5 4.750 1.250 6.850L12 17.900l-6.050 3.350 1.250-6.850-5-4.750 6.850-.9z"/></svg><span data-estrellas>7</span></a>
+    </header>
+    <div class="saludo">
       <h1>La misma radio, otro viaje</h1>
-      <p class="lema">Dashcore Car convierte la radio Android de tu carro o tu moto en un tablero con mapa, música y tu vehículo en 3D.</p>
+      <p class="lema">Mapa, música y tu vehículo en 3D en la radio Android de tu carro o tu moto.</p>
       <div class="bajar">
-        <a class="arranque" data-apk href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm32.apk"><svg class="aro" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84"/><circle class="luz" cx="100" cy="100" r="84"/></svg><span class="cara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.500 10l5.500 5.500L17.500 10M5 20h14"/></svg><b data-dice>Descargar</b><i>gratis</i></span></a>
-        <p>Versión <span data-version>1.12.7</span>, <span data-peso>2.51 MB</span>. Android 6 o superior.<br>¿No se instala? <a data-apk64 href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm64.apk">Baja la de 64 bits</a>.</p>
+        <a class="descarga" data-apk href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm32.apk"><svg class="aro" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="20"/><circle class="luz" cx="23" cy="23" r="20"/><path d="M23 14v16M16.500 24l6.500 6.500 6.500-6.500"/></svg><b data-dice>Descargar</b><i data-peso>2.51 MB</i></a>
+        <p>Versión <span data-version>1.12.7</span>, para Android 6 o superior. También <a data-apk64 href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm64.apk">en 64 bits</a>.</p>
       </div>
-    </div></div>
+    </div>
   </div>
   <div class="tablero"><div class="caja consola">
     <div class="radio"><canvas id="demo" width="1024" height="600" role="img" aria-label="Estilo Night Highway en marcha: velocímetro, tu vehículo en la carretera, mapa, temperatura, voltaje y música"></canvas></div>
@@ -269,8 +245,7 @@ details p{padding:0 0 14px}
   <div class="lote"><canvas id="lote" width="1920" height="1000" aria-hidden="true"></canvas></div>
 </div></section>
 
-<section class="salida" id="instalar"><div class="caja">
-  <div class="grande">
+<section class="salida" id="instalar"><div class="grande"><div class="caja">
     <h2>Instálala con el carro parado</h2>
     <div class="cuerpo">
       <ol class="pasos">
@@ -282,11 +257,12 @@ details p{padding:0 0 14px}
       <div class="movil"><img src="assets/qr.svg" width="172" height="172" alt="Código QR de dashapk.vercel.app"><p>Escanéalo para bajarla con el teléfono.</p></div>
     </div>
     <div class="bajar">
-      <a class="arranque" data-apk href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm32.apk"><svg class="aro" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84"/><circle class="luz" cx="100" cy="100" r="84"/></svg><span class="cara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.500 10l5.500 5.500L17.500 10M5 20h14"/></svg><b data-dice>Descargar</b><i>gratis</i></span></a>
-      <p>Versión <span data-version>1.12.7</span>, <span data-peso>2.51 MB</span><span data-fecha></span>.<br>Trae 15 de sus 25 estilos. Los otros 10 son Premium.<br>¿No se instala? <a data-apk64 href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm64.apk">Baja la de 64 bits</a>.</p>
+      <a class="descarga" data-apk href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm32.apk"><svg class="aro" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="20"/><circle class="luz" cx="23" cy="23" r="20"/><path d="M23 14v16M16.500 24l6.500 6.500 6.500-6.500"/></svg><b data-dice>Descargar</b><i data-peso>2.51 MB</i></a>
+      <p>Versión <span data-version>1.12.7</span><span data-fecha></span>. Trae 15 de sus 25 estilos; los otros 10 son Premium.<br>Si la radio no la acepta, usa <a data-apk64 href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm64.apk">la de 64 bits</a>.</p>
     </div>
-  </div>
+  </div></div>
 
+  <div class="caja">
   <details class="novedades" id="novedades">
     <summary>Qué trae la <span data-version>1.12.7</span></summary>
     <ul id="notas"><li>Dos estilos premium nuevos: Night Highway y Media Deck, con espacio para YouTube.</li><li>15 vehículos nuevos. La biblioteca llega a 64.</li><li>Tu propio vehículo en 3D desde un archivo .glb.</li><li>Acabados de pintura, color de los aros y siete barras de velocidad.</li></ul>
@@ -304,7 +280,6 @@ details p{padding:0 0 14px}
   </div>
 </div></section>
 </main>
-<a id="flota" tabindex="-1" aria-hidden="true" class="arranque flota" data-apk href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm32.apk"><svg class="aro" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84"/><circle class="luz" cx="100" cy="100" r="84"/></svg><span class="cara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.500 10l5.500 5.500L17.500 10M5 20h14"/></svg><b data-dice>Descargar</b><i>gratis</i></span></a>
 
 <footer class="pie"><div class="caja">
   <div class="fila"><span>Pásala a un amigo:</span><a href="https://wa.me/?text=Dashcore%20Car%2C%20un%20tablero%20para%20radios%20Android%3A%20https%3A%2F%2Fdashapk.vercel.app%2F" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fdashapk.vercel.app%2F" target="_blank" rel="noopener">Facebook</a><button type="button" id="copiar">Copiar enlace</button><span>Invítanos un café:</span><a href="https://ko-fi.com/dashcoreapp" rel="noopener">Ko-fi</a><a href="https://www.paypal.com/paypalme/edwinhdrd" rel="noopener">PayPal</a></div>
@@ -337,31 +312,30 @@ details p{padding:0 0 14px}
 
   /* ---------- La carretera del parabrisas ---------- */
   var via = id('via'), vx = via.getContext('2d'), VW = 0, VH = 0, side = [], n;
-  for (n = 0; n < 16; n++) side.push({ z: n * 7 + 4, s: n % 2 ? 1 : -1, k: n % 5 === 0 ? 1 : 0, h: .85 + (n * 37 % 10) / 28 });
+  for (n = 0; n < 16; n++) side.push({ z: n * 7 + 4, s: n % 2 ? 1 : -1, h: .85 + (n * 37 % 10) / 28 });
   function size() { var w = via.offsetWidth, h = via.offsetHeight, k = Math.min(window.devicePixelRatio || 1, w > 900 ? 1.25 : 1.5); VW = w; VH = h; via.width = w * k; via.height = h * k; vx.setTransform(k, 0, 0, k, 0, 0); }
   function palm(x, y, s, lean) {
-    vx.strokeStyle = '#6b5a45'; vx.lineWidth = Math.max(1, s * .07); vx.lineCap = 'round'; vx.beginPath(); vx.moveTo(x, y); vx.quadraticCurveTo(x + lean * s * .1, y - s * .6, x + lean * s * .24, y - s * 1.15); vx.stroke();
-    var cx = x + lean * s * .24, cy = y - s * 1.15, a, k;
-    for (k = 0; k < 7; k++) { a = -Math.PI * (k / 6) ; vx.strokeStyle = k % 2 ? '#1f7a4c' : '#2b9159'; vx.lineWidth = Math.max(1, s * .085); vx.beginPath(); vx.moveTo(cx, cy); vx.quadraticCurveTo(cx + Math.cos(a) * s * .38, cy + Math.sin(a) * s * .42 - s * .04, cx + Math.cos(a) * s * .6, cy + Math.sin(a) * s * .2 + s * .16); vx.stroke(); }
+    vx.strokeStyle = vx.fillStyle = '#12171a'; vx.lineWidth = Math.max(1, s * .034); vx.lineCap = 'round'; vx.beginPath(); vx.moveTo(x, y); vx.quadraticCurveTo(x + lean * s * .06, y - s * .7, x + lean * s * .2, y - s * 1.2); vx.stroke();
+    var cx = x + lean * s * .2, cy = y - s * 1.2, a, k, ex, ey;
+    for (k = 0; k < 9; k++) { a = -Math.PI * 1.08 + Math.PI * 1.16 * k / 8; ex = cx + Math.cos(a) * s * .44; ey = cy + Math.sin(a) * s * .2 + s * .13; vx.beginPath(); vx.moveTo(cx, cy); vx.quadraticCurveTo(cx + Math.cos(a) * s * .26, cy + Math.sin(a) * s * .36 - s * .07, ex, ey); vx.quadraticCurveTo(cx + Math.cos(a) * s * .2, cy + Math.sin(a) * s * .24, cx, cy); vx.fill(); }
   }
   function drawRoad() {
-    var hz = VH * (VW > 1000 ? .70 : VW > 760 ? .74 : .80), cx = VW / 2, g = vx.createLinearGradient(0, 0, 0, hz), k, z, y, w, y2, w2, f = VH * .42, half = Math.max(VW * .36, 250);
-    g.addColorStop(0, '#79c3e6'); g.addColorStop(1, '#e4f3f2'); vx.fillStyle = g; vx.fillRect(0, 0, VW, hz + 1);
-    vx.fillStyle = '#2f9dbd'; vx.fillRect(0, hz - VH * .034, VW, VH * .036);
-    vx.fillStyle = '#7fae95'; vx.beginPath(); vx.moveTo(0, hz); vx.lineTo(0, hz - VH * .12); vx.quadraticCurveTo(VW * .13, hz - VH * .17, VW * .24, hz - VH * .06); vx.quadraticCurveTo(VW * .32, hz - VH * .03, VW * .38, hz); vx.fill();
-    vx.fillStyle = '#8bb99f'; vx.beginPath(); vx.moveTo(VW, hz); vx.lineTo(VW, hz - VH * .08); vx.quadraticCurveTo(VW * .86, hz - VH * .13, VW * .74, hz - VH * .02); vx.lineTo(VW * .7, hz); vx.fill();
-    vx.fillStyle = '#9cc08a'; vx.fillRect(0, hz, VW, VH - hz);
+    var hz = VH * .78, cx = VW / 2, g = vx.createLinearGradient(0, 0, 0, hz), k, z, y, w, y2, half = Math.max(VW * .36, 250);
+    g.addColorStop(0, '#171c20'); g.addColorStop(.5, '#262e34'); g.addColorStop(.8, '#4b4c4f'); g.addColorStop(.93, '#9a7663'); g.addColorStop(1, '#dba274'); vx.fillStyle = g; vx.fillRect(0, 0, VW, hz + 1);
+    g = vx.createRadialGradient(cx, hz, 0, cx, hz, Math.max(150, VH * .27)); g.addColorStop(0, 'rgba(255,214,160,.62)'); g.addColorStop(1, 'rgba(255,190,130,0)'); vx.fillStyle = g; vx.fillRect(0, 0, VW, hz + 1);
+    vx.fillStyle = '#4a4a4c'; vx.beginPath(); vx.moveTo(0, hz); vx.lineTo(0, hz - VH * .13); vx.quadraticCurveTo(VW * .12, hz - VH * .17, VW * .25, hz - VH * .06); vx.quadraticCurveTo(VW * .33, hz - VH * .02, VW * .41, hz); vx.fill();
+    vx.fillStyle = '#434547'; vx.beginPath(); vx.moveTo(VW, hz); vx.lineTo(VW, hz - VH * .1); vx.quadraticCurveTo(VW * .87, hz - VH * .14, VW * .74, hz - VH * .03); vx.lineTo(VW * .62, hz); vx.fill();
+    g = vx.createLinearGradient(0, hz, 0, VH); g.addColorStop(0, '#39383a'); g.addColorStop(1, '#1c2124'); vx.fillStyle = g; vx.fillRect(0, hz, VW, VH - hz);
     function at(d) { return 4 / d; }                       /* 1 = al pie del parabrisas */
-    vx.fillStyle = '#5a5f62'; vx.beginPath(); vx.moveTo(cx - 5, hz); vx.lineTo(cx + 5, hz); vx.lineTo(cx + half * 1.5, VH); vx.lineTo(cx - half * 1.5, VH); vx.fill();
-    vx.fillStyle = '#f4f6f4'; [-1, 1].forEach(function (s) { vx.beginPath(); vx.moveTo(cx + s * 4.4, hz); vx.lineTo(cx + s * half * 1.36, VH); vx.lineTo(cx + s * half * 1.31, VH); vx.lineTo(cx + s * 4.1, hz); vx.fill(); });
-    vx.fillStyle = '#ffc31f';
+    g = vx.createLinearGradient(0, hz, 0, VH); g.addColorStop(0, '#6b5f58'); g.addColorStop(.3, '#3a3c3f'); g.addColorStop(1, '#26292c'); vx.fillStyle = g; vx.beginPath(); vx.moveTo(cx - 5, hz); vx.lineTo(cx + 5, hz); vx.lineTo(cx + half * 1.5, VH); vx.lineTo(cx - half * 1.5, VH); vx.fill();
+    vx.fillStyle = '#c9ccca'; [-1, 1].forEach(function (s) { vx.beginPath(); vx.moveTo(cx + s * 4.4, hz); vx.lineTo(cx + s * half * 1.36, VH); vx.lineTo(cx + s * half * 1.31, VH); vx.lineTo(cx + s * 4.1, hz); vx.fill(); });
+    vx.fillStyle = '#e9b949';
     for (k = 0; k < 14; k++) { z = 4 + ((k * 8 - road % 8 + 8) % 112); y = at(z); y2 = at(z + 3.4); w = half * .035; if (y > 1.6) y = 1.6;
       vx.beginPath(); vx.moveTo(cx - w * y2, hz + (VH - hz) * y2); vx.lineTo(cx + w * y2, hz + (VH - hz) * y2); vx.lineTo(cx + w * y, hz + (VH - hz) * y); vx.lineTo(cx - w * y, hz + (VH - hz) * y); vx.fill(); }
     side.map(function (o) { return { o: o, d: 4 + ((o.z - road * .9) % 112 + 112) % 112 }; }).sort(function (a, b) { return b.d - a.d; }).forEach(function (q) {
-      var p = at(q.d), x = cx + q.o.s * (half * 1.75) * p * (1 + (q.o.h - 1) * .4), yy = hz + (VH - hz) * p, s = VH * 1.05 * p * q.o.h;
+      var p = at(q.d), x = cx + q.o.s * (half * 2.35) * p * (1 + (q.o.h - 1) * .4), yy = hz + (VH - hz) * p, s = VH * .8 * p * q.o.h;
       if (x < -s || x > VW + s) return;
-      if (q.o.k) { vx.fillStyle = '#8b9599'; vx.fillRect(x - s * .02, yy - s * .55, Math.max(1, s * .04), s * .55); vx.fillStyle = '#fff'; vx.beginPath(); vx.arc(x, yy - s * .62, s * .13, 0, 7); vx.fill(); vx.strokeStyle = '#d3222a'; vx.lineWidth = Math.max(1, s * .035); vx.stroke(); if (s > 60) { vx.fillStyle = '#13201b'; vx.font = '900 ' + s * .12 + 'px Overpass,Arial'; vx.textAlign = 'center'; vx.textBaseline = 'middle'; vx.fillText('120', x, yy - s * .61); } }
-      else palm(x, yy, s, -q.o.s);
+      palm(x, yy, s, -q.o.s);
     });
   }
 
@@ -551,14 +525,11 @@ details p{padding:0 0 14px}
   if (!sky || Date.now() - sky.at > 3e5) get(REPO, function (j) { if (typeof j.stargazers_count === 'number') { starred(j.stargazers_count); save('dashcore-estrellas', { n: j.stargazers_count, at: Date.now() }); } }, function () {});
 
 
-  /* El botón de encendido: avisa que ya está bajando y la radio acelera. */
-  each('.arranque', function (b) { b.addEventListener('click', function () {
-    var t = b.querySelector('[data-dice]'); b.className += ' baja'; t.textContent = 'Bajando'; held = true; setTimeout(function () { held = false; }, 1500);
-    setTimeout(function () { b.className = b.className.replace(/ baja/g, ''); t.textContent = 'Descargar'; }, 5000);
+  /* Al descargar, el aro se completa y la radio acelera un momento. */
+  each('.descarga', function (b) { b.addEventListener('click', function () {
+    var t = b.querySelector('[data-dice]'); b.className = 'descarga baja'; t.textContent = 'Bajando'; held = true; setTimeout(function () { held = false; }, 1500);
+    setTimeout(function () { b.className = 'descarga'; t.textContent = 'Descargar'; }, 5000);
   }); });
-  var mini = id('flota');
-  function hover() { var on = document.querySelector('.cabina').getBoundingClientRect().bottom < 120 && id('instalar').getBoundingClientRect().top > window.innerHeight - 160; mini.className = 'arranque flota' + (on ? ' ve' : '') + (/ baja/.test(mini.className) ? ' baja' : ''); mini.setAttribute('aria-hidden', on ? 'false' : 'true'); mini.tabIndex = on ? 0 : -1; }
-  window.addEventListener('scroll', hover); hover();
 })();
 
 </script>
