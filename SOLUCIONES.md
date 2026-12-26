@@ -162,6 +162,39 @@ Lo que más les pasa a los radios Android y cómo salir de ello. Dentro de la ap
 
 ## Lentitud, instalación y cambios
 
+<details><summary><b>Android o Play Protect bloquea la instalación</b></summary>
+
+1. Comprueba que la bajaste de [este repositorio](https://github.com/FRITO-SALAMI/DashCore/releases/latest) o de [dashapk.vercel.app](https://dashapk.vercel.app/). Si te llegó por otro lado, bórrala.
+2. Si Android pide permitir la instalación desde ese origen, acéptalo y vuelve a abrir la APK. Al terminar puedes quitar ese permiso.
+3. Si Play Protect ofrece **Analizar la app**, acepta y espera el resultado.
+4. Si la bloquea sin dejarte seguir, no apagues Play Protect. [Escríbenos](https://github.com/FRITO-SALAMI/DashCore/issues/new/choose) con una foto del aviso, el modelo y la versión de Android, para reclamarlo ante Google.
+
+[Por qué ocurre y qué permisos pide](README.md#permisos-y-avisos-al-instalar)
+
+</details>
+
+<details><summary><b>Android o Play Protect bloquea la instalación</b></summary>
+
+1. Comprueba que la bajaste de [este repositorio](https://github.com/FRITO-SALAMI/DashCore/releases/latest) o de [dashapk.vercel.app](https://dashapk.vercel.app/). Si te llegó por otro lado, bórrala.
+2. Si Android pide permitir la instalación desde ese origen, acéptalo y vuelve a abrir la APK. Al terminar puedes quitar ese permiso.
+3. Si Play Protect ofrece **Analizar la app**, acepta y espera el resultado.
+4. Si la bloquea sin dejarte seguir, no apagues Play Protect. [Escríbenos](https://github.com/FRITO-SALAMI/DashCore/issues/new/choose) con una foto del aviso, el modelo y la versión de Android, para reclamarlo ante Google.
+
+[Por qué ocurre y qué permisos pide](README.md#permisos-y-avisos-al-instalar)
+
+</details>
+
+<details><summary><b>Android o Play Protect bloquea la instalación</b></summary>
+
+1. Comprueba que la bajaste de [este repositorio](https://github.com/FRITO-SALAMI/DashCore/releases/latest) o de [dashapk.vercel.app](https://dashapk.vercel.app/). Si te llegó por otro lado, bórrala.
+2. Si Android pide permitir la instalación desde ese origen, acéptalo y vuelve a abrir la APK. Al terminar puedes quitar ese permiso.
+3. Si Play Protect ofrece **Analizar la app**, acepta y espera el resultado.
+4. Si la bloquea sin dejarte seguir, no apagues Play Protect. [Escríbenos](https://github.com/FRITO-SALAMI/DashCore/issues/new/choose) con una foto del aviso, el modelo y la versión de Android, para reclamarlo ante Google.
+
+[Por qué ocurre y qué permisos pide](README.md#permisos-y-avisos-al-instalar)
+
+</details>
+
 <details><summary><b>Dashcore Car va lenta</b></summary>
 
 - Baja los FPS y elige un estilo sin mapa si tu radio tiene 1 GB o menos.

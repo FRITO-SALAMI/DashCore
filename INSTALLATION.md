@@ -6,8 +6,8 @@
 
 | Instalador | Para qué equipo |
 |---|---|
-| ⭐ [**Dashcore Car 1.12.7 · 32 bits (ARM32)**](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm32.apk) | **Recomendada.** Casi todos los radios Android. 2,5 MB. |
-| [Dashcore Car 1.12.7 · 64 bits (ARM64)](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm64.apk) | Solo si la de 32 bits no se instala. 2,5 MB. |
+| ⭐ [**Dashcore Car 1.12.8 · 32 bits (ARM32)**](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.8/DashCore-1.12.8-arm32.apk) | **Recomendada.** Casi todos los radios Android. 1,98 MB. |
+| [Dashcore Car 1.12.8 · 64 bits (ARM64)](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.8/DashCore-1.12.8-arm64.apk) | Solo si la de 32 bits no se instala. 1,98 MB. |
 
 Requiere **Android 6.0 o posterior**. Si Android muestra «aplicación no compatible» con una, prueba con la otra. Las notas y archivos oficiales están en [Releases](https://github.com/FRITO-SALAMI/DashCore/releases/latest).
 
@@ -17,11 +17,20 @@ Requiere **Android 6.0 o posterior**. Si Android muestra «aplicación no compat
 2. Abre el archivo y concede a ese gestor el permiso para instalar aplicaciones cuando Android lo solicite.
 3. Abre Dashcore Car. Verás el logo y la bienvenida; pulsa **Siguiente**.
 4. Elige el idioma. **Español** ya está disponible; los demás tienen su botón de descarga.
-5. Selecciona tu vehículo. En el aviso de mejoras puedes descargar sus complementos o continuar y hacerlo después desde Mi Taller.
+5. Con Internet, selecciona tu vehículo en la biblioteca. En el aviso de mejoras puedes descargar sus complementos o continuar y hacerlo después desde Mi Taller.
 6. Elige GPS u OBD2. Para GPS, activa la ubicación y permite el acceso; para OBD2, empareja y selecciona tu adaptador compatible.
 7. Practica los gestos en la **guía rápida** y descarga el mapa de tu región.
 
 Realiza estos pasos con el vehículo estacionado. [Continúa con la guía de uso](USER_GUIDE.md).
+
+## Si Android o Play Protect avisa
+
+1. Comprueba que la bajaste de [este repositorio](https://github.com/FRITO-SALAMI/DashCore/releases/latest) o de [dashapk.vercel.app](https://dashapk.vercel.app/). Si te llegó por otro lado, bórrala.
+2. Si Android pide permitir la instalación desde ese origen, acéptalo y vuelve a abrir la APK. Al terminar puedes quitar ese permiso.
+3. Si Play Protect ofrece **Analizar la app**, acepta y espera el resultado.
+4. Si la bloquea sin dejarte seguir, no apagues Play Protect. [Escríbenos](https://github.com/FRITO-SALAMI/DashCore/issues/new/choose) con una foto del aviso, el modelo y la versión de Android, para reclamarlo ante Google.
+
+[Qué permisos pide y por qué aparece el aviso](README.md#permisos-y-avisos-al-instalar).
 
 ## Usarlo como pantalla de inicio
 
@@ -37,10 +46,10 @@ Si vienes de la 1.0.9 o anterior, descarga tu región de nuevo: desde la 1.10.0 
 
 Los mapas, GIFs y complementos se administran dentro de la app y se descargan por separado del instalador.
 
-## DashLink
+## DashCore Link
 
-[DashLink 1.1.0](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashLink-1.1.0.apk) se instala en el teléfono (Android 7 o posterior) y es necesaria desde Dashcore Car 1.10.0. Instálala solo si vas a compartir la pantalla.
+[DashCore Link 1.2.0](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.8/DashCore-Link-1.2.0.apk) se instala en el teléfono (Android 7 o posterior). Instálala si vas a mostrar la pantalla del teléfono o a editar el mantenimiento desde él. Para el mantenimiento necesitas Dashcore Car 1.12.8 en el radio.
 
-Si tienes DashLink 1.0.1, **desinstálala primero**: la firma cambió y Android no la actualiza encima. Tendrás que volver a emparejar con el código de seis dígitos.
+Si tienes DashLink 1.1.0, instala la nueva encima. Si Android no la deja, desinstala la anterior y vuelve a aceptar el código de seis dígitos.
 
 [Volver a Dashcore Car](README.md)

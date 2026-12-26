@@ -6,10 +6,12 @@ Los permisos se utilizan según las funciones que configures en Dashcore Car.
 |---|---|
 | **Ubicación** | Posición en el mapa, funciones de navegación y clima de la zona. |
 | **Bluetooth y USB** | Conexión con adaptadores OBD2, receptores TPMS, módulos de suspensión y otros dispositivos compatibles. |
-| **Música** | Información y controles de los reproductores a los que autorices acceso. |
+| **Música** | Información y controles de los reproductores a los que autorices acceso. El acceso a notificaciones es opcional: la app se fija en los avisos de reproductores y no guarda ni envía los demás. |
 | **Archivos elegidos por ti** | Fotos del vehículo, logos, fondos, GIFs y recursos que importes. |
 | **Aplicaciones instaladas** | Elegir qué app abre cada acceso: música, archivos o Bluetooth. |
 | **Cuenta** | Inicio de sesión y guardado o recuperación de preferencias compatibles y recursos asociados. |
+
+**No pide** SMS, llamadas, contactos, cámara, micrófono, accesibilidad ni root. [Cuándo pide cada permiso](README.md#permisos-y-avisos-al-instalar).
 
 ## Conexiones a Internet
 
@@ -17,7 +19,17 @@ La app puede conectarse para iniciar sesión, guardar o recuperar datos de la cu
 
 Al consultar el clima, **Open-Meteo** recibe las coordenadas de la zona consultada y los datos habituales de una conexión a su servicio. Al abrir el mapa de Internet, el proveedor recibe las solicitudes de las teselas de la zona visible. Al abrir la pestaña **Radio**, el directorio público de emisoras recibe tu país y una posición redondeada a unos 11 km para ordenar las cercanas; al escuchar una emisora, te conectas a su servidor como en cualquier navegador. Si abres enlaces o aplicaciones externas, se aplican también sus condiciones y políticas.
 
-Los contadores de la moto (kilómetros, tanque, cadena y aceite) se guardan en tu equipo.
+Los contadores de la moto (kilómetros, cadena y aceite) se guardan en tu equipo.
+
+Al abrir la biblioteca, el radio descarga la lista y las fotos de los vehículos, y el que elijas.
+
+## Mantenimiento y encendidos
+
+El kilometraje, los recordatorios y los datos de tu taller se guardan en el radio. Si conectas tu celular, se copian a DashCore Link por tu red local, cifrados; no pasan por ningún servidor nuestro. **Encendidos** viene apagado; si lo activas, guarda solo hoy y ayer, y no sale del radio.
+
+## DashLeague
+
+Es opcional y necesita cuenta. Envía la distancia acumulada y la velocidad máxima; tus rutas y posiciones no se envían.
 
 Los países descargados se dibujan localmente. La caché y los recursos instalados se conservan en el equipo hasta que los elimines o borres los datos de la app. La copia de una cuenta puede incluir imágenes personalizadas cuando utilices esa función.
 

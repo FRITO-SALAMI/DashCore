@@ -76,6 +76,24 @@ Vehículos añadidos o corregidos en la 1.12.6. Dashcore Car generó las imágen
 | Toyota Voxy GR-S · 2017 | Autoría por confirmar. Si el modelo es tuyo, [escríbenos](https://github.com/FRITO-SALAMI/DashCore/issues/new/choose) y añadimos tu crédito. |
 | Yamaha YZF-R7 · 2021 | [Yamaha YZF 2021](https://sketchfab.com/3d-models/yamaha-yzf-2021-0af46985abc54219be3aaf0991f5a3de), de [VTX](https://sketchfab.com/VTX_car) · [CC-BY-NC-SA-4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/) |
 
+Vehículos añadidos en la 1.12.8. Dashcore Car generó las imágenes a partir de cada modelo y cambió colores y materiales:
+
+| Vehículo | Modelo 3D |
+|---|---|
+| Volkswagen Beetle · 1968 | [1968 Volkswagen Beetle](https://sketchfab.com/3d-models/1968-volkswagen-beetle-969a477451ee40bb8e715ec0907d187e), de [Ddiaz Design](https://sketchfab.com/ddiaz-design) · [CC-BY-NC-SA-4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| Chevrolet Express / GMC Savana · 2003 | [2003 Chevrolet Express GMC Savana 2500 Cargo Van](https://sketchfab.com/3d-models/2003-chevrolet-express-gmc-savana-2500-cargo-van-ed2a0b37a01e4e51ba5b82c35d4a9dae), de [Ddiaz Design](https://sketchfab.com/ddiaz-design) · [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) |
+| Ram 1500 TRX · 2021 | [2021 Ram 1500 TRX](https://sketchfab.com/3d-models/2021-ram-1500-trx-372fbf37230c46eca1997841bfaf0758), de [Ddiaz Design](https://sketchfab.com/ddiaz-design) · [CC-BY-NC-SA-4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| Nissan Tiida · 2017 | [2017 Nissan Tiida](https://sketchfab.com/3d-models/2017-nissan-tiida-3984349b2dbc4cb287e998164700fa60), de [Ddiaz Design](https://sketchfab.com/ddiaz-design) · [CC-BY-NC-SA-4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| Nissan Versa Sedán · 2015 | [2015 Nissan Versa Sedan 1.6](https://sketchfab.com/3d-models/2015-nissan-versa-sedan-16-18af87c9490e4acb80a46b70ca8d86ed), de [Ddiaz Design](https://sketchfab.com/ddiaz-design) · [CC-BY-NC-SA-4.0](http://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| Volkswagen Crafter | Autoría por confirmar. Si el modelo es tuyo, [escríbenos](https://github.com/FRITO-SALAMI/DashCore/issues/new/choose) y añadimos tu crédito. |
+| Chevrolet Astra · 2002 | [02_Chevrolet Astra](https://sketchfab.com/3d-models/02-chevrolet-astra-4dbf081570584f6d911fa6e009d35234), de [foxcgi](https://sketchfab.com/foxcgi) · [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) |
+| Chevrolet Spark · 2010 | [Chevrolet Spark](https://sketchfab.com/3d-models/chevrolet-spark-3833436502494906a2ea9c3975f4de94), de [Q.SARDOR](https://sketchfab.com/qsardor57913) · [SKETCHFAB Standard](https://sketchfab.com/licenses) |
+| Kia Soul · 2011 | [Kia Soul 2011](http://libertycity.ru/). Autoría por confirmar. Si el modelo es tuyo, [escríbenos](https://github.com/FRITO-SALAMI/DashCore/issues/new/choose) y añadimos tu crédito. |
+| Toyota Matrix · 2011 | Autoría por confirmar. Si el modelo es tuyo, [escríbenos](https://github.com/FRITO-SALAMI/DashCore/issues/new/choose) y añadimos tu crédito. |
+| Toyota Matrix · 2005 | [Toyota Matrix](https://www.cadnav.com/3d-models/model-36119.html), de CadNav · solo uso no comercial |
+| Mitsubishi Outlander · 2004 | Autoría por confirmar. Si el modelo es tuyo, [escríbenos](https://github.com/FRITO-SALAMI/DashCore/issues/new/choose) y añadimos tu crédito. |
+| Mitsubishi Outlander | [Mitsubishi Outlander](https://sketchfab.com/3d-models/mitsubishi-outlander-823386be43d2411cb0f2341167288e22), de [Nieve5677](https://sketchfab.com/niev) · [CC-BY-4.0](http://creativecommons.org/licenses/by/4.0/) |
+
 Los paquetes opcionales de vehículos y voces conservan los créditos y condiciones indicados por cada autor. Consulta los créditos del modelo o paquete dentro de la biblioteca. La descarga de un recurso no transfiere los derechos de su autor.
 
 Los nombres, emblemas y marcas de los vehículos pertenecen a sus respectivos titulares. Los emblemas procedentes de [Simple Icons](https://simpleicons.org/) mantienen sus [condiciones CC0](https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md); esto no elimina los derechos de marca. Android es una marca de Google LLC.

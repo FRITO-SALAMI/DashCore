@@ -1,40 +1,40 @@
 {
-  "version": "1.12.7",
-  "releaseTag": "v1.12.7",
+  "version": "1.12.8",
+  "releaseTag": "v1.12.8",
   "date": "2026-12-26",
   "downloads": [
     {
-      "file": "DashCore-1.12.7-arm32.apk",
+      "file": "DashCore-1.12.8-arm32.apk",
       "app": "DashCore",
-      "version": "1.12.7",
+      "version": "1.12.8",
       "abi": "armeabi-v7a",
       "minimumAndroid": "6.0",
-      "bytes": 2506370,
-      "sha256": "7ff901f91db1500980094525733fcbab2f23259f26d0423903bf1e85cd1f1980",
-      "url": "https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm32.apk",
-      "versionCode": 112700
+      "bytes": 1977114,
+      "sha256": "4b4555b472618c14644ce0f3e1b7a755c4b9330010cca3044d4b8e1184ada600",
+      "url": "https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.8/DashCore-1.12.8-arm32.apk",
+      "versionCode": 112800
     },
     {
-      "file": "DashCore-1.12.7-arm64.apk",
+      "file": "DashCore-1.12.8-arm64.apk",
       "app": "DashCore",
-      "version": "1.12.7",
+      "version": "1.12.8",
       "abi": "arm64-v8a",
       "minimumAndroid": "6.0",
-      "bytes": 2506372,
-      "sha256": "f49806e64d4d06be624fd1142da2a78c7db67acc9e2e793486c905b3a78a903e",
-      "url": "https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm64.apk",
-      "versionCode": 112700
+      "bytes": 1977110,
+      "sha256": "f59da226311418f1eeec89fe47e4ba064204c6615fd3305a8df4e7d6a9131c96",
+      "url": "https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.8/DashCore-1.12.8-arm64.apk",
+      "versionCode": 112800
     },
     {
-      "file": "DashLink-1.1.0.apk",
-      "app": "DashLink",
-      "version": "1.1.0",
+      "file": "DashCore-Link-1.2.0.apk",
+      "app": "DashCore Link",
+      "version": "1.2.0",
       "abi": "universal",
       "minimumAndroid": "7.0",
-      "bytes": 214189,
-      "sha256": "40c49db9c66e200c290d3e677b8551e64db01254e5e3c1fadd12601a9915bc63",
-      "url": "https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashLink-1.1.0.apk",
-      "versionCode": 110000
+      "bytes": 142557,
+      "sha256": "1ba942f7c95391fc2172a04ed2e3cf4cc83f55d942a251e2f2e1c738670dcd3c",
+      "url": "https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.8/DashCore-Link-1.2.0.apk",
+      "versionCode": 120000
     }
   ]
 }

@@ -1,5 +1,11 @@
 # Preguntas frecuentes
 
+<details><summary><b>¿Por qué Android dice que puede ser peligrosa?</b></summary>
+
+Porque se descarga fuera de Play Store y puede pedir acceso a notificaciones, que usa para controlar la música de otras apps. Google trata esa combinación como riesgo en algunos países. **No pide** SMS, llamadas, contactos, cámara, micrófono, accesibilidad ni root. [Todos los permisos y qué hacer](README.md#permisos-y-avisos-al-instalar).
+
+</details>
+
 <details><summary><b>¿Necesito OBD2?</b></summary>
 
 No para usar el tablero, la música y la ubicación GPS. Los datos del motor y el diagnóstico requieren señales del vehículo y un adaptador compatible.
@@ -8,13 +14,13 @@ No para usar el tablero, la música y la ubicación GPS. Los datos del motor y e
 
 <details><summary><b>¿Qué APK debo descargar?</b></summary>
 
-Para radios Android chinos, **la de [32 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm32.apk)**. Casi todos traen un Android de 32 bits aunque el procesador sea de 64. Si Android dice que no es compatible, usa la de [64 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm64.apk).
+Para radios Android chinos, **la de [32 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.8/DashCore-1.12.8-arm32.apk)**. Casi todos traen un Android de 32 bits aunque el procesador sea de 64. Si Android dice que no es compatible, usa la de [64 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.8/DashCore-1.12.8-arm64.apk).
 
 </details>
 
 <details><summary><b>¿Por qué la APK pesa poco y después hay descargas?</b></summary>
 
-El instalador de la versión 1.12.7 pesa 2.5 MB. Los mapas, la biblioteca de GIFs y los complementos completos se descargan cuando los eliges y ocupan espacio adicional.
+El instalador de la 1.12.8 pesa 1.98 MB. Las fotos de la biblioteca, tu vehículo, los mapas y los GIFs se descargan cuando los eliges y ocupan espacio adicional. Una vez descargados funcionan sin Internet.
 
 </details>
 
@@ -54,6 +60,30 @@ Depende de lo que facilite el reproductor y la radio. Dashcore Car sigue solo al
 
 </details>
 
+<details><summary><b>¿Los estilos Premium se pagan?</b></summary>
+
+No. Hoy toda la app es gratis, incluidos los estilos Premium. Solo piden iniciar sesión para instalarlos.
+
+</details>
+
+<details><summary><b>¿Cómo activo los recordatorios de mantenimiento?</b></summary>
+
+Abre **Cuidado vehicular**, escribe el kilometraje y responde las preguntas, o pulsa **Activar los avisos con datos promedio** y ajusta después cada uno. Manda siempre el manual de tu vehículo.
+
+</details>
+
+<details><summary><b>¿Puedo editar el mantenimiento desde el celular?</b></summary>
+
+Sí, con DashCore Link 1.2.0. En el radio abre **Cuidado vehicular → Editar desde el celular** y en el teléfono la pestaña **Mi vehículo**. Los dos deben estar en la misma red. Lo que edites lejos del radio se envía cuando vuelvan a encontrarse.
+
+</details>
+
+<details><summary><b>No veo fotos en la biblioteca de vehículos</b></summary>
+
+Las fotos y los vehículos se cargan por Internet. Conecta el radio una vez, elige el tuyo y descárgalo: queda guardado.
+
+</details>
+
 <details><summary><b>¿Tengo que donar para descargar la APK?</b></summary>
 
 Los enlaces de los instaladores oficiales están en Releases. Los botones de Ko-fi y PayPal permiten apoyar voluntariamente el proyecto y no son un paso del proceso de descarga.
@@ -74,7 +104,7 @@ Sí. Entra en **Ajustes → Pantalla y diseño → Posición de la pantalla** y 
 
 <details><summary><b>¿Sirve para una moto?</b></summary>
 
-Sí. En **Tienda → MOTOS** hay cuatro tableros editables. Con el GPS tienes velocidad, mapa, viajes, brújula y autonomía. Las RPM y la marcha necesitan un adaptador OBD2 compatible, y pocas motos lo traen.
+Sí. En **Tienda → MOTOS** hay cuatro tableros editables. Con el GPS tienes velocidad, mapa, viajes y brújula. Las RPM y la marcha necesitan un adaptador OBD2 compatible, y pocas motos lo traen.
 
 </details>
 

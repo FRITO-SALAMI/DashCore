@@ -8,7 +8,8 @@
 | **Dos toques en el mapa o la música** | Los abre a pantalla completa. |
 | **Deslizar sobre el vehículo** | Lo gira. |
 | **Mantener pulsado el vehículo** | Abre vista, pintura, cristales y posición. |
-| **Mantener pulsado un widget** | Lo mueve o lo cambia, en los estilos para radios. |
+| **Mantener pulsado un widget dos segundos** | Abre su editor: color, contorno, forma, tamaño y posición. |
+| **Deslizar desde abajo hacia el centro** | Saca la barra con todas las aplicaciones. |
 
 Puedes practicarlos en **Ajustes → Inicio y bienvenida → Guía rápida**.
 
@@ -37,8 +38,7 @@ Toca dos veces el mapa para abrirlo. Los botones están a los lados: a la izquie
 | **2D / 3D** | Vista plana o inclinada. |
 | **Orientación** | Automática, según el rumbo o con el norte arriba. |
 | **Zoom** | Automático, cerca, medio o lejos. |
-| **Automático** | Usa la región descargada y completa con Internet. |
-| **Online + caché** | Guarda hasta 72 MB de las zonas que veas (24 MB si queda poco espacio). |
+| **Automático** | Usa la región descargada, completa con Internet y guarda lo que veas. |
 | **Solo offline** | Dibuja solo las regiones descargadas. |
 
 ### Descarga tu región
@@ -123,13 +123,38 @@ En **Ajustes → Pantalla y diseño → Posición de la pantalla** eliges **Hori
 
 Los tableros están en **Tienda → MOTOS**. El engranaje abre **Mi moto**:
 
-- **Llené el tanque** empieza a contar la autonomía. Pon la capacidad y el consumo de tu moto.
 - **Cadena y aceite:** cada cuántos kilómetros toca. El tablero muestra el que falte menos.
 - **Viajes A y B:** toca el viaje en el tablero para cambiar entre los dos.
 - **Motor y marchas:** cuántas marchas tiene, su línea roja y el máximo del marcador.
 - **Editar tablero:** arrastra para mover, **Tamaño** para agrandar, **✕** para quitar y **+ Widget** para agregar.
 
 La marcha se aprende al rodar un rato en cada una y, como las RPM, necesita un OBD2 compatible. Los kilómetros se cuentan con un tablero de moto en pantalla. Ajústalo todo con la moto parada.
+
+## Cuidado vehicular
+
+Ábrelo desde el menú o **Mi taller**. La primera vez pide el kilometraje; después DashCore suma lo que recorras con GPS u OBD2.
+
+1. Pulsa **Empezar el cuestionario** y responde con los botones. **?** explica los datos promedio.
+2. O pulsa **Activar los avisos con datos promedio** y ajusta luego cada uno.
+3. Cuando hagas un servicio, toca su tarjeta y pulsa **Ya lo hice**.
+
+El tablero avisa cuando uno se acerca y cuando ya toca. **Más tarde** lo pospone. En **Encendidos** puedes activar el resumen de cada recorrido.
+
+### Desde el celular
+
+1. En el teléfono, abre **DashCore Link → Mi vehículo**.
+2. En el radio, **Cuidado vehicular → Editar desde el celular → Conectar**.
+3. Acepta el código en el teléfono.
+
+Se hace una sola vez. Desde entonces se ponen al día solos cuando la app está abierta en la misma red.
+
+## Abrir Waze o Google Maps
+
+En **Ajustes → Mapas y navegación → Mapa** eliges qué se abre al tocar el mapa. El mapa pequeño del tablero sigue siendo el de Dashcore Car.
+
+## DashLeague
+
+Está en el menú. Con tu cuenta iniciada, suma tus kilómetros y te muestra tu puesto. Sin Internet los guarda y los envía después.
 
 ## Suspensión de aire
 

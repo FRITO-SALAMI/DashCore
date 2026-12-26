@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dashcore Car, el tablero para tu radio Android</title>
-<meta name="description" content="Convierte tu radio Android en un tablero: mapas con motor propio, 64 vehículos en 3D, YouTube, radio por Internet, Android Auto, CarPlay con adaptador, motos y modo vertical.">
+<meta name="description" content="Convierte tu radio Android en un tablero: mapas con motor propio, 77 vehículos en 3D, 26 estilos gratis, recordatorios de mantenimiento, YouTube, radio por Internet y Android Auto. Pesa 1,98 MB.">
 <meta name="theme-color" content="#14181b">
 <meta property="og:title" content="Dashcore Car, el tablero para tu radio Android">
-<meta property="og:description" content="Mapas con motor propio, 64 vehículos en 3D, YouTube y radio por Internet. Pesa 2,5 MB.">
+<meta property="og:description" content="Mapas con motor propio, 77 vehículos en 3D y 26 estilos, todo gratis. El instalador pesa 1,98 MB.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://dashapk.vercel.app/">
 <meta property="og:image" content="https://dashapk.vercel.app/assets/compartir.png">
@@ -114,7 +114,7 @@ h2{font-style:italic;font-weight:800;font-size:56px;font-size:clamp(36px,4.8vw,6
 .parqueo .colores button{width:44px;height:44px;margin-right:12px;border-color:var(--asfalto)}
 .elegir{margin-top:20px;padding:12px 16px 10px;border:2px solid #8f9998;border-radius:10px;background:#2b2e30;max-width:100%}
 .lote{margin-top:22px;overflow-x:auto;-webkit-overflow-scrolling:touch}
-#lote{width:100%;min-width:980px;max-width:none;cursor:pointer}
+#lote{width:100%;min-width:1225px;max-width:none;cursor:pointer}
 
 /* Instalar */
 .salida{padding:0 0 60px}
@@ -136,7 +136,7 @@ h2{font-style:italic;font-weight:800;font-size:56px;font-size:clamp(36px,4.8vw,6
 .dudas h2{width:100%;margin-bottom:22px;font-size:40px}
 details{width:48%;margin-bottom:12px;border-top:1px solid #aab4ae}
 summary{padding:16px 0 12px;font-weight:800;font-size:20px;line-height:1.25;cursor:pointer}
-details p{padding:0 0 14px}
+details p{padding:0 0 14px}.permisos .intro{margin:0 0 18px;width:100%}.permisos ul{margin:0;padding:0 0 14px 20px}.permisos li{margin-bottom:6px}
 .pie{padding:32px 0 46px;border-top:1px solid #aab4ae;font-size:16px}
 .fila{display:flex;flex-wrap:wrap;align-items:center;margin:0 -12px 14px}
 .fila a,.fila button,.fila span{margin:6px 12px}
@@ -184,10 +184,10 @@ details p{padding:0 0 14px}
     </header>
     <div class="saludo">
       <h1>La misma radio, otro viaje</h1>
-      <p class="lema">Mapa, música y tu vehículo en 3D en la radio Android de tu carro o tu moto.</p>
+      <p class="lema">Mapa, música, mantenimiento y tu vehículo en 3D. Todo gratis, en un instalador de 1,98 MB: menos que una foto de tu teléfono.</p>
       <div class="bajar">
-        <a class="descarga" data-apk href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm32.apk"><svg class="aro" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="20"/><circle class="luz" cx="23" cy="23" r="20"/><path d="M23 14v16M16.500 24l6.500 6.500 6.500-6.500"/></svg><b data-dice>Descargar</b><i data-peso>2.51 MB</i></a>
-        <p>Versión <span data-version>1.12.7</span>, para Android 6 o superior. También <a data-apk64 href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm64.apk">en 64 bits</a>.</p>
+        <a class="descarga" data-apk href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.8/DashCore-1.12.8-arm32.apk"><svg class="aro" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="20"/><circle class="luz" cx="23" cy="23" r="20"/><path d="M23 14v16M16.500 24l6.500 6.500 6.500-6.500"/></svg><b data-dice>Descargar</b><i data-peso>1.98 MB</i></a>
+        <p>Versión <span data-version>1.12.8</span>, para Android 6 o superior. También <a data-apk64 href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.8/DashCore-1.12.8-arm64.apk">en 64 bits</a>.</p>
       </div>
     </div>
   </div>
@@ -212,12 +212,14 @@ details p{padding:0 0 14px}
   <h2>Todo esto cabe en tu radio</h2>
   <div class="duo">
     <ul class="lista" id="lista">
-      <li class="activo"><button type="button" aria-expanded="true" data-i="p-mapa" data-t="Mapa con la ruta en azul y el próximo giro">Motor de mapas propio</button><p>Lo hicimos nosotros, para radios con 1 GB de memoria. Descargas tu país y te guía con voz aunque no haya señal. Hay mapas de 83 países.</p></li>
-      <li><button type="button" aria-expanded="false" data-i="p-youtube" data-t="Estilo Media Deck con accesos, espacio para YouTube, mapa y datos">YouTube en el tablero</button><p>Media Deck, uno de los dos estilos Premium nuevos, abre YouTube junto al mapa. Al pasar de 8 km/h el video se cubre y el sonido sigue.</p></li>
+      <li class="activo"><button type="button" aria-expanded="true" data-i="p-mapa" data-t="Mapa con la ruta en azul y el próximo giro">Motor de mapas propio</button><p>Lo hicimos nosotros, para radios con 1 GB de memoria. Descargas tu región y te guía con voz aunque no haya señal. Hay mapas de 83 países.</p></li>
+      <li><button type="button" aria-expanded="false" data-i="p-via-alta" data-t="Estilo Vía Alta 3D con la ciudad en relieve, el vehículo desde arriba, música y velocidad">26 estilos, todos gratis</button><p>Vía Alta 3D es el más nuevo. En los que llevan widgets los mueves, agrandas y coloreas, y cambias también el reproductor, el fondo y el mapa.</p></li>
+      <li><button type="button" aria-expanded="false" data-i="p-youtube" data-t="Estilo Media Deck con accesos, espacio para YouTube, mapa y datos">YouTube en el tablero</button><p>El estilo Media Deck abre YouTube junto al mapa. Al pasar de 8 km/h el video se cubre y el sonido sigue.</p></li>
       <li><button type="button" aria-expanded="false" data-i="p-radio" data-t="Lista de emisoras por Internet">Radio por Internet</button><p>Las emisoras de tu ciudad primero, y las del resto del mundo con el buscador. Guarda tus favoritas. También lee tu memoria USB.</p></li>
-      <li><button type="button" aria-expanded="false" data-i="p-telefono" data-t="Estilo DashCore Link con espacio para la pantalla del teléfono">Android Auto y CarPlay</button><p>Abre Android Auto con la app receptora de tu radio. CarPlay necesita un adaptador USB Carlinkit o AutoKit. Con DashLink ves tu Android por Wi-Fi.</p></li>
-      <li><button type="button" aria-expanded="false" data-i="p-moto" data-t="Tablero Moto Horizonte con marcha, velocidad y autonomía">Tableros para motos</button><p>Cuatro diseños gratis que editas a tu gusto: autonomía, viajes, brújula, cadena y aceite. La marcha y las RPM piden un OBD2 compatible.</p></li>
-      <li><button type="button" aria-expanded="false" data-i="p-vertical" data-alto="1" data-t="Estilo DashCore en una pantalla vertical">Pantallas verticales</button><p>Los 25 estilos se acomodan de pie, y cada posición guarda sus propios widgets.</p></li>
+      <li><button type="button" aria-expanded="false" data-i="p-telefono" data-t="Estilo DashCore Link con espacio para la pantalla del teléfono">Android Auto y CarPlay</button><p>Abre Android Auto con la app receptora de tu radio. CarPlay necesita un adaptador USB Carlinkit o AutoKit. Con DashCore Link ves tu Android por Wi-Fi.</p></li>
+      <li><button type="button" aria-expanded="false" data-i="p-cuidado" data-t="Recordatorios de mantenimiento con lo que falta para cada uno">Recordatorios de mantenimiento</button><p>Aceite, filtros, frenos, gomas y documentos, por distancia o por tiempo. Los editas desde tu celular con DashCore Link y te avisan los dos.</p></li>
+      <li><button type="button" aria-expanded="false" data-i="p-moto" data-t="Tablero Moto Horizonte con marcha y velocidad">Tableros para motos</button><p>Cuatro diseños que editas a tu gusto: viajes, brújula, cadena y aceite. La marcha y las RPM piden un OBD2 compatible.</p></li>
+      <li><button type="button" aria-expanded="false" data-i="p-vertical" data-alto="1" data-t="Estilo DashCore en una pantalla vertical">Pantallas verticales</button><p>Los 26 estilos se acomodan de pie, y cada posición guarda sus propios widgets.</p></li>
       <li><button type="button" aria-expanded="false" data-i="p-motor" data-t="Estilo Sporty con los datos del motor">Datos de tu motor</button><p>Con un adaptador OBD2 ves temperatura, voltaje y fallas explicadas. Sin él, el GPS ya te da velocidad y rutas.</p></li>
     </ul>
     <div class="visor"><div class="equipo" id="equipo"><div class="vista" id="vista"><img class="ve" src="assets/p-mapa.webp" width="1024" height="600" alt="Mapa con la ruta en azul y el próximo giro"></div></div></div>
@@ -225,8 +227,8 @@ details p{padding:0 0 14px}
 </div></section>
 
 <section class="parqueo" id="parqueo"><div class="caja">
-  <h2>64 vehículos, busca el tuyo</h2>
-  <p class="entrada">Toca uno para sacarlo del parqueo. Si falta el tuyo, añádelo con fotos o con un archivo 3D (.glb).</p>
+  <h2>77 vehículos, busca el tuyo</h2>
+  <p class="entrada">Toca uno para sacarlo del parqueo. En la app descargas solo el tuyo, y los modelos nuevos aparecen sin actualizarla. Si falta, añádelo con fotos o con un archivo 3D (.glb).</p>
   <div class="ficha">
     <div class="giro"><canvas id="giro" width="800" height="400" tabindex="0" role="img" aria-label="Vehículo en 3D. Gíralo con las flechas"></canvas></div>
     <div class="datos">
@@ -239,10 +241,10 @@ details p{padding:0 0 14px}
         <button type="button" aria-pressed="false" data-c="#4a5054" style="background:#4a5054" aria-label="Gris"></button>
         <button type="button" aria-pressed="false" data-c="#ffffff" style="background:#ffffff" aria-label="Blanco"></button>
       </div>
-      <label><select class="elegir" id="elegir" aria-label="Elegir vehículo por nombre"><option value="0">BAIC U5 Plus</option><option value="1">BMW S1000 RR</option><option value="2">Chevrolet Camaro SS 2016</option><option value="3">Chevrolet Corsa Sedán 2010</option><option value="4">Chevrolet Sail 2014</option><option value="5">Chrysler 200S 2014</option><option value="6">Chrysler Town & Country 2005</option><option value="7">Daihatsu Hijet Cargo</option><option value="8">Dashcore Hatch Sport</option><option value="9">Dashcore Trail Sport</option><option value="10">Dashcore Urbano</option><option value="11">Dodge Grand Caravan 2004</option><option value="12">Ford Edge 2011</option><option value="13">Ford Escape Hybrid</option><option value="14">Ford Fiesta ST 2013</option><option value="15">Ford Ranger Raptor 2019</option><option value="16">Honda Civic Si 1999</option><option value="17">Honda Civic Si 2006</option><option value="18">Honda Civic 2016</option><option value="19">Honda CR-V</option><option value="20">Honda Fit GK3 2016</option><option value="21">Hummer H3</option><option value="22">Hyundai H-1</option><option value="23">Hyundai Sonata LF 2015</option><option value="24">Hyundai Sonata Y20 / YF</option><option value="25">Hyundai Sonata 2006</option><option value="26">Hyundai Sonata 2014</option><option value="27">Hyundai Sonata 2020</option><option value="28">Hyundai Starex / iMax 2010</option><option value="29">Hyundai Tucson 2015</option><option value="30">Jeep Wrangler Rubicon 4xe 2024</option><option value="31">Kia Cerato 2014</option><option value="32">Kia K5 2012</option><option value="33">Kia Optima EX 2020</option><option value="34">Kia Optima 2015</option><option value="35">Kia Picanto 2012</option><option value="36">Kia Sportage SL 2011–2014</option><option value="37">Mazda 2 / Demio 2011</option><option value="38">Mini camión asiático</option><option value="39">Mitsubishi Lancer Evolution 2015</option><option value="40">Mitsubishi Pajero Sport 2005</option><option value="41">Mitsubishi Pajero 2005</option><option value="42">Nissan Sentra / Sylphy 2020</option><option value="43">Nissan Sentra B17</option><option value="44">Nissan Tsuru 2004</option><option value="45">Peugeot 301</option><option value="46">Renault Clio V6 2003</option><option value="47">Suzuki Jimny Sierra 2023</option><option value="48">Toyota 4Runner</option><option value="49">Toyota Corolla Cross 2021</option><option value="50">Toyota Corolla DX 1993–97</option><option value="51">Toyota Corolla KE80</option><option value="52">Toyota Corolla 2008</option><option value="53">Toyota Corolla 2020</option><option value="54">Toyota Hiace 2005</option><option value="55">Toyota Hilux 2005</option><option value="56">Toyota Noah</option><option value="57">Toyota Prius 2016</option><option value="58">Toyota RAV4</option><option value="59">Toyota Voxy GR-S 2017</option><option value="60">Volkswagen Jetta 2021</option><option value="61">Volkswagen Polo / Jetta VA3 2020</option><option value="62">Volkswagen Transporter T5</option><option value="63">Yamaha YZF-R7 2021</option></select></label>
+      <label><select class="elegir" id="elegir" aria-label="Elegir vehículo por nombre"><option value="0">BAIC U5 Plus</option><option value="1">BMW S1000 RR</option><option value="2">Chevrolet Astra 2002</option><option value="3">Chevrolet Camaro SS 2016</option><option value="4">Chevrolet Corsa Sedán 2010</option><option value="5">Chevrolet Express / GMC Savana 2003</option><option value="6">Chevrolet Sail 2014</option><option value="7">Chevrolet Spark 2010</option><option value="8">Chrysler 200S 2014</option><option value="9">Chrysler Town &amp; Country 2005</option><option value="10">Daihatsu Hijet Cargo</option><option value="11">Dashcore Hatch Sport</option><option value="12">Dashcore Trail Sport</option><option value="13">Dashcore Urbano</option><option value="14">Dodge Grand Caravan 2004</option><option value="15">Ford Edge 2011</option><option value="16">Ford Escape Hybrid</option><option value="17">Ford Fiesta ST 2013</option><option value="18">Ford Ranger Raptor 2019</option><option value="19">Honda Civic 2016</option><option value="20">Honda Civic Si 1999</option><option value="21">Honda Civic Si 2006</option><option value="22">Honda CR-V</option><option value="23">Honda Fit GK3 2016</option><option value="24">Hummer H3</option><option value="25">Hyundai H-1</option><option value="26">Hyundai Sonata 2006</option><option value="27">Hyundai Sonata 2014</option><option value="28">Hyundai Sonata 2020</option><option value="29">Hyundai Sonata LF 2015</option><option value="30">Hyundai Sonata Y20 / YF</option><option value="31">Hyundai Starex / iMax 2010</option><option value="32">Hyundai Tucson 2015</option><option value="33">Jeep Wrangler Rubicon 4xe 2024</option><option value="34">Kia Cerato 2014</option><option value="35">Kia K5 2012</option><option value="36">Kia Optima 2015</option><option value="37">Kia Optima EX 2020</option><option value="38">Kia Picanto 2012</option><option value="39">Kia Soul 2011</option><option value="40">Kia Sportage SL 2011–2014</option><option value="41">Mazda 2 / Demio 2011</option><option value="42">Mini camión asiático</option><option value="43">Mitsubishi Lancer Evolution 2015</option><option value="44">Mitsubishi Outlander</option><option value="45">Mitsubishi Outlander 2004</option><option value="46">Mitsubishi Pajero 2005</option><option value="47">Mitsubishi Pajero Sport 2005</option><option value="48">Nissan Sentra / Sylphy 2020</option><option value="49">Nissan Sentra B17</option><option value="50">Nissan Tiida 2017</option><option value="51">Nissan Tsuru 2004</option><option value="52">Nissan Versa Sedán 2015</option><option value="53">Peugeot 301</option><option value="54">Ram 1500 TRX 2021</option><option value="55">Renault Clio V6 2003</option><option value="56">Suzuki Jimny Sierra 2023</option><option value="57">Toyota 4Runner</option><option value="58">Toyota Corolla 2008</option><option value="59">Toyota Corolla 2020</option><option value="60">Toyota Corolla Cross 2021</option><option value="61">Toyota Corolla DX 1993–97</option><option value="62">Toyota Corolla KE80</option><option value="63">Toyota Hiace 2005</option><option value="64">Toyota Hilux 2005</option><option value="65">Toyota Matrix 2005</option><option value="66">Toyota Matrix 2011</option><option value="67">Toyota Noah</option><option value="68">Toyota Prius 2016</option><option value="69">Toyota RAV4</option><option value="70">Toyota Voxy GR-S 2017</option><option value="71">Volkswagen Beetle 1968</option><option value="72">Volkswagen Crafter</option><option value="73">Volkswagen Jetta 2021</option><option value="74">Volkswagen Polo / Jetta VA3 2020</option><option value="75">Volkswagen Transporter T5</option><option value="76">Yamaha YZF-R7 2021</option></select></label>
     </div>
   </div>
-  <div class="lote"><canvas id="lote" width="1920" height="1000" aria-hidden="true"></canvas></div>
+  <div class="lote"><canvas id="lote" width="2400" height="1000" aria-hidden="true"></canvas></div>
 </div></section>
 
 <section class="salida" id="instalar"><div class="grande"><div class="caja">
@@ -250,32 +252,43 @@ details p{padding:0 0 14px}
     <div class="cuerpo">
       <ol class="pasos">
         <li><b>Descarga la APK</b> en la radio, o en el teléfono y la pasas en una memoria USB.</li>
-        <li><b>Ábrela</b> con el explorador de archivos y acepta instalarla. No pide root.</li>
+        <li><b>Ábrela</b> con el explorador de archivos y acepta instalarla. No pide root. <a href="#permisos">¿Android te avisa?</a></li>
         <li><b>Elige</b> tu idioma, tu vehículo y si usarás GPS u OBD2.</li>
         <li><b>Ponla de inicio</b> para que aparezca al encender.</li>
       </ol>
       <div class="movil"><img src="assets/qr.svg" width="172" height="172" alt="Código QR de dashapk.vercel.app"><p>Escanéalo para bajarla con el teléfono.</p></div>
     </div>
     <div class="bajar">
-      <a class="descarga" data-apk href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm32.apk"><svg class="aro" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="20"/><circle class="luz" cx="23" cy="23" r="20"/><path d="M23 14v16M16.500 24l6.500 6.500 6.500-6.500"/></svg><b data-dice>Descargar</b><i data-peso>2.51 MB</i></a>
-      <p>Versión <span data-version>1.12.7</span><span data-fecha></span>. Trae 15 de sus 25 estilos; los otros 10 son Premium.<br>Si la radio no la acepta, usa <a data-apk64 href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm64.apk">la de 64 bits</a>.</p>
+      <a class="descarga" data-apk href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.8/DashCore-1.12.8-arm32.apk"><svg class="aro" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="20"/><circle class="luz" cx="23" cy="23" r="20"/><path d="M23 14v16M16.500 24l6.500 6.500 6.500-6.500"/></svg><b data-dice>Descargar</b><i data-peso>1.98 MB</i></a>
+      <p>Versión <span data-version>1.12.8</span><span data-fecha></span>. Los 26 estilos son gratis; los Premium solo piden iniciar sesión.<br>Si la radio no la acepta, usa <a data-apk64 href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.8/DashCore-1.12.8-arm64.apk">la de 64 bits</a>.</p>
     </div>
   </div></div>
 
   <div class="caja">
   <details class="novedades" id="novedades">
-    <summary>Qué trae la <span data-version>1.12.7</span></summary>
-    <ul id="notas"><li>Dos estilos premium nuevos: Night Highway y Media Deck, con espacio para YouTube.</li><li>15 vehículos nuevos. La biblioteca llega a 64.</li><li>Tu propio vehículo en 3D desde un archivo .glb.</li><li>Acabados de pintura, color de los aros y siete barras de velocidad.</li></ul>
+    <summary>Qué trae la <span data-version>1.12.8</span></summary>
+    <ul id="notas"><li>Estilo nuevo: Vía Alta 3D, con la ciudad en relieve.</li><li>Cuidado vehicular con recordatorios, también desde tu celular.</li><li>La biblioteca llega a 77 vehículos y crece sin actualizar la app.</li><li>Mapa Estilo Neon, y Waze o Google Maps al tocar el mapa.</li><li>DashCore Link detecta el teléfono y conecta solo.</li></ul>
     <p><a href="https://github.com/FRITO-SALAMI/DashCore/releases/latest">Ver la versión en GitHub</a></p>
   </details>
+
+  <div class="dudas permisos" id="permisos">
+    <h2>¿Android te avisa al instalarla?</h2>
+    <p class="intro">Les pasa a muchas apps para radios que se bajan fuera de Play Store. Estos son los motivos y todo lo que Dashcore Car puede pedirte.</p>
+    <details open><summary>Por qué sale el aviso</summary><p>Android desconfía de lo que no viene de su tienda, y Play Protect no conoce cada versión nueva. Además, Google <a href="https://developers.google.com/android/play-protect/warning-dev-guidance?hl=es-419" target="_blank" rel="noopener">bloquea en algunos países</a> las apps bajadas de Internet que pueden pedir acceso a notificaciones. Dashcore Car lo usa para controlar la música de otras apps. El aviso se basa en eso; no significa por sí solo que tenga un virus.</p></details>
+    <details open><summary>Qué permisos pide</summary><ul><li><b>Ubicación:</b> mapa, velocidad, clima y emisoras cercanas.</li><li><b>Bluetooth:</b> OBD2, sensores de gomas y suspensión.</li><li><b>Música y archivos:</b> tu memoria USB, fotos y fondos.</li><li><b>Notificaciones:</b> recordatorios y guía.</li><li><b>Acceso a notificaciones:</b> opcional, solo para la música. No guarda ni envía tus otros avisos.</li><li><b>Batería sin restricciones:</b> que el radio no cierre el tablero.</li></ul></details>
+    <details open><summary>Qué no pide</summary><p>SMS, llamadas, contactos, cámara, micrófono, accesibilidad ni root. Puedes negar cualquier permiso: solo deja de funcionar lo que depende de él.</p></details>
+    <details open><summary>Qué hacer si la bloquea</summary><p>Comprueba que la bajaste de esta página. Si Play Protect ofrece analizarla, acepta. Si no te deja seguir, no lo apagues: <a href="https://github.com/FRITO-SALAMI/DashCore/issues/new/choose">mándanos una foto del aviso</a> y lo reclamamos ante Google.</p></details>
+  </div>
 
   <div class="dudas" id="dudas">
     <h2>Si algo no sale</h2>
     <details><summary>¿Funciona en mi radio?</summary><p>Si tiene Android 6 o superior y al menos 1 GB de memoria, sí. Algunos radios anuncian un Android más nuevo del que llevan.</p></details>
-    <details><summary>Dice «aplicación no compatible»</summary><p>Prueba <a data-apk64 href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm64.apk">la de 64 bits</a>. Si tampoco se instala, puede que tu Android sea anterior al 6.</p></details>
+    <details><summary>Dice «aplicación no compatible»</summary><p>Prueba <a data-apk64 href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.8/DashCore-1.12.8-arm64.apk">la de 64 bits</a>. Si tampoco se instala, puede que tu Android sea anterior al 6.</p></details>
     <details><summary>Al encender sale el menú de fábrica</summary><p>Pulsa Inicio, elige Dashcore Car y después «Siempre». Si insiste, activa «Inicio y persistencia» en los ajustes.</p></details>
     <details><summary>No suena la música por Bluetooth</summary><p>Muchos radios necesitan que abras primero su propia app de música Bluetooth. Vuelve con Inicio, no con Atrás.</p></details>
     <details><summary>El mapa no me encuentra</summary><p>Revisa el permiso de ubicación y que la antena GPS esté conectada detrás de la radio y vea el cielo.</p></details>
+    <details><summary>¿Cuesta algo?</summary><p>No. La app, los 26 estilos y los 77 vehículos son gratis. Los estilos Premium solo piden iniciar sesión.</p></details>
+    <details><summary>¿Cómo pongo mi teléfono en la radio?</summary><p>Instala <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.8/DashCore-Link-1.2.0.apk">DashCore Link</a> en tu Android y conéctalo a la misma red que la radio. Desde ahí también editas el mantenimiento.</p></details>
     <details><summary>¿Pierdo mis ajustes al actualizar?</summary><p>No. Instala la versión nueva encima de la que tienes.</p></details>
   </div>
 </div></section>
@@ -289,7 +302,7 @@ details p{padding:0 0 14px}
 <script>
 /* Escrito para navegadores antiguos: muchos radios abren esta página con Android 6. */
 (function () {
-  var CARS = [["baic_u5_plus","BAIC U5 Plus"],["bmw_moto_s1000_rr","BMW S1000 RR"],["chevrolet_camaro_z28_2014","Chevrolet Camaro SS 2016"],["chevrolet_corsa_sedan_2010","Chevrolet Corsa Sedán 2010"],["chevrolet_sail_2014","Chevrolet Sail 2014"],["chrysler_200s_2014","Chrysler 200S 2014"],["chrysler_town_country_2005","Chrysler Town & Country 2005"],["daihatsu_hijet","Daihatsu Hijet Cargo"],["dashcore_hatch","Dashcore Hatch Sport"],["dashcore_moto_trail","Dashcore Trail Sport"],["dashcore_urbano","Dashcore Urbano"],["dodge_caravan_2004","Dodge Grand Caravan 2004"],["ford_edge_2011","Ford Edge 2011"],["ford_escape_hybrid","Ford Escape Hybrid"],["ford_fiesta_st_2013","Ford Fiesta ST 2013"],["ford_ranger_raptor_2019","Ford Ranger Raptor 2019"],["honda_civic_si_1999","Honda Civic Si 1999"],["honda_civic_si_2006","Honda Civic Si 2006"],["civic_2016","Honda Civic 2016"],["honda_crv","Honda CR-V"],["honda_fit_2016","Honda Fit GK3 2016"],["hummer_h3","Hummer H3"],["h1","Hyundai H-1"],["hyundai_sonata_glb","Hyundai Sonata LF 2015"],["sonata_y20","Hyundai Sonata Y20 / YF"],["hyundai_sonata_2006","Hyundai Sonata 2006"],["hyundai_sonata_2014","Hyundai Sonata 2014"],["hyundai_sonata_2020","Hyundai Sonata 2020"],["hyundai_starex_2010","Hyundai Starex / iMax 2010"],["hyundai_tucson_2015","Hyundai Tucson 2015"],["jeep_wrangler_4xe_2024","Jeep Wrangler Rubicon 4xe 2024"],["kia_cerato_2014","Kia Cerato 2014"],["kia_k5_2012","Kia K5 2012"],["kia_optima_2020","Kia Optima EX 2020"],["optima_2015","Kia Optima 2015"],["kia_picanto_2012","Kia Picanto 2012"],["kia_sportage_2011","Kia Sportage SL 2011–2014"],["mazda_2_2011","Mazda 2 / Demio 2011"],["asian_mini_truck","Mini camión asiático"],["mitsubishi_lancer_evolution_2015","Mitsubishi Lancer Evolution 2015"],["mitsubishi_pajero_sport_2005","Mitsubishi Pajero Sport 2005"],["mitsubishi_pajero_2005","Mitsubishi Pajero 2005"],["nissan_sentra_2020","Nissan Sentra / Sylphy 2020"],["nissan_sentra_b17","Nissan Sentra B17"],["nissan_tsuru_2004","Nissan Tsuru 2004"],["peugeot_301_glb","Peugeot 301"],["renault_clio_v6_2003","Renault Clio V6 2003"],["suzuki_jimny_2023","Suzuki Jimny Sierra 2023"],["toyota_4runner","Toyota 4Runner"],["toyota_corolla_cross_2021","Toyota Corolla Cross 2021"],["toyota_corolla_mk7","Toyota Corolla DX 1993–97"],["toyota_corolla_ke80","Toyota Corolla KE80"],["toyota_corolla_2008","Toyota Corolla 2008"],["toyota_corolla_2020","Toyota Corolla 2020"],["toyota_hiace_2005","Toyota Hiace 2005"],["toyota_hilux_2005","Toyota Hilux 2005"],["toyota_noah","Toyota Noah"],["toyota_prius_2016","Toyota Prius 2016"],["toyota_rav4","Toyota RAV4"],["toyota_voxy_2017","Toyota Voxy GR-S 2017"],["volkswagen_jetta_2021","Volkswagen Jetta 2021"],["volkswagen_jetta_va3_2020","Volkswagen Polo / Jetta VA3 2020"],["volkswagen_transporter_t5","Volkswagen Transporter T5"],["yamaha_yzf_2021","Yamaha YZF-R7 2021"]];
+  var CARS = [["baic_u5_plus","BAIC U5 Plus"],["bmw_moto_s1000_rr","BMW S1000 RR"],["chevrolet_astra_2002","Chevrolet Astra 2002"],["chevrolet_camaro_z28_2014","Chevrolet Camaro SS 2016"],["chevrolet_corsa_sedan_2010","Chevrolet Corsa Sedán 2010"],["chevrolet_express_2003","Chevrolet Express / GMC Savana 2003"],["chevrolet_sail_2014","Chevrolet Sail 2014"],["chevrolet_spark_2010","Chevrolet Spark 2010"],["chrysler_200s_2014","Chrysler 200S 2014"],["chrysler_town_country_2005","Chrysler Town & Country 2005"],["daihatsu_hijet","Daihatsu Hijet Cargo"],["dashcore_hatch","Dashcore Hatch Sport"],["dashcore_moto_trail","Dashcore Trail Sport"],["dashcore_urbano","Dashcore Urbano"],["dodge_caravan_2004","Dodge Grand Caravan 2004"],["ford_edge_2011","Ford Edge 2011"],["ford_escape_hybrid","Ford Escape Hybrid"],["ford_fiesta_st_2013","Ford Fiesta ST 2013"],["ford_ranger_raptor_2019","Ford Ranger Raptor 2019"],["civic_2016","Honda Civic 2016"],["honda_civic_si_1999","Honda Civic Si 1999"],["honda_civic_si_2006","Honda Civic Si 2006"],["honda_crv","Honda CR-V"],["honda_fit_2016","Honda Fit GK3 2016"],["hummer_h3","Hummer H3"],["h1","Hyundai H-1"],["hyundai_sonata_2006","Hyundai Sonata 2006"],["hyundai_sonata_2014","Hyundai Sonata 2014"],["hyundai_sonata_2020","Hyundai Sonata 2020"],["hyundai_sonata_glb","Hyundai Sonata LF 2015"],["sonata_y20","Hyundai Sonata Y20 / YF"],["hyundai_starex_2010","Hyundai Starex / iMax 2010"],["hyundai_tucson_2015","Hyundai Tucson 2015"],["jeep_wrangler_4xe_2024","Jeep Wrangler Rubicon 4xe 2024"],["kia_cerato_2014","Kia Cerato 2014"],["kia_k5_2012","Kia K5 2012"],["optima_2015","Kia Optima 2015"],["kia_optima_2020","Kia Optima EX 2020"],["kia_picanto_2012","Kia Picanto 2012"],["kia_soul_2011","Kia Soul 2011"],["kia_sportage_2011","Kia Sportage SL 2011–2014"],["mazda_2_2011","Mazda 2 / Demio 2011"],["asian_mini_truck","Mini camión asiático"],["mitsubishi_lancer_evolution_2015","Mitsubishi Lancer Evolution 2015"],["mitsubishi_outlander","Mitsubishi Outlander"],["mitsubishi_outlander_2004","Mitsubishi Outlander 2004"],["mitsubishi_pajero_2005","Mitsubishi Pajero 2005"],["mitsubishi_pajero_sport_2005","Mitsubishi Pajero Sport 2005"],["nissan_sentra_2020","Nissan Sentra / Sylphy 2020"],["nissan_sentra_b17","Nissan Sentra B17"],["nissan_tiida_2017","Nissan Tiida 2017"],["nissan_tsuru_2004","Nissan Tsuru 2004"],["nissan_versa_2015","Nissan Versa Sedán 2015"],["peugeot_301_glb","Peugeot 301"],["ram_1500_trx_2021","Ram 1500 TRX 2021"],["renault_clio_v6_2003","Renault Clio V6 2003"],["suzuki_jimny_2023","Suzuki Jimny Sierra 2023"],["toyota_4runner","Toyota 4Runner"],["toyota_corolla_2008","Toyota Corolla 2008"],["toyota_corolla_2020","Toyota Corolla 2020"],["toyota_corolla_cross_2021","Toyota Corolla Cross 2021"],["toyota_corolla_mk7","Toyota Corolla DX 1993–97"],["toyota_corolla_ke80","Toyota Corolla KE80"],["toyota_hiace_2005","Toyota Hiace 2005"],["toyota_hilux_2005","Toyota Hilux 2005"],["toyota_matrix_2005","Toyota Matrix 2005"],["toyota_matrix_2011","Toyota Matrix 2011"],["toyota_noah","Toyota Noah"],["toyota_prius_2016","Toyota Prius 2016"],["toyota_rav4","Toyota RAV4"],["toyota_voxy_2017","Toyota Voxy GR-S 2017"],["volkswagen_beetle_1968","Volkswagen Beetle 1968"],["volkswagen_crafter","Volkswagen Crafter"],["volkswagen_jetta_2021","Volkswagen Jetta 2021"],["volkswagen_jetta_va3_2020","Volkswagen Polo / Jetta VA3 2020"],["volkswagen_transporter_t5","Volkswagen Transporter T5"],["yamaha_yzf_2021","Yamaha YZF-R7 2021"]];
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var raf = window.requestAnimationFrame || function (f) { return setTimeout(f, 33); };
   function id(n) { return document.getElementById(n); }
@@ -426,23 +439,23 @@ details p{padding:0 0 14px}
   CARS.forEach(function (c, k) { if (c[0] === 'toyota_rav4') pickd = k; });
   function drawLot() {
     if (!sheet) return; var k, x, y, q;
-    lx.fillStyle = '#3a3d40'; lx.fillRect(0, 0, 1920, 1000);
-    lx.fillStyle = '#ffc31f'; for (k = 0; k < 9; k++) lx.fillRect(60 + k * 224, 497, 96, 7);
-    lx.fillStyle = '#eceeec'; for (k = 0; k < 4; k++) for (x = 0; x <= 16; x++) lx.fillRect(Math.min(1915, x * SW), TOP[k] + 8, 5, 196);
-    lx.fillRect(0, 209, 1920, 5); lx.fillRect(0, 785, 1920, 5);
-    for (k = 0; k < CARS.length; k++) { x = k % 16 * SW; y = TOP[(k - k % 16) / 16]; if (k === pickd) { lx.fillStyle = '#ffc31f'; lx.fillRect(x + 5, y + 8, SW - 5, 196); } lx.drawImage(painted, k % 16 * CW, (k - k % 16) / 16 * CH, CW, CH, x + 10, y, CW, CH); }
-    q = CW * 1; if (lane > -220) { lx.save(); lx.translate(lane, 455); lx.rotate(Math.PI / 2); lx.drawImage(painted, pickd % 16 * CW, (pickd - pickd % 16) / 16 * CH, CW, CH, -52, -106, 104 * .9, 212 * .9); lx.restore(); }
+    lx.fillStyle = '#3a3d40'; lx.fillRect(0, 0, 2400, 1000);
+    lx.fillStyle = '#ffc31f'; for (k = 0; k < 11; k++) lx.fillRect(60 + k * 224, 497, 96, 7);
+    lx.fillStyle = '#eceeec'; for (k = 0; k < 4; k++) for (x = 0; x <= 20; x++) lx.fillRect(Math.min(2395, x * SW), TOP[k] + 8, 5, 196);
+    lx.fillRect(0, 209, 2400, 5); lx.fillRect(0, 785, 2400, 5);
+    for (k = 0; k < CARS.length; k++) { x = k % 20 * SW; y = TOP[(k - k % 20) / 20]; if (k === pickd) { lx.fillStyle = '#ffc31f'; lx.fillRect(x + 5, y + 8, SW - 5, 196); } lx.drawImage(painted, k % 20 * CW, (k - k % 20) / 20 * CH, CW, CH, x + 10, y, CW, CH); }
+    q = CW * 1; if (lane > -220) { lx.save(); lx.translate(lane, 455); lx.rotate(Math.PI / 2); lx.drawImage(painted, pickd % 20 * CW, (pickd - pickd % 20) / 20 * CH, CW, CH, -52, -106, 104 * .9, 212 * .9); lx.restore(); }
   }
-  var MIX = ['#c4161c', '#e8ebec', '#1b62c9', '#4a5054', '#d9dcdd', '#f0b400', '#0f7a5a', '#8d1b2e', '#6fa8d6', '#e2641a', '#2b3a55', '#b9bec1'], own = CARS.map(function (c, k) { return MIX[(k * 7 + (k - k % 16) / 16 * 3) % MIX.length]; });
+  var MIX = ['#c4161c', '#e8ebec', '#1b62c9', '#4a5054', '#d9dcdd', '#f0b400', '#0f7a5a', '#8d1b2e', '#6fa8d6', '#e2641a', '#2b3a55', '#b9bec1'], own = CARS.map(function (c, k) { return MIX[(k * 7 + (k - k % 20) / 20 * 3) % MIX.length]; });
   own[pickd] = body;
   function repaint() {
     if (!sheet) return; var W = sheet.width, H = sheet.height, t = document.createElement('canvas'), y = t.getContext('2d'), x, k; painted.width = W; painted.height = H; x = painted.getContext('2d'); x.drawImage(sheet, 0, 0);
-    if (sheetMask) { t.width = W; t.height = H; for (k = 0; k < CARS.length; k++) { y.fillStyle = own[k]; y.fillRect(k % 16 * CW, (k - k % 16) / 16 * CH, CW, CH); } y.globalCompositeOperation = 'destination-in'; y.drawImage(sheetMask, 0, 0, W, H); x.globalCompositeOperation = 'multiply'; x.drawImage(t, 0, 0); }
+    if (sheetMask) { t.width = W; t.height = H; for (k = 0; k < CARS.length; k++) { y.fillStyle = own[k]; y.fillRect(k % 20 * CW, (k - k % 20) / 20 * CH, CW, CH); } y.globalCompositeOperation = 'destination-in'; y.drawImage(sheetMask, 0, 0, W, H); x.globalCompositeOperation = 'multiply'; x.drawImage(t, 0, 0); }
     drawLot();
   }
   function mark() { each('#pinturas button', function (o) { o.setAttribute('aria-pressed', o.getAttribute('data-c') === body ? 'true' : 'false'); }); }
   /* El elegido pasa por el pasillo. */
-  function drive() { if (calm) { lane = -220; return drawLot(); } lane = -200; var t0 = null; var me = ++drive.n; raf(function f(t) { if (me === drive.n) { if (t0 === null) t0 = t; lane = -200 + (t - t0) * 1.15; if (lane > 2100) lane = -220; drawLot(); if (lane > -220) raf(f); } }); }
+  function drive() { if (calm) { lane = -220; return drawLot(); } lane = -200; var t0 = null; var me = ++drive.n; raf(function f(t) { if (me === drive.n) { if (t0 === null) t0 = t; lane = -200 + (t - t0) * 1.15; if (lane > 2600) lane = -220; drawLot(); if (lane > -220) raf(f); } }); }
   drive.n = 0;
 
   var turn = id('giro'), tcan = document.createElement('canvas'), tx = turn.getContext('2d'), ready = {}, car = null, angle = 4, grab = null, from = 0, moved = false;
@@ -463,7 +476,7 @@ details p{padding:0 0 14px}
     image('assets/parqueo.webp', function (i) { sheet = i; repaint(); image('assets/parqueo-p.webp', function (m) { sheetMask = m; repaint(); }); }); show(pickd, true);
   }
   window.addEventListener('scroll', wake); wake();
-  lot.addEventListener('click', function (e) { var r = lot.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 1920, y = (e.clientY - r.top) / r.height * 1000, k; for (k = 3; k >= 0; k--) if (y >= TOP[k] && y < TOP[k] + 212) { show(k * 16 + Math.min(15, Math.floor(x / SW))); var g = turn.getBoundingClientRect(); if (g.top < 0) window.scrollBy(0, g.top - 20); return; } });
+  lot.addEventListener('click', function (e) { var r = lot.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 2400, y = (e.clientY - r.top) / r.height * 1000, k; for (k = 3; k >= 0; k--) if (y >= TOP[k] && y < TOP[k] + 212) { show(k * 20 + Math.min(19, Math.floor(x / SW))); var g = turn.getBoundingClientRect(); if (g.top < 0) window.scrollBy(0, g.top - 20); return; } });
   id('elegir').addEventListener('change', function () { show(+this.value); });
   choose('pinturas', function (c) { body = own[pickd] = c; repaint(); drawTurn(); if (CARS[pickd][0] === 'toyota_rav4') { redo(); dirty = true; } });
   function start(x) { grab = x; from = angle; moved = true; } function move(x) { if (grab === null) return; angle = from - (x - grab) / 12; drawTurn(); }
@@ -502,7 +515,7 @@ details p{padding:0 0 14px}
     j.assets.forEach(function (a) {
       if (/^DashCore.*arm32\.apk$/.test(a.name)) { r.apk = a.browser_download_url; r.bytes = a.size; }
       if (/^DashCore.*arm64\.apk$/.test(a.name)) r.apk64 = a.browser_download_url;
-      if (/^DashLink.*\.apk$/.test(a.name)) r.link = a.browser_download_url;
+      if (/^Dash(?:Link|Core-Link).*\.apk$/.test(a.name)) r.link = a.browser_download_url;
     });
     return r.apk ? r : null;
   }

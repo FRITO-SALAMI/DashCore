@@ -1,5 +1,39 @@
 # Novedades de Dashcore Car
 
+## 1.12.8
+
+- **Estilo Neon** para el mapa, en Capas → Diseño: ciudad añil con edificios en 3D, ruta rosa con resplandor, brújula que gira alrededor del carro, iconos en los sitios y tarjetas de giro, viaje y velocidad como en un videojuego. La ruta rosa es fija y no toma el color del estilo. Los mapas descargados no traen edificios: se completan con Internet y quedan guardados para la próxima vez.
+- Estilo premium nuevo: **Vía Alta 3D**. Ciudad en relieve con la ruta y el próximo giro, tu vehículo visto desde arriba, reloj con temperatura, música sobre los colores de la carátula y velocidad con luz ámbar. El mapa sale oscuro; para verlo claro elige Día en el tema del mapa. Funciona en horizontal y vertical.
+- 13 vehículos nuevos: Volkswagen Beetle 1968 y Crafter, Chevrolet Astra 2002, Spark 2010 y Express / GMC Savana 2003, Ram 1500 TRX 2021, Nissan Tiida 2017 y Versa Sedán 2015, Kia Soul 2011, Toyota Matrix 2005 y 2011, y Mitsubishi Outlander 2004 y Outlander. Traen 36 ángulos, pintura y cristales editables y su vista en el mapa. La biblioteca llega a 77.
+- Radios con poca memoria: el giro 3D da prioridad a los ángulos que se ven, la pintura del vehículo se calcula por franjas y el tablero carga las imágenes según la memoria disponible. En segundo plano se sueltan los fotogramas del giro.
+- Música: una carátula dañada ya no se reintenta sin parar, la biblioteca USB busca otras portadas y en radios FYT cada botón se envía una sola vez.
+- Acabados Madera, Aluminio y Mármol más suaves, y nuevas escenas en las animaciones Mirador de ámbar y Salón privado.
+- **DashCore Link conecta de verdad.** El teléfono esperaba al radio y el radio al teléfono, y el aviso del GPS tapaba el estado y el código de la conexión. Ahora el radio busca tu teléfono en cualquier red local (punto Wi-Fi, el mismo Wi-Fi, Bluetooth o USB) y, al encontrarlo, pregunta a pantalla completa si quieres cambiar a DashCore Link. Ya no pide sesión en el radio.
+- App DashCore Link 1.2.0: pantalla nueva con el estado de la conexión, los tres pasos y un botón fijo para empezar. Sin inicio de sesión ni permiso de cámara, y con botón para donar por Ko-fi o PayPal. Se retira «Iniciar sesión con QR» del radio, que dependía de esa cuenta.
+- Desliza desde el borde de abajo hacia el centro y sale una barra con todas las aplicaciones del radio, las últimas usadas primero. Funciona en todos los estilos.
+- Doble toque: el primer toque ya no abre la opción que está debajo, y en el menú lateral tampoco al cerrarlo con dos toques.
+- El taller y las opciones del vehículo se abren solo al mantener pulsado, no al tocar su nombre o su imagen.
+- Reproductor USB: recupera la canción, el minuto y la lista al encender el radio, también si Android cambia la dirección de la memoria. Con el engranaje junto al volumen eliges color, fondo, lado, ancho y tamaño de botones y lista, y si quieres que siga sonando solo.
+- Botones de música más grandes en todos los estilos. Al quitar los bordes quedan solo los iconos, sin fondo negro.
+- Night Highway: la música queda bajo la carretera, temperatura y voltaje crecen, y hay dos espacios con «+» para una app o función. La carretera se mueve más con la velocidad y se curva al girar. Si ya moviste tus widgets, usa Restablecer para ver la distribución nueva.
+- Media Deck: la primera vez que tocas el espacio de YouTube eliges qué se abre ahí, y «Cambiar app» lo cambia después.
+- Road Atlas: al encender las luces, el vehículo pasa a verse desde arriba con sus haces.
+- Mapa pequeño de los estilos: siempre usa la flecha, con el color del estilo, y ya no carga el vehículo 3D.
+- Menú lateral: un punto rojo en Actualizaciones cuando hay algo nuevo.
+- La guía de gestos aparece al terminar la configuración inicial, por cualquier camino, y enseña también la barra de apps.
+- Estilos de moto: se quita Autonomía. Estilo DashCore: se quita el botón «Mi estilo».
+- El widget «Acceso directo a App» vuelve a funcionar, y cambiar de estilo ya no borra los widgets de otras apps.
+- Se retira el servicio de accesibilidad, que Google Play Protect trata como riesgo. La ubicación y el Bluetooth se piden una sola vez, juntos, al llegar al tablero por primera vez; el resto, al usar cada función. En algún radio sin controles de música estándar, los botones de reproducción pueden dejar de responder.
+- Ajustes → Mapas y navegación → **Mapa**: elige qué se abre al tocar el mapa, el de DashCore (de fábrica), Waze o Google Maps. La otra app funciona por su cuenta y el mapa pequeño del tablero sigue siendo el de DashCore. Si no está instalada, se abre el de DashCore.
+- Instalador más ligero y arranque más rápido: el catálogo de vehículos ya no lleva la lista de archivos de cada uno, que ahora se lee del propio vehículo al descargarlo, y las imágenes de la biblioteca llegan por Internet al abrirla.
+- **La biblioteca de vehículos crece sin actualizar la app.** Con Internet, DashCore consulta si hay vehículos nuevos o mejorados, los muestra en la biblioteca con su imagen y descarga solo el que elijas.
+- **Cuidado vehicular nuevo.** Un cuestionario de preguntas con botones grandes y teclado propio: kilometraje en km o millas, aceite, filtros, bujías, frenos, refrigerante, transmisión, correa, gomas, batería y documentos. El botón «?» explica los datos promedio. Cada parte avisa en el tablero cuando se acerca y cuando ya toca, por distancia o por tiempo.
+- **Tu mantenimiento desde el celular.** DashCore Link tiene una pestaña nueva, Mi vehículo: agrega y cambia ahí el kilometraje, los recordatorios, la fecha del último servicio y los datos de tu taller, con el teclado del teléfono. Aparece en el radio y lo del radio aparece en el celular. Se conectan una vez, con un código, desde Cuidado vehicular → Editar desde el celular. Después se ponen al día solos cuando la app está abierta en la misma red; lo que edites lejos del radio espera guardado. Va cifrado por tu red, sin cuenta ni Internet. El celular también avisa cuando un mantenimiento se acerca o ya toca, aunque el vehículo esté apagado.
+- Cuidado vehicular: un botón activa de una vez los avisos que faltan con los datos promedio, contando desde hoy.
+- **Encendidos.** Si lo activas, cada vez que enciendes el vehículo DashCore cuenta el tiempo encendido, lo recorrido, el tiempo detenido y la velocidad, y guarda un resumen. Conserva solo hoy y ayer, y no sale del radio. Puede preguntar cada vez o registrar siempre. Viene apagado.
+- Acabado de pintura **Fábrica** en el taller, y texturas de carbono, madera, aluminio, cuero y mármol más reales en Editar → Acabados.
+- Ajustes → Mapas: se quita «Online + caché», que hacía lo mismo que «Automático». Quien la tenía elegida sigue igual.
+
 ## 1.12.7 · 26 de diciembre de 2026
 
 - Dos estilos premium nuevos en la tienda. **Night Highway**: velocímetro de 0 a 200 con tu vehículo debajo, visto desde atrás en una carretera que avanza según tu velocidad, y el mapa en un recuadro arriba a la derecha. **Media Deck**: barra de cinco accesos a tu gusto, un espacio para ver YouTube o abrir la app que elijas, el mapa a la derecha y velocidad, temperatura, voltaje y música abajo. Ya son 25 estilos, y los dos funcionan en horizontal y vertical.

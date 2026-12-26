@@ -1,9 +1,9 @@
 <div align="center">
   <a href="https://dashapk.vercel.app/"><img src="assets/portada.webp" alt="Dashcore Car, el tablero que tu radio no traía: velocidad, mapas, música y tu propio carro en la pantalla de tu radio Android" width="100%"></a>
   <br><br>
-  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm32.apk"><img src="https://img.shields.io/badge/DESCARGAR_PARA_MI_RADIO-32_BITS-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar Dashcore Car para radios Android, 32 bits" height="42"></a>
+  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.8/DashCore-1.12.8-arm32.apk"><img src="https://img.shields.io/badge/DESCARGAR_PARA_MI_RADIO-32_BITS-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar Dashcore Car para radios Android, 32 bits" height="42"></a>
   &nbsp;
-  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm64.apk"><img src="https://img.shields.io/badge/64_BITS-142c3b?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar Dashcore Car de 64 bits, solo si la de 32 no se instala" height="42"></a>
+  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.8/DashCore-1.12.8-arm64.apk"><img src="https://img.shields.io/badge/64_BITS-142c3b?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar Dashcore Car de 64 bits, solo si la de 32 no se instala" height="42"></a>
   &nbsp;
   <a href="https://dashapk.vercel.app/"><img src="https://img.shields.io/badge/P%C3%81GINA_OFICIAL-142c3b?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="Página oficial de Dashcore Car" height="42"></a>
   <br><br>
@@ -15,9 +15,20 @@
   <b>Español</b> · <a href="README.en.md">English</a> &nbsp;|&nbsp; <a href="INSTALLATION.md">Instalar</a> · <a href="USER_GUIDE.md">Guía de uso</a> · <a href="SOLUCIONES.md">Soluciones</a> · <a href="FAQ.md">Preguntas</a> · <a href="CHANGELOG.md">Novedades</a>
 </div>
 
-**Dashcore Car** convierte la pantalla Android de tu carro en un tablero de verdad: velocidad, música, mapas sin conexión, datos del motor y tu propio vehículo en 3D. Se instala como cualquier app, pesa unos 2 MB y está hecha para radios con 1 GB de RAM o menos. Si no te gusta, la quitas y tu radio queda como estaba.
+**Dashcore Car** convierte la pantalla Android de tu carro en un tablero de verdad: velocidad, mapas sin conexión, música, datos del motor, mantenimiento y tu propio vehículo en 3D. Se instala como cualquier app. Si no te gusta, la quitas y tu radio queda como estaba.
 
-**Contenido:** [Lo que hace](#lo-que-hace) · [Estilos](#25-estilos-para-tu-pantalla) · [Vehículos](#tu-vehículo) · [DashLink](#dashlink-tu-teléfono-en-la-radio) · [Instalación](#instalación) · [Compatibilidad](#compatibilidad) · [Preguntas](#preguntas-frecuentes) · [Apoya](#apoya-el-proyecto)
+<table>
+<tr>
+<td align="center" width="25%"><h3>1.98 MB</h3><sub>Todo el instalador.<br>Menos que una foto del teléfono.</sub></td>
+<td align="center" width="25%"><h3>26 estilos</h3><sub>Todos gratis,<br>también los Premium.</sub></td>
+<td align="center" width="25%"><h3>77 vehículos</h3><sub>En 3D, con tu color<br>de pintura y de aros.</sub></td>
+<td align="center" width="25%"><h3>83 países</h3><sub>Mapas y rutas<br>sin conexión.</sub></td>
+</tr>
+</table>
+
+Pesa tan poco porque solo trae lo necesario: tu vehículo, tu mapa y tu idioma se descargan una vez, cuando los eliges, y después funcionan sin Internet. Está hecha para radios con 1 GB de RAM o menos.
+
+**Contenido:** [Lo que hace](#lo-que-hace) · [Novedades](#lo-nuevo-en-la-1128) · [Edítalo todo](#edítalo-todo) · [Estilos](#26-estilos-todos-gratis) · [Vehículos](#tu-vehículo) · [Celular](#dashcore-link-tu-celular-y-tu-radio) · [DashLeague](#dashleague-el-ranking-de-conductores) · [Instalación](#instalación) · [Permisos](#permisos-y-avisos-al-instalar) · [Compatibilidad](#compatibilidad) · [Preguntas](#preguntas-frecuentes)
 
 ## Lo que hace
 
@@ -51,20 +62,48 @@
 | 🧭 **Mapas sin conexión** | 83 países divididos en regiones. Busca, traza la ruta y síguela sin Internet, en 2D o 3D. Si falta mapa para llegar, **Descargar y guiarme** lo baja y empieza solo. |
 | 🗣️ **Voz de navegación** | Giros, rotondas, radares, pare y peajes, con voces grabadas en español, inglés, francés, alemán y portugués. |
 | 📻 **Radio por Internet** | Emisoras ordenadas por cercanía, con frecuencia, canción y favoritas. La radio FM de tu equipo queda a un botón. |
-| 🎵 **Tu música** | Sigue al reproductor que suena: Bluetooth, Android Auto o las apps de la radio. Para la memoria USB trae su propio reproductor. |
+| 🎵 **Tu música** | Sigue al reproductor que suena: Bluetooth, Android Auto o las apps de la radio. |
+| 💾 **Reproductor local** | Lee tu memoria USB por canciones, álbumes, artistas y carpetas. Al encender el radio vuelve a la misma canción y al mismo minuto. |
 | ⏱️ **Velocidad y motor** | Velocidad por GPS, sin comprar nada. Con un adaptador OBD2, también temperatura, voltaje y RPM. |
-| 🔔 **Avisos** | Suenan al pasar de 120 km/h o si el motor llega a 94 °C. Tú pones los límites. |
+| 🔔 **Aviso de velocidad máxima** | Suena al pasar de 120 km/h, o si el motor llega a 94 °C. Tú pones los límites o lo apagas. |
 | 🔧 **Diagnóstico** | Lee los códigos de falla y explica 119 de ellos en español, sin conexión. |
 | 🛞 **Presión de gomas** | Con receptor TPMS por USB o Bluetooth, cada lectura aparece junto a su rueda. |
 | ↕️ **Suspensión de aire** | Sube o baja cada goma, eje o lado por Bluetooth, desde un panel en cualquier estilo. Muestra tu propia foto según la altura del carro. *Función en pruebas.* |
-| 🎨 **A tu manera** | Mueve, cambia y colorea los widgets, los fondos y las fuentes. Puedes volver al diseño original cuando quieras. |
-| 🧰 **Cuidado del vehículo** | Odómetro y recordatorios del cambio de aceite. |
+| 🎨 **Todo editable** | Tableros, widgets, reproductor, mapa y vehículo: posición, tamaño, colores, fondos y fuentes. Puedes volver al diseño original cuando quieras. |
+| 🧰 **Cuidado vehicular** | Kilometraje y recordatorios de aceite, filtros, bujías, frenos, gomas, batería y documentos. Avisa en el radio y en tu celular, por distancia o por tiempo. |
+| 🔑 **Encendidos** | Si lo activas, resume cada recorrido: tiempo encendido, distancia, paradas y velocidad. Guarda solo hoy y ayer. |
+| 🏆 **DashLeague** | Un ranking de conductores con los kilómetros que recorres. Es opcional. |
 | 📱 **Android Auto** | Abre la app receptora de tu radio al conectar el teléfono y deja que hable una sola guía. |
 | 🌍 **7 idiomas** | Español, inglés, portugués, francés, italiano, alemán y ruso. |
 
-### Un mapa hecho para radios modestos
+## Lo nuevo en la 1.12.8
 
-El motor de mapa es de Dashcore Car, hecho para los radios Android chinos con poca memoria.
+<p align="center"><img src="assets/estilos/via_alta.webp" alt="Vía Alta 3D: ciudad en relieve con la ruta, el vehículo visto desde arriba, música, reloj y velocidad" width="85%"></p>
+
+- **Vía Alta 3D**, un estilo nuevo con la ciudad en relieve, tu vehículo visto desde arriba y la música sobre los colores de su carátula.
+- **Cuidado vehicular con recordatorios.** Responde unas preguntas con botones grandes o activa todo de una vez con datos promedio.
+- **Tu celular también edita.** Desde DashCore Link llenas el mantenimiento con el teclado del teléfono, y aparece solo en el radio.
+- **Biblioteca en línea.** Los vehículos nuevos aparecen sin actualizar la app, y descargas solo el tuyo.
+- **Mapa Estilo Neon**, con edificios en 3D y la ruta en rosa, y la opción de abrir **Waze** o **Google Maps** al tocar el mapa.
+- **Menos permisos.** Se retiró el servicio de accesibilidad.
+
+La lista completa está en [Novedades](CHANGELOG.md).
+
+## Edítalo todo
+
+| Qué | Cómo |
+|---|---|
+| **Widgets y tableros** | Mantén pulsado un widget dos segundos: cambia su color, contorno, forma y tamaño, muévelo, quítalo o agrega otros. |
+| **Reproductor** | El engranaje junto al volumen cambia color, fondo, lado, ancho y tamaño de los botones y la lista. También puedes dejar los botones sin bordes. |
+| **Velocímetro** | Siete barras: Continua, Segmentos, Puntos, Tres colores, Luz, Creciente y Marcador. |
+| **Mapa** | Color, 2D o 3D, orientación, zoom y Estilo Neon. |
+| **Tu vehículo** | Pintura Brillante, Mate, Metálica, Nacarada o de Fábrica; color de los cristales y de los aros; tamaño y reflejo del piso. |
+| **Fondos y acabados** | Carbono, madera, aluminio, cuero, mármol, tus fotos y GIFs. |
+| **Arranque** | Animación, sonido y saludo con tu nombre. |
+
+## Un motor de mapas propio
+
+Lo escribimos nosotros para los radios Android chinos con poca memoria.
 
 - **Ligero:** el mapa se prepara en segundo plano y los datos se leen del disco según hacen falta, sin cargarlos enteros en memoria.
 - **2D y 3D**, con el mismo diseño en la pantalla completa y en los tableros. Tu carro va dentro del mapa, y la ruta y la flecha llevan el color de tu estilo.
@@ -84,9 +123,9 @@ También puedes leer las [soluciones por temas](SOLUCIONES.md) aquí.
 
 <br clear="all">
 
-## 25 estilos para tu pantalla
+## 26 estilos, todos gratis
 
-Quince son gratuitos y diez, Premium. Nueve están pensados para radios y cuatro para motos, con widgets que puedes mover, quitar y agregar. Todos funcionan en horizontal y en vertical.
+Los Premium también son gratis: solo piden iniciar sesión con tu cuenta. Cuatro son para motos. Los de radios y motos tienen widgets que puedes mover, quitar y agregar. Todos funcionan en horizontal y en vertical.
 
 <table>
 <tr>
@@ -111,7 +150,7 @@ Quince son gratuitos y diez, Premium. Nueve están pensados para radios y cuatro
 </tr>
 </table>
 
-### Nuevos en Premium
+### Premium, también gratis
 
 <table>
 <tr>
@@ -126,7 +165,7 @@ El video se cubre al pasar de 8 km/h y el sonido sigue.
 
 <table>
 <tr>
-<td width="50%" align="center"><img src="assets/estilos/moto_horizonte.webp" alt="Moto Horizonte: revoluciones en estela, tu moto, marcha y autonomía"><br><b>Moto Horizonte</b> · gratis</td>
+<td width="50%" align="center"><img src="assets/estilos/moto_horizonte.webp" alt="Moto Horizonte: revoluciones en estela, tu moto y la marcha"><br><b>Moto Horizonte</b> · gratis</td>
 <td width="50%" align="center"><img src="assets/estilos/moto_anillo.webp" alt="Moto Anillo: marcha en el centro de un aro de revoluciones"><br><b>Moto Anillo</b> · gratis</td>
 </tr>
 <tr>
@@ -135,7 +174,7 @@ El video se cubre al pasar de 8 km/h y el sonido sigue.
 </tr>
 </table>
 
-Autonomía desde el último llenado, viajes A y B, cadena, aceite, brújula y tiempo de viaje. Muévelos, quítalos o agrega otros en **Mi moto → Editar tablero**. La marcha y las RPM necesitan un OBD2 compatible con tu moto; sin él, el marcador grande muestra la velocidad del GPS.
+Viajes A y B, cadena, aceite, brújula y tiempo de viaje. Muévelos, quítalos o agrega otros en **Mi moto → Editar tablero**. La marcha y las RPM necesitan un OBD2 compatible con tu moto; sin él, el marcador grande muestra la velocidad del GPS.
 
 ### En vertical también
 
@@ -147,7 +186,7 @@ En **Ajustes → Pantalla y diseño** eliges **Horizontal**, **Vertical** o **Co
 
 | Grupo | Estilos |
 |---|---|
-| **Para radios** | DashCore · Sporty · Tesla Style · SplitLyrics · Glass Glup · Halo · GLE, Night Highway y Media Deck (Premium) |
+| **Para radios** | DashCore · Sporty · Tesla Style · SplitLyrics · Glass Glup · Halo · GLE, Vía Alta 3D, Night Highway y Media Deck (Premium) |
 | **Para motos** | Moto Horizonte · Moto Anillo · Moto Ruta · Moto Pista |
 | **Gratuitos** | Cyan Cockpit · Special Edition · Night Drive · Glow Red · Retro LCD |
 | **Premium** | EV-Modern · Road Atlas · Orbit World · Neon World · Dash Smash · DashCore Link · Dashcore Car Pro |
@@ -156,26 +195,35 @@ En **Ajustes → Pantalla y diseño** eliges **Horizontal**, **Vertical** o **Co
 
 ## Tu vehículo
 
-<p align="center"><img src="assets/vehiculos.webp" alt="Los 64 vehículos de la biblioteca, todos en 3D: Toyota, Hyundai, Kia, Honda, Nissan, Ford, Chevrolet, Volkswagen, Mitsubishi, Jeep, BAIC, Chrysler, Mazda, Hummer, Suzuki, Daihatsu, Dodge, Peugeot, Renault, y las motos BMW S1000 RR, Yamaha YZF-R7 y Dashcore Trail Sport." width="100%"></p>
+<p align="center"><img src="assets/vehiculos.webp" alt="Los 77 vehículos de la biblioteca, todos en 3D: Toyota, Hyundai, Kia, Honda, Nissan, Ford, Chevrolet, Volkswagen, Mitsubishi, Jeep, BAIC, Chrysler, Mazda, Hummer, Suzuki, Daihatsu, Dodge, Peugeot, Renault, y las motos BMW S1000 RR, Yamaha YZF-R7 y Dashcore Trail Sport." width="100%"></p>
 
-**64 vehículos**, 61 carros y 3 motos, que giran 360° con el dedo, con tu color de pintura (brillante, mate, metálico o nacarado), tus cristales y tus aros. Eliges el modelo y después el año, y descargas solo el tuyo. El piso se refleja a tu gusto: Estudio, Oscuro, Espejo o Líquido. Si no está en la biblioteca, regístralo con tus fotos y tu logo.
+**77 vehículos**, 74 carros y 3 motos, que giran 360° con el dedo. El visor cambia el color de la pintura, su acabado, los cristales y también **los aros**. La biblioteca se carga con Internet: buscas el tuyo, lo descargas y queda guardado en el radio. Los modelos nuevos van apareciendo solos. El piso se refleja a tu gusto: Estudio, Oscuro, Espejo o Líquido. Si no está, añádelo con un archivo 3D (.glb) o con tus fotos y tu logo.
 
-## DashLink: tu teléfono en la radio
+## DashCore Link: tu celular y tu radio
 
-Lleva la pantalla de tu teléfono Android a la radio **por Wi-Fi local, sin cables y cifrada de extremo a extremo**.
+La app para tu teléfono Android hace dos cosas, **por tu red Wi-Fi, cifradas y sin cuenta**:
 
-1. Instala **[DashLink](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashLink-1.1.0.apk)** en el teléfono (Android 7 o posterior).
-2. Conecta la radio al punto Wi-Fi del teléfono.
-3. Abre DashCore Link en la radio y escribe el código de seis dígitos.
+- **Pantalla:** muestra tu teléfono en el radio. Mientras conduces, úsala solo para mapas, música y llamadas.
+- **Mi vehículo:** agrega y cambia el kilometraje, los recordatorios, la fecha del último servicio y los datos de tu taller. El radio y el celular se ponen al día solos, y el teléfono te avisa aunque el carro esté apagado.
 
-Mientras conduces, úsalo solo para mapas, música y llamadas.
+1. Instala **[DashCore Link](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.8/DashCore-Link-1.2.0.apk)** en el teléfono (Android 7 o posterior).
+2. Conecta el radio al punto Wi-Fi del teléfono, o los dos al mismo Wi-Fi.
+3. El radio detecta el teléfono y te pregunta. La primera vez, acepta el código de seis dígitos en el celular.
+
+Para sincronizar el mantenimiento, abre **Cuidado vehicular → Editar desde el celular** en el radio.
+
+## DashLeague, el ranking de conductores
+
+Suma los kilómetros que recorres con Dashcore Car y mira en qué puesto quedas entre todos los conductores. Funciona sin conexión: guarda la distancia y la envía cuando hay Internet. Usa tu distancia y tu velocidad máxima, nunca tus rutas. Necesita una cuenta, y nadie te obliga a entrar.
+
+La velocidad máxima es un dato, no una meta. Respeta los límites.
 
 ## Instalación
 
 | | Para quién | Descarga |
 |---|---|---|
-| ⭐ **32 bits** | Casi todos los radios Android chinos, aunque el anuncio diga 64 | [DashCore-1.12.7-arm32.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm32.apk) |
-| **64 bits** | Solo si la anterior dice «no compatible» | [DashCore-1.12.7-arm64.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.7/DashCore-1.12.7-arm64.apk) |
+| ⭐ **32 bits** | Casi todos los radios Android chinos, aunque el anuncio diga 64 | [DashCore-1.12.8-arm32.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.8/DashCore-1.12.8-arm32.apk) |
+| **64 bits** | Solo si la anterior dice «no compatible» | [DashCore-1.12.8-arm64.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.8/DashCore-1.12.8-arm64.apk) |
 
 1. **Descarga la APK** en la radio, o en el teléfono y pásala en una memoria USB.
 2. **Ábrela en la radio** y permite instalar desde ese origen.
@@ -187,6 +235,43 @@ Mientras conduces, úsalo solo para mapas, música y llamadas.
 > [!IMPORTANT]
 > Descarga Dashcore Car solo desde este repositorio o desde [dashapk.vercel.app](https://dashapk.vercel.app/). Configúrala con el carro estacionado.
 
+## Permisos y avisos al instalar
+
+### Qué permisos pide y para qué
+
+| Permiso | Para qué | Cuándo lo pide |
+|---|---|---|
+| **Ubicación** | Mapa, rutas, velocidad por GPS, clima y emisoras cercanas | Al llegar al tablero por primera vez |
+| **Bluetooth** (Dispositivos cercanos) | Adaptador OBD2, sensores de gomas y suspensión de aire | Junto con la ubicación |
+| **Música y archivos** | Tu memoria USB, tus fotos y tus fondos | Al abrir esa función |
+| **Notificaciones** | Avisos de mantenimiento y de la guía | Al usar la función |
+| **Acceso a notificaciones** | Ver la canción que suena en otras apps y darle a pausa o siguiente | Solo si lo activas tú en los ajustes de Android |
+| **Batería sin restricciones** | Que el radio no cierre el tablero ni la música | Al usar la función |
+| **Internet e inicio con el radio** | Descargas, radio por Internet y abrir al encender | Android los concede al instalar |
+
+Puedes negar cualquiera: solo deja de funcionar lo que depende de él. **No pide** SMS, llamadas, contactos, cámara, micrófono, accesibilidad ni root.
+
+DashCore Link, la app del teléfono, pide notificaciones para los avisos. Android te pregunta cada vez antes de mostrar tu pantalla en el radio.
+
+### Por qué Android a veces la bloquea
+
+Le pasa a muchas apps para radios que se descargan fuera de Google Play. Hay tres motivos habituales:
+
+- **No viene de Play Store.** Android pide confirmar que confías en el navegador o en el explorador de archivos que la abre.
+- **Play Protect aún no la conoce.** Cada versión nueva es un archivo que Google no ha visto, y ofrece analizarlo.
+- **Puede pedir acceso a notificaciones.** Google bloquea en algunos países las apps descargadas de Internet que declaran ese permiso, porque también lo usan los fraudes bancarios. [Así lo explica Google](https://developers.google.com/android/play-protect/warning-dev-guidance?hl=es-419). Dashcore Car lo necesita para controlar la música de otras apps: se fija en los avisos de reproductores y no guarda ni envía los demás.
+
+Un aviso de este tipo se basa en el origen y en los permisos. No significa por sí solo que se haya encontrado un virus.
+
+### Qué hacer
+
+1. Comprueba que la bajaste de [este repositorio](https://github.com/FRITO-SALAMI/DashCore/releases/latest) o de [dashapk.vercel.app](https://dashapk.vercel.app/). Si te llegó por otro lado, bórrala.
+2. Si Android pide permitir la instalación desde ese origen, acéptalo y vuelve a abrir la APK. Al terminar puedes quitar ese permiso.
+3. Si Play Protect ofrece **Analizar la app**, acepta y espera el resultado.
+4. Si la bloquea sin dejarte seguir, no apagues Play Protect. [Escríbenos](https://github.com/FRITO-SALAMI/DashCore/issues/new/choose) con una foto del aviso, el modelo y la versión de Android, para reclamarlo ante Google.
+
+Cada versión publica la huella SHA-256 de sus archivos en `SHA256SUMS.txt`, por si quieres comprobar que la tuya es la original.
+
 ## Compatibilidad
 
 | Requisito | Detalle |
@@ -197,7 +282,7 @@ Mientras conduces, úsalo solo para mapas, música y llamadas.
 | **Motor** | Adaptador ELM327 por Bluetooth. Cada carro entrega unos datos y otros no. |
 | **Gomas** | Receptor USB serie o sensores Bluetooth compatibles. |
 | **Suspensión** | Previsto para Air Lift 3P/3H, Airtekk y parecidos, OAS-Man y módulos serie. Con las centrales Tebão i-System abre su app oficial. Todavía no la hemos probado en carros reales. |
-| **Internet** | Solo para descargar, la radio en línea, el clima y tu cuenta. |
+| **Internet** | Para la biblioteca, las descargas, la radio en línea, el clima y tu cuenta. |
 
 ¿La probaste en tu radio, adaptador o módulo? [Cuéntanos cómo te fue](https://github.com/FRITO-SALAMI/DashCore/issues/new/choose): ayuda al siguiente.
 
@@ -230,7 +315,7 @@ No. Con el GPS ya tienes velocidad, mapa y rutas. El OBD2 añade los datos del m
 </details>
 <details><summary><b>¿Cuesta algo?</b></summary>
 
-La app es gratuita, con 15 de sus 25 estilos. Los otros diez son Premium.
+No. La app, sus 26 estilos y toda la biblioteca de vehículos son gratis. Los estilos Premium solo piden iniciar sesión. Si quieres apoyar, puedes [invitarnos un café](#apoya-el-proyecto).
 
 </details>
 
@@ -238,7 +323,7 @@ Más respuestas en [Soluciones](SOLUCIONES.md) y [Preguntas frecuentes](FAQ.md).
 
 ## Privacidad
 
-Tu ubicación se usa para el mapa, el clima, la guía y las emisoras cercanas. La cuenta es opcional. Lee [qué datos usa y para qué](PRIVACY.md).
+Tu ubicación se usa para el mapa, el clima, la guía y las emisoras cercanas. La cuenta es opcional. Lee [qué datos usa y para qué](PRIVACY.md) y [qué permisos pide](#permisos-y-avisos-al-instalar).
 
 ## Apoya el proyecto
 
