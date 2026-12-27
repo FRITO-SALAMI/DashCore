@@ -101,3 +101,14 @@ Los nombres, emblemas y marcas de los vehículos pertenecen a sus respectivos ti
 Dashcore Car es independiente de los fabricantes y de los proyectos citados. Su mención reconoce el trabajo utilizado y no implica patrocinio.
 
 [Volver a Dashcore Car](README.md)
+
+
+## Modelos incorporados en 1.12.9
+
+- Toyota Celica · 2000 · CadNav · https://www.cadnav.com · Toyota_Celica.3ds · CadNav: use inside a project with attribution; no separate redistribution
+- Mercedes-Benz Vito · 2003 · solid3DDD (https://sketchfab.com/solid3ddd) · CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) · https://sketchfab.com/3d-models/mercedes-vito-utility-car-fe704a2aa87a4921990d4973a6eef36d
+- Fiat Albea · 2005 · ActsOfDoge (https://sketchfab.com/ActsOfDoge) · SKETCHFAB Standard (https://sketchfab.com/licenses) · https://sketchfab.com/3d-models/2005-fiat-albea-cbaf92a2312640fd861d03f2ee6b32b9
+- Fiat Grande Punto · 2005 · 2005-fiat-grande-punto.zip
+- Fiat Palio · 2012 · 2012+Fiat+Palio.skp
+
+Las vistas proceden de modelos aportados al proyecto, con materiales y máscaras adaptados para Dashcore. La aplicación usa datos de © OpenStreetMap contributors mediante Overpass para la consulta opcional de límites.

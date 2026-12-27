@@ -14,13 +14,13 @@ No para usar el tablero, la música y la ubicación GPS. Los datos del motor y e
 
 <details><summary><b>¿Qué APK debo descargar?</b></summary>
 
-Para radios Android chinos, **la de [32 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.8/DashCore-1.12.8-arm32.apk)**. Casi todos traen un Android de 32 bits aunque el procesador sea de 64. Si Android dice que no es compatible, usa la de [64 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.8/DashCore-1.12.8-arm64.apk).
+Para radios Android chinos, **la de [32 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.9/DashCore-1.12.9-arm32.apk)**. Casi todos traen un Android de 32 bits aunque el procesador sea de 64. Si Android dice que no es compatible, usa la de [64 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.9/DashCore-1.12.9-arm64.apk).
 
 </details>
 
 <details><summary><b>¿Por qué la APK pesa poco y después hay descargas?</b></summary>
 
-El instalador de la 1.12.8 pesa 1.98 MB. Las fotos de la biblioteca, tu vehículo, los mapas y los GIFs se descargan cuando los eliges y ocupan espacio adicional. Una vez descargados funcionan sin Internet.
+El instalador de la 1.12.9 pesa 2.15 MB. Las fotos de la biblioteca, tu vehículo, los mapas y los GIFs se descargan cuando los eliges y ocupan espacio adicional. Una vez descargados funcionan sin Internet.
 
 </details>
 

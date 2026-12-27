@@ -1,5 +1,14 @@
 # Novedades de Dashcore Car
 
+## 1.12.9
+
+- Neon Drive combina un portal de luz con botones grandes y modos ECO y SPORT. Toca el indicador superior para cambiar de modo.
+- Se suman el Toyota Celica 2000, la Mercedes-Benz Vito 2003, el Fiat Albea 2005, el Fiat Grande Punto 2005 y el Fiat Palio 2012. Cada uno tiene 36 vistas, pintura, cristales y materiales editables.
+- En Ajustes → Música y conexión → Botones del volante puedes asignar funciones a las teclas que Android entrega a la app en primer plano.
+- El mapa muestra límites de velocidad disponibles en mapas descargados y en zonas guardadas. Puedes activar las consultas por Internet en Ajustes del mapa.
+- En Ajustes → Sistema y soporte → Ajustes avanzados puedes elegir hasta 144 FPS y hasta 20 ciclos OBD2 por segundo según el equipo. Los valores de fábrica se mantienen.
+- Corregimos la apertura involuntaria del taller tras un doble toque y la edición de fondos, opacidad y acabados en los tableros con widgets.
+
 ## 1.12.8
 
 - **Estilo Neon** para el mapa, en Capas → Diseño: ciudad añil con edificios en 3D, ruta rosa con resplandor, brújula que gira alrededor del carro, iconos en los sitios y tarjetas de giro, viaje y velocidad como en un videojuego. La ruta rosa es fija y no toma el color del estilo. Los mapas descargados no traen edificios: se completan con Internet y quedan guardados para la próxima vez.

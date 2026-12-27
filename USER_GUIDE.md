@@ -201,3 +201,12 @@ Si utilizas una cuenta, guarda y recupera las preferencias compatibles desde las
 Consulta **Actualizaciones** para ver nuevas versiones y recursos. Los instaladores oficiales están en [GitHub Releases](https://github.com/FRITO-SALAMI/DashCore/releases/latest).
 
 [Instalación](INSTALLATION.md) · [Preguntas frecuentes](FAQ.md) · [Volver a Dashcore Car](README.md)
+
+
+## Volante y rendimiento
+
+Con el vehículo detenido, abre Ajustes → Música y conexión → Botones del volante. Pulsa Aprender botón, presiona y suelta la tecla y elige su función. Toca una asignación para cambiarla o quitarla. Los mandos gestionados exclusivamente por el radio no llegan a la app.
+
+En Sistema y soporte → Ajustes avanzados puedes cambiar la frecuencia del tablero y de las lecturas Bluetooth OBD2. Si el adaptador pierde lecturas o el radio se calienta, pulsa Restablecer rendimiento.
+
+En Ajustes del mapa → Límites de velocidad puedes activar la consulta de zonas por Internet. Solo offline usa los límites disponibles en el dispositivo. Las señales de la calle tienen prioridad.

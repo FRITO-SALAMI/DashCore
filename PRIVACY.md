@@ -44,3 +44,8 @@ Puedes cambiar los permisos desde los ajustes de Android y elegir el mapa local 
 Para reportes públicos, no incluyas contraseñas, tokens, matrículas, fotos personales ni ubicaciones que quieras mantener privadas. [Pide ayuda con una descripción general del problema](https://github.com/FRITO-SALAMI/DashCore/issues/new/choose).
 
 [Volver a Dashcore Car](README.md)
+
+
+## Límites de velocidad
+
+La consulta opcional envía una zona aproximada a Overpass. No incluye tu cuenta ni el recorrido. Las zonas quedan en caché local hasta 30 días. Solo offline impide esas consultas.

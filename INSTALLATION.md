@@ -6,8 +6,8 @@
 
 | Instalador | Para qué equipo |
 |---|---|
-| ⭐ [**Dashcore Car 1.12.8 · 32 bits (ARM32)**](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.8/DashCore-1.12.8-arm32.apk) | **Recomendada.** Casi todos los radios Android. 1,98 MB. |
-| [Dashcore Car 1.12.8 · 64 bits (ARM64)](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.8/DashCore-1.12.8-arm64.apk) | Solo si la de 32 bits no se instala. 1,98 MB. |
+| ⭐ [**Dashcore Car 1.12.9 · 32 bits (ARM32)**](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.9/DashCore-1.12.9-arm32.apk) | **Recomendada.** Casi todos los radios Android. 2,15 MB. |
+| [Dashcore Car 1.12.9 · 64 bits (ARM64)](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.9/DashCore-1.12.9-arm64.apk) | Solo si la de 32 bits no se instala. 2,15 MB. |
 
 Requiere **Android 6.0 o posterior**. Si Android muestra «aplicación no compatible» con una, prueba con la otra. Las notas y archivos oficiales están en [Releases](https://github.com/FRITO-SALAMI/DashCore/releases/latest).
 
@@ -48,7 +48,7 @@ Los mapas, GIFs y complementos se administran dentro de la app y se descargan po
 
 ## DashCore Link
 
-[DashCore Link 1.2.0](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.8/DashCore-Link-1.2.0.apk) se instala en el teléfono (Android 7 o posterior). Instálala si vas a mostrar la pantalla del teléfono o a editar el mantenimiento desde él. Para el mantenimiento necesitas Dashcore Car 1.12.8 en el radio.
+[DashCore Link 1.2.0](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.9/DashCore-Link-1.2.0.apk) se instala en el teléfono (Android 7 o posterior). Instálala si vas a mostrar la pantalla del teléfono o a editar el mantenimiento desde él. Para el mantenimiento necesitas Dashcore Car 1.12.9 en el radio.
 
 Si tienes DashLink 1.1.0, instala la nueva encima. Si Android no la deja, desinstala la anterior y vuelve a aceptar el código de seis dígitos.
 

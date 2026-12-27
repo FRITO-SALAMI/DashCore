@@ -1,12 +1,16 @@
 <div align="center">
-  <a href="https://dashapk.vercel.app/"><img src="assets/portada.webp" alt="Dashcore Car on an Android car radio" width="100%"></a>
+  <a href="https://dashapk.vercel.app/"><img src="assets/portada-1129.webp" alt="Dashcore Car on an Android car radio" width="100%"></a>
   <br><br>
-  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.8/DashCore-1.12.8-arm32.apk"><img src="https://img.shields.io/badge/DOWNLOAD_FOR_MY_RADIO-32--BIT-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download Dashcore Car, 32-bit" height="42"></a>
+  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.9/DashCore-1.12.9-arm32.apk"><img src="https://img.shields.io/badge/DOWNLOAD_FOR_MY_RADIO-32--BIT-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download Dashcore Car, 32-bit" height="42"></a>
   <br><br>
   <a href="README.md">Español</a> · <b>English</b>
 </div>
 
-**Dashcore Car** turns your car's Android screen into a real dashboard: speed, music, offline maps, engine data and your own car in 3D. **The whole installer is 1.98 MB**, smaller than a photo from your phone, and every style is free. It is built for head units with 1 GB of RAM or less. If you don't like it, remove it and your radio stays as it was.
+**Dashcore Car** turns your car's Android screen into a real dashboard: speed, music, offline maps, engine data and your own car in 3D. **The whole installer is 2.15 MB**, smaller than a photo from your phone, and every style is free. It is built for head units with 1 GB of RAM or less. If you don't like it, remove it and your radio stays as it was.
+
+## New in 1.12.9
+
+Neon Drive, five new vehicles, configurable steering wheel buttons and optional speed limits on the map. Advanced settings let you select a dashboard target up to 144 FPS and an OBD2 polling target up to 20 Hz. Actual rates depend on the display and adapter.
 
 ## What it does
 
@@ -20,8 +24,8 @@
 | 🔧 **Diagnostics** | Reads trouble codes and explains 119 of them offline. |
 | 🛞 **Tire pressure** | With a USB or Bluetooth TPMS receiver, next to each wheel. |
 | ↕️ **Air suspension** | Raise or lower each corner over Bluetooth, from a panel in any style. *In testing.* |
-| 🎨 **Edit everything** | 26 free styles, landscape or portrait. Move, resize and recolor widgets, player, map, backgrounds and fonts. |
-| 🚗 **Your car** | 77 vehicles with a full 360° turn. Change paint, finish, windows and wheels. The library loads online and you download only yours. |
+| 🎨 **Edit everything** | 27 free styles, landscape or portrait. Move, resize and recolor widgets, player, map, backgrounds and fonts. |
+| 🚗 **Your car** | 82 vehicles with a full 360° turn. Change paint, finish, windows and wheels. The library loads online and you download only yours. |
 | 🏍️ **Motorcycles** | Four dashboards you can edit: trips, chain and oil care, compass and shift lights. |
 | 🔔 **Speed alert** | Sounds over 120 km/h, or when the engine reaches 94 °C. You set the limits. |
 | 🧰 **Vehicle care** | Reminders for oil, filters, plugs, brakes, tires and more, by distance or time. |
@@ -36,7 +40,7 @@
 
 ## Install
 
-1. Download the **[32-bit APK](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.8/DashCore-1.12.8-arm32.apk)**, the one most Chinese head units use. If Android says it is not compatible, try the [64-bit APK](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.8/DashCore-1.12.8-arm64.apk).
+1. Download the **[32-bit APK](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.9/DashCore-1.12.9-arm32.apk)**, the one most Chinese head units use. If Android says it is not compatible, try the [64-bit APK](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.9/DashCore-1.12.9-arm64.apk).
 2. Open it on the head unit and allow installing from that source.
 3. Follow the setup: language, car, and GPS or OBD2.
 4. Set Dashcore Car as the home screen.
