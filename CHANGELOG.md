@@ -1,5 +1,14 @@
 # Novedades de Dashcore Car
 
+## 1.12.10
+
+- En Tienda → Colecciones puedes elegir Cristal Aurora, Horizonte o Índigo y ajustar la posición, el tamaño y el acabado de sus paneles.
+- El mapa permite guardar Casa y cambiar el tamaño del vehículo o la flecha sin que varíe al hacer zoom.
+- Toca dos veces la temperatura para ver el pronóstico de la semana. Se guarda en el dispositivo y se oculta al alejarte más de 50 km.
+- El tablero muestra los indicadores de Wi-Fi y Bluetooth cuando detecta conexiones compatibles.
+- En Mi taller puedes elegir el perfil del Jeep Renegade 2016 y ajustar los avisos de los sensores de presión.
+- Puedes estimar la autonomía registrando llenados completos cuando el vehículo no informa del nivel de combustible.
+
 ## 1.12.9
 
 - Neon Drive combina un portal de luz con botones grandes y modos ECO y SPORT. Toca el indicador superior para cambiar de modo.
