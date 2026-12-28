@@ -1,5 +1,15 @@
 # Novedades de Dashcore Car
 
+## 1.12.10 · 112911
+
+- Ruta Boreal llega a Premium con navegación panorámica y controles de música.
+- El reproductor recuerda la última canción y la muestra en la lista al abrirla.
+- Toca dos veces el clima para ver los datos de hoy, con una semana de reserva sin conexión.
+- Road Atlas recupera la vista superior dos segundos después de girar el vehículo compatible.
+- Mejoramos los controles de Halo, la lectura en GLE y la fluidez de Night Highway.
+- En Colecciones quedan Horizonte e Índigo. Quienes usaban Cristal Aurora pasan a Índigo.
+- Revisamos la detección de la pantalla de inicio predeterminada de Android.
+
 ## 1.12.10
 
 - En Tienda → Colecciones puedes elegir Cristal Aurora, Horizonte o Índigo y ajustar la posición, el tamaño y el acabado de sus paneles.

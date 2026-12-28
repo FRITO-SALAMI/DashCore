@@ -1,16 +1,16 @@
 <div align="center">
   <a href="https://dashapk.vercel.app/"><img src="assets/portada-1210.webp" alt="Dashcore Car on an Android car radio" width="100%"></a>
   <br><br>
-  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.10/DashCore-1.12.10-arm32.apk"><img src="https://img.shields.io/badge/DOWNLOAD_FOR_MY_RADIO-32--BIT-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download Dashcore Car, 32-bit" height="42"></a>
+  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.10-r2/DashCore-1.12.10-arm32.apk"><img src="https://img.shields.io/badge/DOWNLOAD_FOR_MY_RADIO-32--BIT-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download Dashcore Car, 32-bit" height="42"></a>
   <br><br>
   <a href="README.md">Español</a> · <b>English</b>
 </div>
 
-**Dashcore Car** turns your car's Android screen into a real dashboard: speed, music, offline maps, engine data and your own car in 3D. **The whole installer is 1.95 MB**, smaller than a photo from your phone, and every style is free. It is built for head units with 1 GB of RAM or less. If you don't like it, remove it and your radio stays as it was.
+**Dashcore Car** turns your car's Android screen into a real dashboard: speed, music, offline maps, engine data and your own car in 3D. **The whole installer is 1.97 MB**, smaller than a photo from your phone, and every style is free. It is built for head units with 1 GB of RAM or less. If you don't like it, remove it and your radio stays as it was.
 
 ## New in 1.12.10
 
-Three editable glass dashboards, a Home shortcut on the map and a seven-day offline weather forecast.
+Panoramic navigation in Ruta Boreal, two editable glass dashboards, a Home shortcut on the map and a seven-day offline weather forecast.
 
 ## What it does
 
@@ -40,7 +40,7 @@ Three editable glass dashboards, a Home shortcut on the map and a seven-day offl
 
 ## Install
 
-1. Download the **[32-bit APK](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.10/DashCore-1.12.10-arm32.apk)**, the one most Chinese head units use. If Android says it is not compatible, try the [64-bit APK](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.10/DashCore-1.12.10-arm64.apk).
+1. Download the **[32-bit APK](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.10-r2/DashCore-1.12.10-arm32.apk)**, the one most Chinese head units use. If Android says it is not compatible, try the [64-bit APK](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.10-r2/DashCore-1.12.10-arm64.apk).
 2. Open it on the head unit and allow installing from that source.
 3. Follow the setup: language, car, and GPS or OBD2.
 4. Set Dashcore Car as the home screen.

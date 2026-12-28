@@ -1,9 +1,9 @@
 <div align="center">
   <a href="https://dashapk.vercel.app/"><img src="assets/portada-1210.webp" alt="Dashcore Car con Índigo y paneles de cristal, velocidad, mapas, música y tu propio carro en la pantalla de tu radio Android" width="100%"></a>
   <br><br>
-  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.10/DashCore-1.12.10-arm32.apk"><img src="https://img.shields.io/badge/DESCARGAR_PARA_MI_RADIO-32_BITS-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar Dashcore Car para radios Android, 32 bits" height="42"></a>
+  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.10-r2/DashCore-1.12.10-arm32.apk"><img src="https://img.shields.io/badge/DESCARGAR_PARA_MI_RADIO-32_BITS-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar Dashcore Car para radios Android, 32 bits" height="42"></a>
   &nbsp;
-  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.10/DashCore-1.12.10-arm64.apk"><img src="https://img.shields.io/badge/64_BITS-142c3b?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar Dashcore Car de 64 bits, solo si la de 32 no se instala" height="42"></a>
+  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.10-r2/DashCore-1.12.10-arm64.apk"><img src="https://img.shields.io/badge/64_BITS-142c3b?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar Dashcore Car de 64 bits, solo si la de 32 no se instala" height="42"></a>
   &nbsp;
   <a href="https://dashapk.vercel.app/"><img src="https://img.shields.io/badge/P%C3%81GINA_OFICIAL-142c3b?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="Página oficial de Dashcore Car" height="42"></a>
   <br><br>
@@ -19,7 +19,7 @@
 
 <table>
 <tr>
-<td align="center" width="25%"><h3>1.95 MB</h3><sub>Todo el instalador.<br>Menos que una foto del teléfono.</sub></td>
+<td align="center" width="25%"><h3>1.97 MB</h3><sub>Todo el instalador.<br>Menos que una foto del teléfono.</sub></td>
 <td align="center" width="25%"><h3>30 estilos</h3><sub>Todos gratis,<br>también los Premium.</sub></td>
 <td align="center" width="25%"><h3>84 vehículos</h3><sub>En 3D, con tu color<br>de pintura y de aros.</sub></td>
 <td align="center" width="25%"><h3>83 países</h3><sub>Mapas y rutas<br>sin conexión.</sub></td>
@@ -78,14 +78,14 @@ Pesa tan poco porque solo trae lo necesario: tu vehículo, tu mapa y tu idioma s
 
 ## Lo nuevo en la 1.12.10
 
-- En Tienda → Colecciones puedes elegir Cristal Aurora, Horizonte o Índigo y ajustar la posición, el tamaño y el acabado de sus paneles.
-- El mapa permite guardar Casa y cambiar el tamaño del vehículo o la flecha sin que varíe al hacer zoom.
-- Toca dos veces la temperatura para ver el pronóstico de la semana. Se guarda en el dispositivo y se oculta al alejarte más de 50 km.
-- El tablero muestra los indicadores de Wi-Fi y Bluetooth cuando detecta conexiones compatibles.
-- En Mi taller puedes elegir el perfil del Jeep Renegade 2016 y ajustar los avisos de los sensores de presión.
-- Puedes estimar la autonomía registrando llenados completos cuando el vehículo no informa del nivel de combustible.
+- Ruta Boreal llega a Premium con navegación panorámica y controles de música.
+- El reproductor recuerda la última canción y la muestra en la lista al abrirla.
+- Toca dos veces el clima para ver los datos de hoy, con una semana de reserva sin conexión.
+- Road Atlas recupera la vista superior dos segundos después de girar el vehículo compatible.
+- Mejoramos los controles de Halo, la lectura en GLE y la fluidez de Night Highway.
+- En Colecciones quedan Horizonte e Índigo. Quienes usaban Cristal Aurora pasan a Índigo.
+- Revisamos la detección de la pantalla de inicio predeterminada de Android.
 
-<img src="assets/estilos/aurora.webp" width="32%" alt="Cristal Aurora">
 <img src="assets/estilos/horizonte.webp" width="32%" alt="Horizonte">
 <img src="assets/estilos/indigo.webp" width="32%" alt="Índigo">
 
@@ -208,7 +208,7 @@ La app para tu teléfono Android hace dos cosas, **por tu red Wi-Fi, cifradas y 
 - **Pantalla:** muestra tu teléfono en el radio. Mientras conduces, úsala solo para mapas, música y llamadas.
 - **Mi vehículo:** agrega y cambia el kilometraje, los recordatorios, la fecha del último servicio y los datos de tu taller. El radio y el celular se ponen al día solos, y el teléfono te avisa aunque el carro esté apagado.
 
-1. Instala **[DashCore Link](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.10/DashCore-Link-1.2.0.apk)** en el teléfono (Android 7 o posterior).
+1. Instala **[DashCore Link](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.10-r2/DashCore-Link-1.2.0.apk)** en el teléfono (Android 7 o posterior).
 2. Conecta el radio al punto Wi-Fi del teléfono, o los dos al mismo Wi-Fi.
 3. El radio detecta el teléfono y te pregunta. La primera vez, acepta el código de seis dígitos en el celular.
 
@@ -224,8 +224,8 @@ La velocidad máxima es un dato, no una meta. Respeta los límites.
 
 | | Para quién | Descarga |
 |---|---|---|
-| ⭐ **32 bits** | Casi todos los radios Android chinos, aunque el anuncio diga 64 | [DashCore-1.12.10-arm32.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.10/DashCore-1.12.10-arm32.apk) |
-| **64 bits** | Solo si la anterior dice «no compatible» | [DashCore-1.12.10-arm64.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.10/DashCore-1.12.10-arm64.apk) |
+| ⭐ **32 bits** | Casi todos los radios Android chinos, aunque el anuncio diga 64 | [DashCore-1.12.10-arm32.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.10-r2/DashCore-1.12.10-arm32.apk) |
+| **64 bits** | Solo si la anterior dice «no compatible» | [DashCore-1.12.10-arm64.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.10-r2/DashCore-1.12.10-arm64.apk) |
 
 1. **Descarga la APK** en la radio, o en el teléfono y pásala en una memoria USB.
 2. **Ábrela en la radio** y permite instalar desde ese origen.
