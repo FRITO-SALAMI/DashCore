@@ -1,5 +1,21 @@
 # Novedades de Dashcore Car
 
+## 1.12.11
+
+- **177 vehículos, y sumando.** Se suman 90 nuevos o renovados, todos con imagen y giro 3D.
+- **Reproductor local, pestaña Listas.** Marca favoritas con la estrella y crea tus propias listas.
+- **Iconos.** Ocho juegos con figuras propias: cada uno tiene su carro, su mapa y su nota, no solo otro color. Siete paquetes cambian iconos, colores y bordes con un toque, en Editar estilo.
+- **Copia de seguridad.** En Ajustes, guarda todo en un archivo y recupéralo en el mismo radio o en otro.
+- **OBD2 por USB y Wi-Fi**, además de Bluetooth. Diagnóstico lee todo lo que ofrece el vehículo y dibuja gráficas en vivo.
+- **Apps en ventana.** Waze, Google Maps, Spotify u otra sobre el tablero, en radios que admiten ventanas.
+- **Accesos a pantallas del radio:** ecualizador, Bluetooth, FM y otras pantallas internas.
+- **Botones del volante** en una pantalla más clara.
+- **Mapa:** dos toques cambian entre 2D y 3D, y el Estilo Neon se lee mejor.
+- **Clima** en su propio sitio en cada estilo, con GPS y con OBD2.
+- El estilo elegido se conserva al salir y volver, y la app se mantiene como pantalla de inicio.
+- **Moto Travesía**, tablero nuevo para motos, y una sección **BICICLETAS** con cinco tableros.
+- **DashCore Link 1.3.0:** encuentra tu carro estacionado con flecha, voz, mapa, notas y fotos; controla la música, los estilos, los widgets y los accesos del radio; guarda perfiles; muestra el vehículo en vivo y su historial. En 7 idiomas, con voces descargables, consejos en cada pantalla y logo nuevo. [Guía](DASHCORE_LINK.md)
+
 ## 1.12.10 · 112911
 
 - Ruta Boreal llega a Premium con navegación panorámica y controles de música.

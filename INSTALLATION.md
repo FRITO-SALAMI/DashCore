@@ -6,8 +6,8 @@
 
 | Instalador | Para qué equipo |
 |---|---|
-| ⭐ [**Dashcore Car 1.12.10 · 32 bits (ARM32)**](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.10-r2/DashCore-1.12.10-arm32.apk) | **Recomendada.** Casi todos los radios Android. 1,97 MB. |
-| [Dashcore Car 1.12.10 · 64 bits (ARM64)](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.10-r2/DashCore-1.12.10-arm64.apk) | Solo si la de 32 bits no se instala. 1,97 MB. |
+| ⭐ [**Dashcore Car 1.12.11 · 32 bits (ARM32)**](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.11/DashCore-1.12.11-arm32.apk) | **Recomendada.** Casi todos los radios Android. 1,94 MB. |
+| [Dashcore Car 1.12.11 · 64 bits (ARM64)](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.11/DashCore-1.12.11-arm64.apk) | Solo si la de 32 bits no se instala. 1,94 MB. |
 
 Requiere **Android 6.0 o posterior**. Si Android muestra «aplicación no compatible» con una, prueba con la otra. Las notas y archivos oficiales están en [Releases](https://github.com/FRITO-SALAMI/DashCore/releases/latest).
 
@@ -46,10 +46,17 @@ Si vienes de la 1.0.9 o anterior, descarga tu región de nuevo: desde la 1.10.0 
 
 Los mapas, GIFs y complementos se administran dentro de la app y se descargan por separado del instalador.
 
-## DashCore Link
+## DashCore Link, en tu teléfono
 
-[DashCore Link 1.2.0](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.10-r2/DashCore-Link-1.2.0.apk) se instala en el teléfono (Android 7 o posterior). Instálala si vas a mostrar la pantalla del teléfono o a editar el mantenimiento desde él. Para el mantenimiento necesitas Dashcore Car 1.12.10 en el radio.
+**[Descargar DashCore Link 1.3.0](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.11/DashCore-Link-1.3.0.apk)** · Android 7 o posterior · 8,06 MB
 
-Si tienes DashLink 1.1.0, instala la nueva encima. Si Android no la deja, desinstala la anterior y vuelve a aceptar el código de seis dígitos.
+1. Descárgala en el teléfono, ábrela y permite instalar desde ese origen. Si tienes la 1.2.0, instálala encima.
+2. Usa Dashcore Car 1.12.11 o posterior en el radio.
+3. Pon los dos en la misma red. Sirve el punto Wi-Fi del teléfono.
+4. En el teléfono abre **Mi vehículo**. En el radio, **Cuidado vehicular → Editar desde el celular → Conectar**. Acepta el código.
+
+[Guía completa de DashCore Link](DASHCORE_LINK.md)
+
+Si tienes DashLink 1.1.0 y Android no deja instalar encima, desinstálala y vuelve a aceptar el código de seis dígitos.
 
 [Volver a Dashcore Car](README.md)

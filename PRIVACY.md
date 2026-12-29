@@ -27,6 +27,16 @@ Al abrir la biblioteca, el radio descarga la lista y las fotos de los vehículos
 
 El kilometraje, los recordatorios y los datos de tu taller se guardan en el radio. Si conectas tu celular, se copian a DashCore Link por tu red local, cifrados; no pasan por ningún servidor nuestro. **Encendidos** viene apagado; si lo activas, guarda solo hoy y ayer, y no sale del radio.
 
+## DashCore Link y tu carro estacionado
+
+Desde la versión 1.3.0, DashCore Link guarda en tu teléfono los últimos lugares donde estacionaste, con sus notas y fotos. No se envían a ningún servidor nuestro y puedes borrarlos en la app.
+
+Al abrir ese mapa, el teléfono pide las imágenes de la zona a **OpenFreeMap**. Para calcular el camino a pie envía tu posición y la del carro al servicio de rutas de **OpenStreetMap** (routing.openstreetmap.de). Sin Internet no se envía nada: quedan la flecha y la distancia.
+
+El control del radio desde el teléfono viaja por tu Wi-Fi o por Bluetooth, cifrado con una clave que se crea al aceptar el código. **Desvincular** la borra en los dos aparatos.
+
+El archivo de **copia de seguridad** del radio no lleva tu contraseña ni tu sesión, pero sí tus lugares guardados, sin cifrar. No lo compartas.
+
 ## DashLeague
 
 Es opcional y necesita cuenta. Envía la distancia acumulada y la velocidad máxima; tus rutas y posiciones no se envían.

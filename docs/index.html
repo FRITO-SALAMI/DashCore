@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dashcore Car, el tablero para tu radio Android</title>
-<meta name="description" content="Convierte tu radio Android en un tablero: mapas con motor propio, 84 vehículos en 3D, 30 estilos gratis, recordatorios de mantenimiento, YouTube, radio por Internet y Android Auto. Pesa 1,97 MB.">
+<meta name="description" content="Convierte tu radio Android en un tablero: mapas con motor propio, 177 vehículos en 3D, 30 estilos gratis, recordatorios de mantenimiento, YouTube, radio por Internet y Android Auto. Pesa 1,94 MB.">
 <meta name="theme-color" content="#14181b">
 <meta property="og:title" content="Dashcore Car, el tablero para tu radio Android">
-<meta property="og:description" content="Mapas con motor propio, 84 vehículos en 3D y 30 estilos, todo gratis. El instalador pesa 1,97 MB.">
+<meta property="og:description" content="Mapas con motor propio, 177 vehículos en 3D y 30 estilos, todo gratis. El instalador pesa 1,94 MB.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://dashapk.vercel.app/">
 <meta property="og:image" content="https://dashapk.vercel.app/assets/compartir.png?v=1210">
@@ -169,6 +169,23 @@ details p{padding:0 0 14px}.permisos .intro{margin:0 0 18px;width:100%}.permisos
   .grande{padding:60px 0 56px}.cuerpo{display:block}.pasos{padding:0}.pasos li{font-size:18px;padding-left:36px}.movil{display:none}
   .novedades ul{-webkit-columns:1;columns:1}details{width:100%}
 }
+/* DashCore Link: la franja amarilla del asfalto */
+.link{background:var(--raya);color:#14181b;overflow:hidden}
+.link .caja{display:flex;align-items:center;padding:64px 0}
+.link .texto{flex:1;padding-right:56px}
+.link h2{margin:0}
+.link .texto>p{margin-top:14px;max-width:33em;font-size:20px;line-height:1.450}
+.link ul{list-style:none;margin-top:20px;-webkit-columns:2;columns:2;-webkit-column-gap:32px;column-gap:32px}
+.link li{padding:7px 0;font-weight:600;line-height:1.300;-webkit-column-break-inside:avoid;break-inside:avoid}
+.link .acc{display:flex;flex-wrap:wrap;align-items:center;margin-top:26px}.link .descarga{margin:0 22px 0 0;background:#14181b;color:#fff;box-shadow:none}
+.link .descarga:hover{background:#000}.link .descarga img{width:46px;height:46px;margin-right:15px;border-radius:11px}
+.link .guia{display:inline-block;padding:12px 0;font-weight:600}
+.celu{flex:none;width:230px;height:400px;padding:11px;border-radius:34px;background:#14181b}
+.celu div{height:100%;border-radius:24px;background:#0a1a29;color:#fff;text-align:center;padding:26px 12px 0}
+.celu svg{display:block;width:118px;height:118px;margin:0 auto 14px}
+.celu b{display:block;font-weight:800;font-size:22px;line-height:1.200}.celu i{display:block;margin-top:8px;font-style:normal;font-weight:800;font-size:44px;line-height:1.100;color:#67e4f8}
+.celu span{display:block;margin-top:26px;padding:12px 0;border-radius:14px;background:#17405e;font-size:16px;font-weight:600}
+@media(max-width:760px){.link .caja{display:block;padding:54px 0}.link .texto{padding:0}.link ul{-webkit-columns:1;columns:1}.celu{margin:34px auto 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -179,15 +196,15 @@ details p{padding:0 0 14px}.permisos .intro{margin:0 0 18px;width:100%}.permisos
     <canvas id="via" aria-hidden="true"></canvas>
     <header class="caja cabecera">
       <a class="marca" href="./"><img src="assets/icon.png?v=1210" alt="" width="32" height="32">Dashcore Car</a>
-      <nav aria-label="Secciones"><a href="#pantalla">Funciones</a><a href="#parqueo">Vehículos</a><a href="#instalar">Instalar</a></nav>
+      <nav aria-label="Secciones"><a href="#pantalla">Funciones</a><a href="#link">DashCore Link</a><a href="#parqueo">Vehículos</a><a href="#instalar">Instalar</a></nav>
       <a class="estrellas" href="https://github.com/FRITO-SALAMI/DashCore" target="_blank" rel="noopener" title="Dale una estrella en GitHub" aria-label="Estrellas en GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.950 6.250 6.850.9-5 4.750 1.250 6.850L12 17.900l-6.050 3.350 1.250-6.850-5-4.750 6.850-.9z"/></svg><span data-estrellas>7</span></a>
     </header>
     <div class="saludo">
       <h1>La misma radio, otro viaje</h1>
-      <p class="lema">Mapa, música, mantenimiento y tu vehículo en 3D. Todo gratis, en un instalador de <span data-peso title="1.969.400 bytes">1.97 MB</span>: menos que una foto de tu teléfono.</p>
+      <p class="lema">Mapa, música, mantenimiento y tu vehículo en 3D. Todo gratis, en un instalador de <span data-peso title="1.939.656 bytes">1.94 MB</span>: menos que una foto de tu teléfono.</p>
       <div class="bajar">
-        <a class="descarga" data-apk href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.10-r2/DashCore-1.12.10-arm32.apk"><svg class="aro" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="20"/><circle class="luz" cx="23" cy="23" r="20"/><path d="M23 14v16M16.500 24l6.500 6.500 6.500-6.500"/></svg><b data-dice>Descargar</b><i data-peso title="1.969.400 bytes">1.97 MB</i></a>
-        <p>Versión <span data-version>1.12.10</span>, para Android 6 o superior. También <a data-apk64 href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.10-r2/DashCore-1.12.10-arm64.apk">en 64 bits (<span data-peso64 title="1.969.394 bytes">1.97 MB</span>)</a>.</p>
+        <a class="descarga" data-apk href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.11/DashCore-1.12.11-arm32.apk"><svg class="aro" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="20"/><circle class="luz" cx="23" cy="23" r="20"/><path d="M23 14v16M16.500 24l6.500 6.500 6.500-6.500"/></svg><b data-dice>Descargar</b><i data-peso title="1.939.656 bytes">1.94 MB</i></a>
+        <p>Versión <span data-version>1.12.11</span>, para Android 6 o superior. También <a data-apk64 href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.11/DashCore-1.12.11-arm64.apk">en 64 bits (<span data-peso64 title="1.939.657 bytes">1.94 MB</span>)</a>.</p>
       </div>
     </div>
   </div>
@@ -208,6 +225,18 @@ details p{padding:0 0 14px}.permisos .intro{margin:0 0 18px;width:100%}.permisos
   </div></div>
 </section>
 
+<section class="link" id="link"><div class="caja">
+  <div class="texto">
+    <h2>Y en tu celular, DashCore Link</h2>
+    <p>La app gratuita que acompaña a tu radio. Se enlaza una sola vez, por Bluetooth o tu Wi&#8209;Fi, sin cuenta y cifrada.</p>
+    <ul><li>Te lleva a tu carro con una flecha y voz</li><li>Controla la música, los estilos y los widgets</li><li>Te avisa de cada mantenimiento</li><li>Muestra tu celular en la radio</li></ul>
+    <div class="acc"><a class="descarga" data-link href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.11/DashCore-Link-1.3.0.apk"><img src="assets/link-icon.png" width="46" height="46" alt=""><b>Descargar para mi celular</b></a>
+    <a class="guia" href="https://github.com/FRITO-SALAMI/DashCore/blob/main/DASHCORE_LINK.md">Cómo se usa</a></div>
+    <p>Android 7 o superior. Necesita Dashcore Car <span data-version>1.12.11</span> en la radio.</p>
+  </div>
+  <div class="celu" aria-hidden="true"><div><svg viewBox="0 0 24 24"><path d="M12 2l7.500 19L12 17l-7.500 4z" fill="#0091e6" transform="rotate(38 12 12)"/></svg><b>Gira a la derecha</b><i>120 m</i><span>Terminar</span></div></div>
+</div></section>
+
 <section class="pantalla" id="pantalla"><div class="caja">
   <h2>Todo esto cabe en tu radio</h2>
   <div class="duo">
@@ -218,17 +247,17 @@ details p{padding:0 0 14px}.permisos .intro{margin:0 0 18px;width:100%}.permisos
       <li><button type="button" aria-expanded="false" data-i="p-radio" data-t="Lista de emisoras por Internet">Radio por Internet</button><p>Las emisoras de tu ciudad primero, y las del resto del mundo con el buscador. Guarda tus favoritas. También lee tu memoria USB.</p></li>
       <li><button type="button" aria-expanded="false" data-i="p-telefono" data-t="Estilo DashCore Link con espacio para la pantalla del teléfono">Android Auto y CarPlay</button><p>Abre Android Auto con la app receptora de tu radio. CarPlay necesita un adaptador USB Carlinkit o AutoKit. Con DashCore Link ves tu Android por Wi-Fi.</p></li>
       <li><button type="button" aria-expanded="false" data-i="p-cuidado" data-t="Recordatorios de mantenimiento con lo que falta para cada uno">Recordatorios de mantenimiento</button><p>Aceite, filtros, frenos, gomas y documentos, por distancia o por tiempo. Los editas desde tu celular con DashCore Link y te avisan los dos.</p></li>
-      <li><button type="button" aria-expanded="false" data-i="p-moto" data-t="Tablero Moto Horizonte con marcha y velocidad">Tableros para motos</button><p>Cuatro diseños que editas a tu gusto: viajes, brújula, cadena y aceite. La marcha y las RPM piden un OBD2 compatible.</p></li>
+      <li><button type="button" aria-expanded="false" data-i="p-moto" data-t="Tablero Moto Horizonte con marcha y velocidad">Tableros para motos</button><p>Cinco diseños que editas a tu gusto: viajes, brújula, cadena y aceite. La marcha y las RPM piden un OBD2 compatible.</p></li>
       <li><button type="button" aria-expanded="false" data-i="p-vertical" data-alto="1" data-t="Estilo DashCore en una pantalla vertical">Pantallas verticales</button><p>Los 30 estilos se acomodan de pie, y cada posición guarda sus propios widgets.</p></li>
-      <li><button type="button" aria-expanded="false" data-i="p-motor" data-t="Estilo Sporty con los datos del motor">Datos de tu motor</button><p>Con un adaptador OBD2 ves temperatura, voltaje y fallas explicadas. Sin él, el GPS ya te da velocidad y rutas.</p></li>
+      <li><button type="button" aria-expanded="false" data-i="p-motor" data-t="Estilo Sporty con los datos del motor">Datos de tu motor</button><p>Con un adaptador OBD2 por Bluetooth, Wi-Fi o USB ves temperatura, voltaje, gráficas en vivo y fallas explicadas. Sin él, el GPS ya te da velocidad y rutas.</p></li>
     </ul>
     <div class="visor"><div class="equipo" id="equipo"><div class="vista" id="vista"><img class="ve" src="assets/p-mapa.webp" width="1024" height="600" alt="Mapa con la ruta en azul y el próximo giro"></div></div></div>
   </div>
 </div></section>
 
 <section class="parqueo" id="parqueo"><div class="caja">
-  <h2>84 vehículos, busca el tuyo</h2>
-  <p class="entrada">Toca un vehículo para verlo en 360°. Los modelos disponibles para descargar en la app dependen del catálogo en línea. Si falta, añádelo con fotos o con un archivo 3D (.glb).</p>
+  <h2>177 vehículos, y sumando</h2>
+  <p class="entrada">Aquí puedes probar 84: toca uno para verlo en 360°. Los demás están en la biblioteca de la app y cada versión trae más. Si falta el tuyo, añádelo con fotos o con un archivo 3D (.glb).</p>
   <div class="ficha">
     <div class="giro"><canvas id="giro" width="800" height="400" tabindex="0" role="img" aria-label="Vehículo en 3D. Gíralo con las flechas"></canvas></div>
     <div class="datos">
@@ -259,16 +288,16 @@ details p{padding:0 0 14px}.permisos .intro{margin:0 0 18px;width:100%}.permisos
       <div class="movil"><img src="assets/qr.svg" width="172" height="172" alt="Código QR de dashapk.vercel.app"><p>Escanéalo para bajarla con el teléfono.</p></div>
     </div>
     <div class="bajar">
-      <a class="descarga" data-apk href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.10-r2/DashCore-1.12.10-arm32.apk"><svg class="aro" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="20"/><circle class="luz" cx="23" cy="23" r="20"/><path d="M23 14v16M16.500 24l6.500 6.500 6.500-6.500"/></svg><b data-dice>Descargar</b><i data-peso title="1.969.400 bytes">1.97 MB</i></a>
-      <p>Versión <span data-version>1.12.10</span><span data-fecha></span>. Los 30 estilos son gratis; los Premium solo piden iniciar sesión.<br>Si la radio no la acepta, usa <a data-apk64 href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.10-r2/DashCore-1.12.10-arm64.apk">la de 64 bits (<span data-peso64 title="1.969.394 bytes">1.97 MB</span>)</a>.</p>
+      <a class="descarga" data-apk href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.11/DashCore-1.12.11-arm32.apk"><svg class="aro" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="20"/><circle class="luz" cx="23" cy="23" r="20"/><path d="M23 14v16M16.500 24l6.500 6.500 6.500-6.500"/></svg><b data-dice>Descargar</b><i data-peso title="1.939.656 bytes">1.94 MB</i></a>
+      <p>Versión <span data-version>1.12.11</span><span data-fecha></span>. Los 30 estilos son gratis; los Premium solo piden iniciar sesión.<br>Si la radio no la acepta, usa <a data-apk64 href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.11/DashCore-1.12.11-arm64.apk">la de 64 bits (<span data-peso64 title="1.939.657 bytes">1.94 MB</span>)</a>.</p>
     </div>
   </div></div>
 
   <div class="caja">
   <details class="novedades" id="novedades">
-    <summary>Qué trae la <span data-version>1.12.10</span></summary>
-    <p>Instaladores · 32 bits <span data-exacto>1.969.400 bytes</span> · 64 bits <span data-exacto64>1.969.394 bytes</span></p>
-    <ul id="notas"><li>Ruta Boreal llega a Premium con navegación panorámica y controles de música.</li><li>El reproductor recuerda la última canción y la muestra en la lista al abrirla.</li><li>Toca dos veces el clima para ver los datos de hoy, con una semana de reserva sin conexión.</li><li>Road Atlas recupera la vista superior dos segundos después de girar el vehículo compatible.</li><li>Mejoramos los controles de Halo, la lectura en GLE y la fluidez de Night Highway.</li><li>En Colecciones quedan Horizonte e Índigo. Quienes usaban Cristal Aurora pasan a Índigo.</li><li>Revisamos la detección de la pantalla de inicio predeterminada de Android.</li></ul>
+    <summary>Qué trae la <span data-version>1.12.11</span></summary>
+    <p>Instaladores · 32 bits <span data-exacto>1.939.656 bytes</span> · 64 bits <span data-exacto64>1.939.657 bytes</span></p>
+    <ul id="notas"><li>177 vehículos en 3D, y sumando.</li><li>Listas y favoritas en el reproductor de tu memoria USB.</li><li>Ocho juegos de iconos con dibujos propios y siete paquetes.</li><li>Copia de seguridad en un archivo.</li><li>OBD2 por USB y Wi-Fi, y gráficas del motor en vivo.</li><li>Waze, Google Maps y otras apps en ventana, si tu radio lo permite.</li><li>Dos toques en el mapa cambian entre 2D y 3D.</li><li>Moto Travesía y cinco tableros para bicicletas.</li><li>DashCore Link: encuentra tu carro, controla el radio y guarda perfiles.</li></ul>
     <p><a href="https://github.com/FRITO-SALAMI/DashCore/releases/latest">Ver la versión en GitHub</a></p>
   </details>
 
@@ -284,14 +313,14 @@ details p{padding:0 0 14px}.permisos .intro{margin:0 0 18px;width:100%}.permisos
   <div class="dudas" id="dudas">
     <h2>Si algo no sale</h2>
     <details><summary>¿Funciona en mi radio?</summary><p>Si tiene Android 6 o superior y al menos 1 GB de memoria, sí. Algunos radios anuncian un Android más nuevo del que llevan.</p></details>
-    <details><summary>Dice «aplicación no compatible»</summary><p>Prueba <a data-apk64 href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.10-r2/DashCore-1.12.10-arm64.apk">la de 64 bits (<span data-peso64 title="1.969.394 bytes">1.97 MB</span>)</a>. Si tampoco se instala, puede que tu Android sea anterior al 6.</p></details>
+    <details><summary>Dice «aplicación no compatible»</summary><p>Prueba <a data-apk64 href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.11/DashCore-1.12.11-arm64.apk">la de 64 bits (<span data-peso64 title="1.939.657 bytes">1.94 MB</span>)</a>. Si tampoco se instala, puede que tu Android sea anterior al 6.</p></details>
     <details><summary>Al encender sale el menú de fábrica</summary><p>Pulsa Inicio, elige Dashcore Car y después «Siempre». Si insiste, activa «Inicio y persistencia» en los ajustes.</p></details>
     <details><summary>No suena la música por Bluetooth</summary><p>Muchos radios necesitan que abras primero su propia app de música Bluetooth. Vuelve con Inicio, no con Atrás.</p></details>
     <details><summary>El mapa no me encuentra</summary><p>Revisa el permiso de ubicación y que la antena GPS esté conectada detrás de la radio y vea el cielo.</p></details>
     <details><summary>¿Cómo configuro los botones del volante?</summary><p>Con el vehículo detenido abre Ajustes → Música y conexión → Botones del volante. Solo funcionan los que el radio entrega a Android con DashCore en primer plano.</p></details>
     <details><summary>¿Se ven los límites sin Internet?</summary><p>Sí, si la calle tiene datos en el mapa descargado o la caché. La consulta por Internet es opcional. Respeta siempre la señalización.</p></details>
-    <details><summary>¿Cuesta algo?</summary><p>No. La app, los 30 estilos y los 84 vehículos son gratis. Los estilos Premium solo piden iniciar sesión.</p></details>
-    <details><summary>¿Cómo pongo mi teléfono en la radio?</summary><p>Instala <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.10-r2/DashCore-Link-1.2.0.apk">DashCore Link</a> en tu Android y conéctalo a la misma red que la radio. Desde ahí también editas el mantenimiento.</p></details>
+    <details><summary>¿Cuesta algo?</summary><p>No. La app, los 30 estilos y los 177 vehículos son gratis. Los estilos Premium solo piden iniciar sesión.</p></details>
+    <details><summary>¿Qué necesito para DashCore Link?</summary><p>Un teléfono con Android 7 o superior y Dashcore Car 1.12.11 en la radio. Los dos en la misma red; sirve el punto Wi-Fi del teléfono. <a href="https://github.com/FRITO-SALAMI/DashCore/blob/main/DASHCORE_LINK.md">Guía paso a paso</a>.</p></details>
     <details><summary>¿Pierdo mis ajustes al actualizar?</summary><p>No. Instala la versión nueva encima de la que tienes.</p></details>
   </div>
 </div></section>
@@ -498,7 +527,7 @@ details p{padding:0 0 14px}.permisos .intro{margin:0 0 18px;width:100%}.permisos
   function number(v) { var p = String(v).replace(/^v/, '').split('.'); return (+p[0] || 0) * 1e6 + (+p[1] || 0) * 1e3 + (+p[2] || 0); }
   /* Lo que solo existe desde una versión aparece cuando esa versión está publicada. */
   function apply(r) {
-    if (!r || !r.version || number(r.version) < number('1.12.10')) return;
+    if (!r || !r.version || number(r.version) < number('1.12.11')) return;
     var now = number(r.version);
     each('[data-version]', function (e) { e.textContent = r.version; });
     if (r.apk) each('[data-apk]', function (e) { e.href = r.apk; });
@@ -522,7 +551,7 @@ details p{padding:0 0 14px}.permisos .intro{margin:0 0 18px;width:100%}.permisos
   function fromGitHub(j) {
     if (!j || !j.tag_name || !j.assets || j.draft || j.prerelease) return null;
     var code = +(String(j.body || '').match(/dashcore-version-code:\s*(\d+)/i) || [0, 0])[1];
-    if (number(j.tag_name.split(/[-+]/)[0]) === number('1.12.10') && code < 112911) return null;
+    if (number(j.tag_name.split(/[-+]/)[0]) === number('1.12.11') && code < 112920) return null;
     var r = { version: j.tag_name.replace(/^v/, '').split(/[-+]/)[0], at: Date.now() }, M = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' '), at = new Date(j.published_at);
     if (!isNaN(at)) r.day = at.getDate() + ' de ' + M[at.getMonth()];
     r.notes = String(j.body || '').split('\n').filter(function (l) { return /^- /.test(l); }).map(function (l) { return l.replace(/^- /, '').replace(/\*\*|`/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').trim().split(/\.\s/)[0].replace(/\.$/, '') + '.'; }).slice(0, 10);
@@ -543,9 +572,9 @@ details p{padding:0 0 14px}.permisos .intro{margin:0 0 18px;width:100%}.permisos
   function saved(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function starred(n) { if (typeof n === 'number') each('[data-estrellas]', function (e) { e.textContent = n > 9999 ? Math.round(n / 1000) + ' mil' : n; }); }
-  var kept = saved('dashcore-release-112911'), sky = saved('dashcore-estrellas');
+  var kept = saved('dashcore-release-112920'), sky = saved('dashcore-estrellas');
   if (kept) apply(kept); if (sky) starred(sky.n);
-  get(REPO + '/releases/latest', function (j) { var r = fromGitHub(j); if (r && (!kept || number(r.version) >= number(kept.version))) { apply(r); save('dashcore-release-112911', r); } }, function () {
+  get(REPO + '/releases/latest', function (j) { var r = fromGitHub(j); if (r && (!kept || number(r.version) >= number(kept.version))) { apply(r); save('dashcore-release-112920', r); } }, function () {
     /* Sin GitHub, la copia del repositorio que viaja con la página. */
     if (!kept) get('release.json', function (j) { var r = { version: j.version }; (j.downloads || []).forEach(function (d) { if (/arm32/.test(d.file)) { r.apk = d.url; r.bytes = d.bytes; } if (/arm64/.test(d.file)) { r.apk64 = d.url; r.bytes64 = d.bytes; } }); if (r.apk && r.apk64 && j.downloads[0].versionCode >= 112911) apply(r); }, function () {});
   });

@@ -29,9 +29,13 @@ El **GPS** aporta posición y velocidad cuando hay señal. La temperatura exteri
 
 Si el GPS tarda en fijar la posición, comprueba los permisos, la antena y la recepción a cielo abierto. El filtrado de movimiento reduce el ruido del receptor, pero no sustituye una buena señal.
 
+### Conecta tu adaptador OBD2
+
+En **Ajustes → Música y conexión → Conexión OBD2 / GPS** elige **Bluetooth**, **Wi-Fi** o **USB**. Para Wi-Fi, conecta antes el radio a la red del adaptador. Con el motor encendido, **Diagnóstico OBD2** lee lo que ofrece tu vehículo y **Gráficas en vivo** dibuja hasta cuatro sensores a la vez.
+
 ## Configura el mapa
 
-Toca dos veces el mapa para abrirlo. Los botones están a los lados: a la izquierda, volver, buscar, capas, mapas y ajustes; a la derecha, vista 2D/3D, acercar, alejar y centrar.
+Toca dos veces el mapa para abrirlo. Ya abierto, dos toques cambian entre 2D y 3D. Los botones están a los lados: a la izquierda, volver, buscar, capas, mapas y ajustes; a la derecha, vista 2D/3D, acercar, alejar y centrar.
 
 | Ajuste | Qué cambia |
 |---|---|
@@ -67,7 +71,7 @@ Arriba eliges la fuente:
 - **Música:** el reproductor o la app que estés usando.
 - **Bluetooth:** el teléfono. El botón de arriba a la derecha abre la app de música Bluetooth de tu radio; mantenlo pulsado para elegir otra.
 - **Radio:** emisoras por Internet, primero las cercanas. Toca la estrella para guardarlas y el país para cambiarlo. El botón de arriba abre la radio FM del equipo.
-- **USB:** canciones, álbumes, artistas y carpetas de tu memoria.
+- **USB:** canciones, álbumes, artistas y carpetas de tu memoria. En **Listas**, crea las tuyas y marca favoritas con la estrella.
 
 Concede los accesos que la app solicite para leer y controlar la música. Los controles y la información disponible dependen del reproductor y del sistema de la radio.
 
@@ -80,6 +84,16 @@ En **Mi taller → TPMS**, conecta el receptor USB o busca los sensores Bluetoot
 ## Accesos rápidos
 
 Toca un **+** para elegir qué abre: una función de Dashcore Car o cualquier app del radio. Hay uno arriba a la derecha del menú de doble toque y dos en la barra del estilo DashCore. Mantenlo pulsado para cambiarlo o vaciarlo.
+
+También puede abrir una **pantalla interna del radio**, como el ecualizador, el Bluetooth o la radio FM. Cada fabricante decide cuáles deja abrir.
+
+## Iconos y paquetes
+
+En **Editar estilo → Iconos** hay ocho juegos con dibujos distintos. Los siete **paquetes** cambian iconos, colores y bordes con un toque. Cada estilo recuerda el suyo.
+
+## Copia de seguridad
+
+En **Ajustes → Sistema y soporte → Copia de seguridad**, pulsa **Guardar copia** y elige una memoria USB, una tarjeta o una carpeta del radio. Para recuperarla, pulsa **Restaurar una copia** y busca el archivo **.dashcore**; Dashcore Car se reinicia al terminar. El archivo incluye tus lugares guardados y no va cifrado: no lo compartas.
 
 ## Modo ligero
 
@@ -142,15 +156,15 @@ El tablero avisa cuando uno se acerca y cuando ya toca. **Más tarde** lo pospon
 
 ### Desde el celular
 
-1. En el teléfono, abre **DashCore Link → Mi vehículo**.
+1. En el teléfono, abre **[DashCore Link](DASHCORE_LINK.md) → Mi vehículo**.
 2. En el radio, **Cuidado vehicular → Editar desde el celular → Conectar**.
 3. Acepta el código en el teléfono.
 
-Se hace una sola vez. Desde entonces se ponen al día solos cuando la app está abierta en la misma red.
+Se hace una sola vez. Con ese mismo enlace también encuentras tu carro y controlas el radio: [así se usa DashCore Link](DASHCORE_LINK.md).
 
 ## Abrir Waze o Google Maps
 
-En **Ajustes → Mapas y navegación → Mapa** eliges qué se abre al tocar el mapa. El mapa pequeño del tablero sigue siendo el de Dashcore Car.
+En **Ajustes → Mapas y navegación → Mapa** eliges qué se abre al tocar el mapa. Si tu radio admite ventanas, se abre sobre el tablero, que sigue funcionando alrededor. El mapa pequeño del tablero sigue siendo el de Dashcore Car.
 
 ## DashLeague
 
@@ -162,10 +176,10 @@ Está en el menú. Con tu cuenta iniciada, suma tus kilómetros y te muestra tu 
 
 1. En **Mi taller → Suspensiones BT**, pulsa **Buscar módulos** y elige el tuyo. Air Lift pide su modo de emparejar la primera vez.
 2. Activa **Usar la suspensión en el tablero**.
-
-Si tienes una central **Tebão i-System**, Dashcore Car la reconoce y abre su app oficial con un botón. Tebão no publica sus comandos, así que Dashcore Car no mueve sus válvulas por su cuenta. **Guardar informe del módulo** crea un texto que puedes enviarnos para añadir el control directo.
 3. En cualquier estilo, arrastra el dedo desde el borde derecho hacia el centro. Elige las gomas y mantén pulsado **Subir** o **Bajar**: se detiene al soltar.
 4. **Pantalla completa** muestra las cuatro gomas con sus propios botones.
+
+Si tienes una central **Tebão i-System**, Dashcore Car la reconoce y abre su app oficial con un botón. Tebão no publica sus comandos, así que Dashcore Car no mueve sus válvulas por su cuenta. **Guardar informe del módulo** crea un texto que puedes enviarnos para añadir el control directo.
 
 ### Una foto para cada altura
 
@@ -200,9 +214,6 @@ Si utilizas una cuenta, guarda y recupera las preferencias compatibles desde las
 
 Consulta **Actualizaciones** para ver nuevas versiones y recursos. Los instaladores oficiales están en [GitHub Releases](https://github.com/FRITO-SALAMI/DashCore/releases/latest).
 
-[Instalación](INSTALLATION.md) · [Preguntas frecuentes](FAQ.md) · [Volver a Dashcore Car](README.md)
-
-
 ## Volante y rendimiento
 
 Con el vehículo detenido, abre Ajustes → Música y conexión → Botones del volante. Pulsa Aprender botón, presiona y suelta la tecla y elige su función. Toca una asignación para cambiarla o quitarla. Los mandos gestionados exclusivamente por el radio no llegan a la app.
@@ -210,3 +221,5 @@ Con el vehículo detenido, abre Ajustes → Música y conexión → Botones del 
 En Sistema y soporte → Ajustes avanzados puedes cambiar la frecuencia del tablero y de las lecturas Bluetooth OBD2. Si el adaptador pierde lecturas o el radio se calienta, pulsa Restablecer rendimiento.
 
 En Ajustes del mapa → Límites de velocidad puedes activar la consulta de zonas por Internet. Solo offline usa los límites disponibles en el dispositivo. Las señales de la calle tienen prioridad.
+
+[Instalación](INSTALLATION.md) · [Preguntas frecuentes](FAQ.md) · [Volver a Dashcore Car](README.md)

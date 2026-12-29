@@ -2,7 +2,7 @@
 
 Lo que más les pasa a los radios Android y cómo salir de ello. Dentro de la app está en **Ajustes → Sistema y soporte → Ayuda y soluciones**: allí también revisa tu radio y te lleva a cada ajuste con un botón, sin Internet.
 
-**Temas:** [Al encender el radio](#al-encender-el-radio) · [Música y Bluetooth](#música-y-bluetooth) · [Radio](#radio) · [Mapa y GPS](#mapa-y-gps) · [Android Auto y CarPlay](#android-auto-y-carplay) · [OBD2 y motor](#obd2-y-motor) · [Vehículo, TPMS y suspensión](#vehículo-tpms-y-suspensión) · [Lentitud, instalación y cambios](#lentitud-instalación-y-cambios)
+**Temas:** [Al encender el radio](#al-encender-el-radio) · [Música y Bluetooth](#música-y-bluetooth) · [Radio](#radio) · [Mapa y GPS](#mapa-y-gps) · [Android Auto y CarPlay](#android-auto-y-carplay) · [OBD2 y motor](#obd2-y-motor) · [Vehículo, TPMS y suspensión](#vehículo-tpms-y-suspensión) · [DashCore Link](#dashcore-link) · [Lentitud, instalación y cambios](#lentitud-instalación-y-cambios)
 
 ## Al encender el radio
 
@@ -133,7 +133,7 @@ Lo que más les pasa a los radios Android y cómo salir de ello. Dentro de la ap
 <details><summary><b>Conecta y se desconecta</b></summary>
 
 - Si usas un USB múltiple, conecta el adaptador directo al radio: sin corriente propia se reinicia.
-- Si es Wi-Fi, comprueba que el radio no cambie solo a otra red con Internet.
+- Si es Wi-Fi, conecta primero el radio a la red del adaptador y comprueba que no cambie solo a otra con Internet.
 
 </details>
 
@@ -160,29 +160,34 @@ Lo que más les pasa a los radios Android y cómo salir de ello. Dentro de la ap
 
 </details>
 
+## DashCore Link
+
+<details><summary><b>El teléfono no encuentra el radio</b></summary>
+
+- Los dos deben estar en la misma red. Lo más seguro es el punto Wi-Fi del teléfono.
+- Abre Dashcore Car en el radio y espera unos segundos. Si no aparece, apaga y enciende el punto Wi-Fi.
+- El radio necesita Dashcore Car 1.12.11 o posterior.
+
+</details>
+
+<details><summary><b>No guardó dónde estacioné</b></summary>
+
+- En Estacionado, permite la ubicación y activa «Guardar con la app cerrada».
+- Quita el ahorro de batería a DashCore Link en los ajustes de Android.
+- El teléfono debe estar enlazado con el radio durante el viaje.
+
+</details>
+
+<details><summary><b>La flecha no apunta bien</b></summary>
+
+- Mueve el teléfono en forma de 8 y aléjate de objetos de metal.
+- Camina unos pasos: con el movimiento se orienta mejor.
+
+</details>
+
+[Guía completa de DashCore Link](DASHCORE_LINK.md)
+
 ## Lentitud, instalación y cambios
-
-<details><summary><b>Android o Play Protect bloquea la instalación</b></summary>
-
-1. Comprueba que la bajaste de [este repositorio](https://github.com/FRITO-SALAMI/DashCore/releases/latest) o de [dashapk.vercel.app](https://dashapk.vercel.app/). Si te llegó por otro lado, bórrala.
-2. Si Android pide permitir la instalación desde ese origen, acéptalo y vuelve a abrir la APK. Al terminar puedes quitar ese permiso.
-3. Si Play Protect ofrece **Analizar la app**, acepta y espera el resultado.
-4. Si la bloquea sin dejarte seguir, no apagues Play Protect. [Escríbenos](https://github.com/FRITO-SALAMI/DashCore/issues/new/choose) con una foto del aviso, el modelo y la versión de Android, para reclamarlo ante Google.
-
-[Por qué ocurre y qué permisos pide](README.md#permisos-y-avisos-al-instalar)
-
-</details>
-
-<details><summary><b>Android o Play Protect bloquea la instalación</b></summary>
-
-1. Comprueba que la bajaste de [este repositorio](https://github.com/FRITO-SALAMI/DashCore/releases/latest) o de [dashapk.vercel.app](https://dashapk.vercel.app/). Si te llegó por otro lado, bórrala.
-2. Si Android pide permitir la instalación desde ese origen, acéptalo y vuelve a abrir la APK. Al terminar puedes quitar ese permiso.
-3. Si Play Protect ofrece **Analizar la app**, acepta y espera el resultado.
-4. Si la bloquea sin dejarte seguir, no apagues Play Protect. [Escríbenos](https://github.com/FRITO-SALAMI/DashCore/issues/new/choose) con una foto del aviso, el modelo y la versión de Android, para reclamarlo ante Google.
-
-[Por qué ocurre y qué permisos pide](README.md#permisos-y-avisos-al-instalar)
-
-</details>
 
 <details><summary><b>Android o Play Protect bloquea la instalación</b></summary>
 

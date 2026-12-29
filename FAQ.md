@@ -14,13 +14,13 @@ No para usar el tablero, la música y la ubicación GPS. Los datos del motor y e
 
 <details><summary><b>¿Qué APK debo descargar?</b></summary>
 
-Para radios Android chinos, **la de [32 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.10-r2/DashCore-1.12.10-arm32.apk)**. Casi todos traen un Android de 32 bits aunque el procesador sea de 64. Si Android dice que no es compatible, usa la de [64 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.10-r2/DashCore-1.12.10-arm64.apk).
+Para radios Android chinos, **la de [32 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.11/DashCore-1.12.11-arm32.apk)**. Casi todos traen un Android de 32 bits aunque el procesador sea de 64. Si Android dice que no es compatible, usa la de [64 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.11/DashCore-1.12.11-arm64.apk).
 
 </details>
 
 <details><summary><b>¿Por qué la APK pesa poco y después hay descargas?</b></summary>
 
-El instalador de la 1.12.10 pesa 1.97 MB. Las fotos de la biblioteca, tu vehículo, los mapas y los GIFs se descargan cuando los eliges y ocupan espacio adicional. Una vez descargados funcionan sin Internet.
+El instalador de la 1.12.11 pesa 1.94 MB. Las fotos de la biblioteca, tu vehículo, los mapas y los GIFs se descargan cuando los eliges y ocupan espacio adicional. Una vez descargados funcionan sin Internet.
 
 </details>
 
@@ -74,7 +74,7 @@ Abre **Cuidado vehicular**, escribe el kilometraje y responde las preguntas, o p
 
 <details><summary><b>¿Puedo editar el mantenimiento desde el celular?</b></summary>
 
-Sí, con DashCore Link 1.2.0. En el radio abre **Cuidado vehicular → Editar desde el celular** y en el teléfono la pestaña **Mi vehículo**. Los dos deben estar en la misma red. Lo que edites lejos del radio se envía cuando vuelvan a encontrarse.
+Sí, con [DashCore Link](DASHCORE_LINK.md). En el radio abre **Cuidado vehicular → Editar desde el celular** y en el teléfono la pestaña **Mi vehículo**. Los dos deben estar en la misma red. Lo que edites lejos del radio se envía cuando vuelvan a encontrarse.
 
 </details>
 
@@ -104,7 +104,7 @@ Sí. Entra en **Ajustes → Pantalla y diseño → Posición de la pantalla** y 
 
 <details><summary><b>¿Sirve para una moto?</b></summary>
 
-Sí. En **Tienda → MOTOS** hay cuatro tableros editables. Con el GPS tienes velocidad, mapa, viajes y brújula. Las RPM y la marcha necesitan un adaptador OBD2 compatible, y pocas motos lo traen.
+Sí. En **Tienda → MOTOS** hay cinco tableros editables. Con el GPS tienes velocidad, mapa, viajes y brújula. Las RPM y la marcha necesitan un adaptador OBD2 compatible, y pocas motos lo traen.
 
 </details>
 
@@ -114,4 +114,34 @@ Abre un issue con el modelo de radio, Android, versión de Dashcore Car y pasos 
 
 </details>
 
-[Guía de uso](USER_GUIDE.md) · [Instalación](INSTALLATION.md) · [Volver a Dashcore Car](README.md)
+<details><summary><b>¿Tiene CarPlay o Android Auto?</b></summary>
+
+A través del receptor de tu radio o de un adaptador (ZLink, AutoKit y parecidos). Dashcore Car lo abre al conectar el teléfono y sigue la música. CarPlay necesita un receptor autorizado por Apple: ninguna app normal puede sustituirlo.
+
+</details>
+
+<details><summary><b>¿Cómo encuentro mi carro estacionado?</b></summary>
+
+Con [DashCore Link](DASHCORE_LINK.md#encontrar-tu-carro). Enlaza una vez el radio desde **Mi vehículo**. Al apagar el carro, el teléfono guarda el lugar. Abre **Estacionado** y toca **Llévame a mi carro**: sigue la flecha y la voz. En un sótano guarda el último punto con señal; anota el piso y toma una foto.
+
+</details>
+
+<details><summary><b>¿Qué es DashCore Link y la necesito?</b></summary>
+
+Es una app aparte y gratuita para tu teléfono Android. Dashcore Car funciona sin ella. Con ella encuentras tu carro, controlas el radio, llevas el mantenimiento y ves el teléfono en el radio. [Guía paso a paso](DASHCORE_LINK.md)
+
+</details>
+
+<details><summary><b>¿DashCore Link funciona en iPhone?</b></summary>
+
+No. Por ahora es solo para Android 7 o posterior.
+
+</details>
+
+<details><summary><b>¿DashCore Link necesita Internet?</b></summary>
+
+No para enlazar, controlar el radio ni seguir la flecha hasta tu carro. Sí para el mapa, el camino por las calles y descargar una voz.
+
+</details>
+
+[Guía de uso](USER_GUIDE.md) · [DashCore Link](DASHCORE_LINK.md) · [Instalación](INSTALLATION.md) · [Volver a Dashcore Car](README.md)
