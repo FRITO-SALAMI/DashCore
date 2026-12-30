@@ -6,8 +6,8 @@
 
 | Instalador | Para qué equipo |
 |---|---|
-| ⭐ [**Dashcore Car 1.12.11 · 32 bits (ARM32)**](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.11/DashCore-1.12.11-arm32.apk) | **Recomendada.** Casi todos los radios Android. 1,94 MB. |
-| [Dashcore Car 1.12.11 · 64 bits (ARM64)](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.11/DashCore-1.12.11-arm64.apk) | Solo si la de 32 bits no se instala. 1,94 MB. |
+| ⭐ [**Dashcore Car 1.12.12 · 32 bits (ARM32)**](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.12/DashCore-1.12.12-arm32.apk) | **Recomendada.** Casi todos los radios Android. 1,98 MB. |
+| [Dashcore Car 1.12.12 · 64 bits (ARM64)](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.12/DashCore-1.12.12-arm64.apk) | Solo si la de 32 bits no se instala. 1,98 MB. |
 
 Requiere **Android 6.0 o posterior**. Si Android muestra «aplicación no compatible» con una, prueba con la otra. Las notas y archivos oficiales están en [Releases](https://github.com/FRITO-SALAMI/DashCore/releases/latest).
 
@@ -48,7 +48,7 @@ Los mapas, GIFs y complementos se administran dentro de la app y se descargan po
 
 ## DashCore Link, en tu teléfono
 
-**[Descargar DashCore Link 1.3.0](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.11/DashCore-Link-1.3.0.apk)** · Android 7 o posterior · 8,06 MB
+**[Descargar DashCore Link 1.3.0](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.12/DashCore-Link-1.3.0.apk)** · Android 7 o posterior · 8,06 MB
 
 1. Descárgala en el teléfono, ábrela y permite instalar desde ese origen. Si tienes la 1.2.0, instálala encima.
 2. Usa Dashcore Car 1.12.11 o posterior en el radio.

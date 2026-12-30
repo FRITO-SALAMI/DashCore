@@ -171,3 +171,34 @@ Vehículos añadidos o renovados, adaptados para Dashcore (limpieza, ruedas, mat
 - Peugeot 308 2018 · 2018 Peugeot 308 · tonielpro520 (https://sketchfab.com/tonielpro520) · CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/) · https://sketchfab.com/3d-models/2018-peugeot-308-4676332e370b4333b76ddc9910ceae7e
 
 Modelos aportados al proyecto sin datos de autoría en el archivo: Renault Mégane 2006 Sedán, Chrysler Cirrus 1999, Ford Explorer 1996, Nissan Kicks 2021, Toyota Sienna 2011–2017 XLE, Nissan Frontier 2008, Chevrolet Optra5 2005, Suzuki SX4 2008, Nissan Kicks 2018, Citroën C4 2011, Honda Accord 1998 EX, Hyundai Accent 2004, Mazda 2 / Demio 2008, Jeep Renegade 2015, Jeep Compass 2026 Limited Altitude, Chevrolet Onix 2019 Activ, Volkswagen Taos 2022, Volkswagen Gol 2003 G3, Nissan Frontier 2017, Ford Expedition 2003, Mazda CX-5 2013, SEAT León 2009 Mk2. Si uno es tuyo, [escríbenos](https://github.com/FRITO-SALAMI/DashCore/issues/new/choose) y añadimos el crédito o lo retiramos.
+
+## Catálogo de vehículos · 1.12.12
+
+Modelos adaptados a la escala y orientación del tablero, con materiales, máscaras de color, vistas de giro y marcadores para el mapa. Los créditos y licencias originales se conservan a continuación.
+
+- [2019 Hyundai Kona EV](https://sketchfab.com/3d-models/2019-hyundai-kona-ev-9d48397817094507a4e77f526b0cdb9e) — tonielpro520 (https://sketchfab.com/tonielpro520) · CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- [Hyundai Kona 2022](https://sketchfab.com/3d-models/hyundai-kona-2022-7d1d7fda8e0a445491ddff8634d8de95) — Techno Kunal Gamerz (https://sketchfab.com/Shivshankar1) · CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- [Hyundai Hb20 2025](https://sketchfab.com/3d-models/hyundai-hb20-2025-bad2259ddef245d78e5e6052be3fb63b) — teenlin3 (https://sketchfab.com/teenlin3) · CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- [Hyundai Atos 1999](https://sketchfab.com/3d-models/hyundai-atos-1999-49fc106c8bc443b0b8cd521624b49d9c) — teenlin3 (https://sketchfab.com/teenlin3) · CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- [MITSUBISHI CHARIOT GRANDIS 97](http://www.cadnav.com/) — CadNav (http://www.cadnav.com/) · Descarga gratuita de CadNav; sin reventa del modelo
+- [2003 Audi RS6](https://sketchfab.com/3d-models/2003-audi-rs6-521918845dec43cdb8044dbbedc9e226) — OUTPISTON (https://sketchfab.com/outpiston) · CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)
+- [2015 Citroën C3](https://sketchfab.com/3d-models/2015-citroen-c3-0761dead5baf4775ac929ec0bf4c8708) — tonielpro520 (https://sketchfab.com/tonielpro520) · CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- [Honda City 2017](https://sketchfab.com/3d-models/honda-city-2017-75671276d4da476294202a5dc050a99e) — dewa (https://sketchfab.com/dewa) · CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- [Honda City RS](https://sketchfab.com/3d-models/honda-city-rs-1d5a7dc0b3674e779bf88afdd2f4fd46) — 3DHA (https://sketchfab.com/howtodrwcars) · CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- [Citroen C4 Aircross](https://sketchfab.com/3d-models/citroen-c4-aircross-5e7fe4abfa7e46c8a71bf4b95bff9343) — Nieve5677 (https://sketchfab.com/niev) · CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- [Citroen C5 X](https://sketchfab.com/3d-models/citroen-c5-x-deb57ea3d56d4d7284bf892f67c34690) — Nieve5677 (https://sketchfab.com/niev) · CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- [Changan CS55 Plus 2025](https://sketchfab.com/3d-models/changan-cs55-plus-2025-ce73caccc1fb4d6f841e4398e667ff2b) — teenlin3 (https://sketchfab.com/teenlin3) · CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- [2009_Chevrolet_Aveo](https://sketchfab.com/3d-models/2009-chevrolet-aveo-0b2cf39c664043ccbdb5fa0261ae5644) — creativelion (https://sketchfab.com/creativelion) · CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- [2005 Chevrolet Cobalt SS Supercharged Coupe](https://sketchfab.com/3d-models/2005-chevrolet-cobalt-ss-supercharged-coupe-02a7e3bcfc294b0fb7168f90bf3aa474) — Ddiaz Design (https://sketchfab.com/ddiaz-design) · CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- [Chevrolet S10](https://sketchfab.com/3d-models/chevrolet-s10-2c2fcccdd96948aaa655f936aa325f0d) — Luquita (https://sketchfab.com/speedmodel) · CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- [Volkswagen Fox](https://sketchfab.com/3d-models/volkswagen-fox-d14e7efcd07546739c7671f1657f8191) — iori308408 (https://sketchfab.com/iori308408) · CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- [Honda HR-V 5door 2001](https://sketchfab.com/3d-models/honda-hr-v-5door-2001-b3c0f77626644e99b54304aebbafc60b) — Nieve5677 (https://sketchfab.com/iori308408) · CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- [Chevrolet Aveo Sonic 2012](https://sketchfab.com/3d-models/chevrolet-aveo-sonic-2012-ea9b76d859204ed0a954a2afe55319a7) — monsefzz (https://sketchfab.com/monsefzz) · CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- [2002 Ford Explorer XLT](https://sketchfab.com/3d-models/2002-ford-explorer-xlt-afd92d3a4ea746f6963b87269e0e40a0) — johnwiggleofficial (https://sketchfab.com/johnwiggleofficial) · CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- [2021 Kia Rio](https://sketchfab.com/3d-models/2021-kia-rio-82803d9c4afb4cf2867ef364d31e6528) — tonielpro520 (https://sketchfab.com/tonielpro520) · CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- [2022 Toyota Hilux](https://sketchfab.com/3d-models/2022-toyota-hilux-82bd37c5065040098fb0b86e07fcb959) — BHP3D (https://sketchfab.com/BHP3D) · CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- [Toyota Avanza G](https://sketchfab.com/3d-models/toyota-avanza-g-75f9e6c625814999823f7742c6551eff) — SLEEPWELLZZ (https://sketchfab.com/PURPLSZ) · CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- [Suzuki Grand Vitara MK2 2005-2014](https://sketchfab.com/3d-models/suzuki-grand-vitara-mk2-2005-2014-4cc735d517124205be5721e42b315443) — DEMON_SCARY1235 (https://sketchfab.com/szymonpasterczyk734) · CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- [Hyundai I10 2014](https://sketchfab.com/3d-models/hyundai-i10-2014-27aa2ceb732648fabaaa1ee089ab0131) — teenlin3 (https://sketchfab.com/teenlin3) · CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- [Kia K3 China](https://sketchfab.com/3d-models/kia-k3-china-5831cb6ba4f34c848d59e9d221590291) — teenlin3 (https://sketchfab.com/teenlin3) · CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+- [SUBARU CROSSTREK 2018](https://sketchfab.com/3d-models/subaru-crosstrek-2018-a5263a4756cd4e4f9bad818502c76d91) — teenlin3 (https://sketchfab.com/teenlin3) · CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

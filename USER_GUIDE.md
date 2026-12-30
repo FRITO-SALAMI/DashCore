@@ -164,11 +164,19 @@ Se hace una sola vez. Con ese mismo enlace también encuentras tu carro y contro
 
 ## Abrir Waze o Google Maps
 
-En **Ajustes → Mapas y navegación → Mapa** eliges qué se abre al tocar el mapa. Si tu radio admite ventanas, se abre sobre el tablero, que sigue funcionando alrededor. El mapa pequeño del tablero sigue siendo el de Dashcore Car.
+En **Ajustes → Mapas y navegación** elige el motor. El widget conserva su tamaño y muestra la vista web del proveedor elegido si hay conexión y un WebView compatible. Dos toques abren el mapa elegido. Para navegar sin conexión usa el mapa de DashCore y descarga tu región.
+
+## Radios MP5
+
+Con el vehículo estacionado, abre **Android Auto y CarPlay** en el teléfono Android. Activa la duplicación en tu MP5 y elige **Duplicar pantalla**. Selecciona el receptor en Android y vuelve a DashCore. Para un receptor USB que requiera su propia aplicación, sigue las instrucciones del fabricante. Si Android detecta otra pantalla independiente, puedes enviarle solo el tablero y detener la salida desde la misma sección. La duplicación puede mostrar notificaciones. Un receptor exclusivo de CarPlay o Android Auto no admite esta función por sí solo.
+
+## Tienda y navegación
+
+La tienda empieza por **Donar**. Puedes cambiar de pestaña sin donar. Toca dos veces el título de la pantalla o el menú para volver a tu estilo. Los mapas conservan su gesto propio.
 
 ## DashLeague
 
-Está en el menú. Con tu cuenta iniciada, suma tus kilómetros y te muestra tu puesto. Sin Internet los guarda y los envía después.
+Está en el menú. Con tu cuenta iniciada, suma tus kilómetros y te muestra tu puesto. Las nuevas máximas requieren varias lecturas coherentes. Los registros históricos se conservan. Sin Internet los guarda y los envía después.
 
 ## Suspensión de aire
 

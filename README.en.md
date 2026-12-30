@@ -1,22 +1,24 @@
 <div align="center">
-  <a href="https://dashapk.vercel.app/"><img src="assets/portada-1211.webp" alt="Dashcore Car on an Android car radio" width="100%"></a>
+  <a href="https://dashapk.vercel.app/"><img src="docs/assets/compartir-1212.png" alt="Dashcore Car on an Android car radio" width="100%"></a>
   <br><br>
-  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.11/DashCore-1.12.11-arm32.apk"><img src="https://img.shields.io/badge/DOWNLOAD_FOR_MY_RADIO-32--BIT-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download Dashcore Car, 32-bit" height="42"></a>
+  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.12/DashCore-1.12.12-arm32.apk"><img src="https://img.shields.io/badge/DOWNLOAD_FOR_MY_RADIO-32--BIT-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download Dashcore Car, 32-bit" height="42"></a>
   <br><br>
   <a href="README.md">Español</a> · <b>English</b>
 </div>
 
-**Dashcore Car** turns your car's Android screen into a real dashboard: speed, music, offline maps, engine data and your own car in 3D. **The whole installer is 1.94 MB**, smaller than a photo from your phone, and every style is free. It is built for head units with 1 GB of RAM or less. If you don't like it, remove it and your radio stays as it was.
+**Dashcore Car** turns your car's Android screen into a real dashboard: speed, music, offline maps, engine data and your own car in 3D. **The whole installer is 1.98 MB**, smaller than a photo from your phone, and every style is free. It is built for head units with 1 GB of RAM or less. If you don't like it, remove it and your radio stays as it was.
 
-## New in 1.12.11
+## New in 1.12.12
 
-- **The library grows from 84 to 177 vehicles from 31 brands, and counting.**
-- Your own playlists, eight icon sets with their own drawings and seven one-touch packs.
-- A backup file that restores everything, OBD2 over USB and Wi-Fi as well as Bluetooth, and live engine graphs.
-- Waze, Google Maps and other apps in a window over the dashboard, on units that support it (Android 10 or newer).
-- Double tap on the map to switch between 2D and 3D.
-- Five bicycle dashboards.
-- DashCore Link: an arrow that takes you to your parked car, remote control, profiles and 7 languages.
+- **Over 200 vehicles in 3D** in the online library. [Try the 360° viewer](https://dashapk.vercel.app/#parqueo).
+- Show your vehicle on the map, try the Neon theme or double-tap the Google Maps or Waze widget to open the selected app.
+- Internet stations and a shortcut to the built-in radio on supported units.
+- Display quality, frame limits, color filters, Spanish for Spain and a redesigned OBD2 dashboard.
+- Home and Android 10 stability fixes, MP5 screen sharing on compatible Android receivers and additional checks on speed records.
+
+| Your car on the map | Neon map |
+|:---|:---|
+| ![Hilux](docs/assets/hilux-1212.png) | ![Neon](docs/assets/neon-1212.png) |
 
 ## What it does
 
@@ -33,11 +35,11 @@
 | 🌗 **Day and night** | Light, dark or automatic by the time, and a screen brightness schedule. |
 | 📻 **Made for head units** | Opens as the home screen, talks to the most common radio families and works with the Android Auto or CarPlay receiver of your unit. |
 | 🎨 **Edit everything** | 30 free styles, landscape or portrait. Move, resize and recolor widgets, player, map, backgrounds and fonts. |
-| 🚗 **Your car** | 177 vehicles with a full 360° turn. Change paint, finish, windows and wheels. The library loads online and you download only yours. |
+| 🚗 **Your car** | over 200 vehicles with a full 360° turn. Change paint, finish, windows and wheels. The library loads online and you download only yours. |
 | 🏍️ **Motorcycles** | Editable dashboards: trips, chain and oil care, compass and shift lights. |
 | 🔔 **Speed alert** | Sounds over 120 km/h, or when the engine reaches 94 °C. You set the limits. |
 | 🧰 **Vehicle care** | Reminders for oil, filters, plugs, brakes, tires and more, by distance or time. |
-| 📱 **[DashCore Link](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.11/DashCore-Link-1.3.0.apk)** | The free phone app: finds your parked car, controls the radio, keeps the maintenance and shows your phone on the radio. Encrypted, with no account. |
+| 📱 **[DashCore Link](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.12/DashCore-Link-1.3.0.apk)** | The free phone app: finds your parked car, controls the radio, keeps the maintenance and shows your phone on the radio. Encrypted, with no account. |
 | 🏆 **DashLeague** | An optional driver ranking based on the distance you cover. |
 | 🌍 **7 languages** | Spanish, English, Portuguese, French, Italian, German and Russian. |
 
@@ -47,14 +49,14 @@
 
 ## Install
 
-1. Download the **[32-bit APK](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.11/DashCore-1.12.11-arm32.apk)**, the one most Chinese head units use. If Android says it is not compatible, try the [64-bit APK](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.11/DashCore-1.12.11-arm64.apk).
+1. Download the **[32-bit APK](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.12/DashCore-1.12.12-arm32.apk)**, the one most Chinese head units use. If Android says it is not compatible, try the [64-bit APK](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.12/DashCore-1.12.12-arm64.apk).
 2. Open it on the head unit and allow installing from that source.
 3. Follow the setup: language, car, and GPS or OBD2.
 4. Set Dashcore Car as the home screen.
 
 ### Add your phone
 
-1. Install **[DashCore Link](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.11/DashCore-Link-1.3.0.apk)** on your Android 7+ phone.
+1. Install **[DashCore Link](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.12/DashCore-Link-1.3.0.apk)** on your Android 7+ phone.
 2. Put both on the same Wi-Fi; your phone's hotspot works. Open **My car** on the phone.
 3. On the radio, open **Vehicle care → Edit from the phone → Connect** and accept the matching code. It is only done once.
 4. In **Parked**, turn on **Save with the app closed**. When you come back, tap **Take me to my car** and follow the arrow.

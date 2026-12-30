@@ -1,5 +1,16 @@
 # Novedades de Dashcore Car
 
+## 1.12.12
+
+- **Más de 200 vehículos en 3D** en el catálogo en línea. Descarga solo el tuyo, cambia la pintura y úsalo en el mapa.
+- **Mapas.** Elige DashCore, Google Maps o Waze. Las vistas web externas respetan el espacio del estilo y necesitan conexión. Dos toques abren el mapa elegido.
+- **Radio.** Las emisoras por Internet siguen disponibles. El botón Radio del dispositivo abre la aplicación FM en equipos compatibles. Los controles varían según el fabricante.
+- **Personalización.** Español de España, controles más grandes en Horizonte y ajustes de calidad, filtros y límite de 20 a 75 FPS según el equipo.
+- **Diagnóstico.** Nuevos indicadores de temperatura y opciones de lectura TPMS con receptores compatibles.
+- **Inicio y proyección.** Correcciones en Android 10 y al pulsar Inicio varias veces. Menos trabajo en segundo plano durante CarPlay. Salida para radios MP5 con duplicación o pantalla externa Android.
+- **Navegación.** La tienda abre en Donar. Dos toques en el título o el menú devuelven al estilo activo.
+- **DashLeague.** Verificación de las nuevas máximas con varias lecturas para evitar picos aislados. Se conserva el historial.
+
 ## 1.12.11
 
 - **177 vehículos, y sumando.** Se suman 90 nuevos o renovados, todos con imagen y giro 3D.

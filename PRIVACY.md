@@ -59,3 +59,7 @@ Para reportes públicos, no incluyas contraseñas, tokens, matrículas, fotos pe
 ## Límites de velocidad
 
 La consulta opcional envía una zona aproximada a Overpass. No incluye tu cuenta ni el recorrido. Las zonas quedan en caché local hasta 30 días. Solo offline impide esas consultas.
+
+## Mapas externos
+
+Si eliges Google Maps o Waze, la vista web puede enviar al proveedor la zona del mapa y las coordenadas que se muestran. Se aplica la política de privacidad del proveedor. Para evitar estas consultas selecciona el mapa de DashCore.
