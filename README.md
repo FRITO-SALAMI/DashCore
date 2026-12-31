@@ -255,7 +255,7 @@ Deja una ⭐, [propón una idea o avisa de un fallo](https://github.com/FRITO-SA
 
 ## 📄 Licencia y créditos
 
-Dashcore Car mantiene las condiciones de su [licencia](LICENSE): **todos los derechos reservados**. Este repositorio publica los instaladores y las guías, no el código. Las bibliotecas y los datos de terceros conservan [sus propias licencias](THIRD_PARTY_NOTICES.md).
+Dashcore Car mantiene las condiciones de su [licencia](LICENSE): **todos los derechos reservados**. Este repositorio publica los instaladores y las guías, no el código. Puedes ver [una muestra](muestra/README.md) de con qué está hecha. Las bibliotecas y los datos de terceros conservan [sus propias licencias](THIRD_PARTY_NOTICES.md).
 
 Mapas © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright). Clima de [Open-Meteo](https://open-meteo.com/). Las marcas de vehículos, Android, Android Auto, CarPlay, Waze, Google Maps y Spotify pertenecen a sus titulares. Dashcore Car es un proyecto independiente, sin relación con ellos ni con ningún fabricante.
 

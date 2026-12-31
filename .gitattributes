@@ -1,0 +1,5 @@
+# La carpeta docs es la página web y no cuenta como código de la app.
+docs/** linguist-documentation
+muestra/** linguist-detectable
+muestra/*.sql linguist-language=PLpgSQL
+muestra/*.cmd text eol=crlf
