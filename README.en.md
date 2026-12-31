@@ -10,6 +10,7 @@
 
 ## New in 1.12.13
 
+- **224 vehicles in 3D.** Twenty-three join the library: Seat Altea, Volkswagen Golf GTI (Design Vision and Pandem), Beetle 1957 and GRC, Polo 2021, Opel Astra 1998, Astra L and Zafira 2012, Kia Seltos 2021 and 2024, Forte 2022, Sonet and K3 Hatchback, Chevrolet HHR, Cavalier and Aveo 5, Ford Focus RS 2009, Hyundai Grand i10 sedan, Nissan Almera, Peugeot 5008, Renault Kardian and Daewoo Matiz. Eight existing ones were also repaired. They show up without updating the app.
 - **Four new styles** in Collections: Avenida, Nocturna, Travesía and Onda. Move, swap, resize or remove every piece.
 - **Fuel use** per trip, week and month, from OBD2 or GPS. Turn it on in My garage.
 - **360° cameras:** an icon in every style opens your head unit's camera app. It needs a camera kit already installed.
@@ -39,7 +40,7 @@
 | 🌗 **Day and night** | Light, dark or automatic by the time, and a screen brightness schedule. |
 | 📻 **Made for head units** | Opens as the home screen, talks to the most common radio families and works with the Android Auto or CarPlay receiver of your unit. |
 | 🎨 **Edit everything** | 30 free styles, landscape or portrait. Move, resize and recolor widgets, player, map, backgrounds and fonts. |
-| 🚗 **Your car** | over 200 vehicles with a full 360° turn. Change paint, finish, windows and wheels. The library loads online and you download only yours. |
+| 🚗 **Your car** | 224 vehicles with a full 360° turn. Change paint, finish, windows and wheels. The library loads online and you download only yours. |
 | 🏍️ **Motorcycles** | Editable dashboards: trips, chain and oil care, compass and shift lights. |
 | 🔔 **Speed alert** | Sounds over 120 km/h, or when the engine reaches 94 °C. You set the limits. |
 | 🧰 **Vehicle care** | Reminders for oil, filters, plugs, brakes, tires and more, by distance or time. |

@@ -2,6 +2,7 @@
 
 ## 1.12.13
 
+- **224 vehículos en 3D.** Se suman veintitrés a la biblioteca: Seat Altea, Volkswagen Golf GTI (Design Vision y Pandem), Beetle 1957 y GRC, Polo 2021, Opel Astra 1998, Astra L y Zafira 2012, Kia Seltos 2021 y 2024, Forte 2022, Sonet y K3 Hatchback, Chevrolet HHR, Cavalier y Aveo 5, Ford Focus RS 2009, Hyundai Grand i10 sedán, Nissan Almera, Peugeot 5008, Renault Kardian y Daewoo Matiz. Además se corrigieron ocho que ya estaban: Volkswagen Fox, Hyundai i10, Suzuki Grand Vitara, Subaru Crosstrek, Kia Rio, Kia K3, Toyota Hilux 2022 y Chevrolet Cobalt SS. Aparecen en la app sin actualizarla.
 - **Cuatro estilos nuevos en Colecciones:** Avenida, Nocturna, Travesía y Onda. Mueve, cambia, agranda o quita cada pieza.
 - **Consumo de combustible.** Mide km por galón, litros y gasto por viaje, semana y mes, con OBD2 o con GPS. Se activa en Mi taller, con datos aproximados de más de 200 vehículos que se ajustan al registrar tanques llenos.
 - **Cámaras 360°.** Abre el programa de cámaras de tu radio con un icono en todos los estilos. Necesita un kit de cámaras ya instalado.

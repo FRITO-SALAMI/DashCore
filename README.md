@@ -17,7 +17,7 @@
   <b>Español</b> · <a href="README.en.md">English</a> · <a href="#português">Português</a> &nbsp;|&nbsp; <a href="INSTALLATION.md">Instalar</a> · <a href="USER_GUIDE.md">Guía</a> · <a href="DASHCORE_LINK.md">DashCore Link</a> · <a href="SOLUCIONES.md">Soluciones</a> · <a href="FAQ.md">Preguntas</a> · <a href="CHANGELOG.md">Novedades</a>
 </div>
 
-**DashCore Car** convierte tu radio Android en un tablero personalizable. Elige entre **más de 200 vehículos en 3D**, prueba el mapa Neón inspirado en GTA 6 y escucha música sin salir de tu estilo. El instalador pesa 1,93 MB.
+**DashCore Car** convierte tu radio Android en un tablero personalizable. Elige entre **224 vehículos en 3D**, prueba el mapa Neón inspirado en GTA 6 y escucha música sin salir de tu estilo. El instalador pesa 1,93 MB.
 
 <div align="center">
 
@@ -51,7 +51,7 @@
 | [![Radio por Internet y FM](docs/assets/radio-1212.png)](docs/assets/radio-1212.png) | [![Calidad y fluidez](docs/assets/calidad-1212.png)](docs/assets/calidad-1212.png) |
 | Conserva tus favoritas y abre la radio del dispositivo con un toque. Los controles dependen del equipo. | Ajusta el límite del tablero entre 20 y 75 FPS. Elige el detalle del vehículo y uno de cinco filtros de color. |
 
-**Contenido:** [Qué trae](#-qué-trae) · [más de 200 vehículos](#-más-de-200-vehículos-en-3d) · [Día y noche](#-día-y-noche) · [Tu radio](#-hecha-para-tu-radio) · [DashCore Link](#-dashcore-link-tu-celular) · [Novedades](#-lo-nuevo) · [Instalación](#-instalación) · [Compatibilidad](#-compatibilidad) · [Preguntas](#-preguntas-frecuentes) · [Permisos](#permisos-y-avisos-al-instalar) · [Privacidad](#-privacidad)
+**Contenido:** [Qué trae](#-qué-trae) · [224 vehículos](#-224-vehículos-en-3d) · [Día y noche](#-día-y-noche) · [Tu radio](#-hecha-para-tu-radio) · [DashCore Link](#-dashcore-link-tu-celular) · [Novedades](#-lo-nuevo) · [Instalación](#-instalación) · [Compatibilidad](#-compatibilidad) · [Preguntas](#-preguntas-frecuentes) · [Permisos](#permisos-y-avisos-al-instalar) · [Privacidad](#-privacidad)
 
 ## ✨ Qué trae
 
@@ -77,7 +77,7 @@
 
 **Tu vehículo**
 
-- 🚗 **más de 200 vehículos en 3D** que giran con el dedo. Cambia pintura, acabado, cristales y aros. Si el tuyo no está, añádelo con tus fotos o un archivo 3D.
+- 🚗 **224 vehículos en 3D** que giran con el dedo. Cambia pintura, acabado, cristales y aros. Si el tuyo no está, añádelo con tus fotos o un archivo 3D.
 - 📈 **Lectura completa y gráficas en vivo** del motor por OBD2, con códigos de falla explicados en español.
 - ⛽ **Consumo de combustible:** km por galón, litros y gasto de cada viaje, de la semana y del mes, con OBD2 o con GPS.
 - 🎥 **Cámaras 360°:** un icono en el tablero abre el programa de cámaras de tu radio. *Necesita un kit instalado.*
@@ -102,7 +102,7 @@
 </tr>
 </table>
 
-## 🚗 Más de 200 vehículos en 3D
+## 🚗 224 vehículos en 3D
 
 [Prueba una selección de 84 modelos en el visor web](https://dashapk.vercel.app/#parqueo). En la biblioteca de la app puedes buscar por marca y descargar tu modelo cuando lo necesites.
 
@@ -147,6 +147,7 @@ La app gratuita para tu teléfono Android. **[Descárgala](https://github.com/FR
 
 ## 🆕 Lo nuevo
 
+- **224 vehículos en 3D.** Se suman veintitrés a la biblioteca: Seat Altea, Volkswagen Golf GTI (Design Vision y Pandem), Beetle 1957 y GRC, Polo 2021, Opel Astra 1998, Astra L y Zafira 2012, Kia Seltos 2021 y 2024, Forte 2022, Sonet y K3 Hatchback, Chevrolet HHR, Cavalier y Aveo 5, Ford Focus RS 2009, Hyundai Grand i10 sedán, Nissan Almera, Peugeot 5008, Renault Kardian y Daewoo Matiz. Además se corrigieron ocho que ya estaban: Volkswagen Fox, Hyundai i10, Suzuki Grand Vitara, Subaru Crosstrek, Kia Rio, Kia K3, Toyota Hilux 2022 y Chevrolet Cobalt SS. Aparecen en la app sin actualizarla.
 - **Cuatro estilos nuevos en Colecciones:** Avenida, Nocturna, Travesía y Onda. Mueve, cambia, agranda o quita cada pieza.
 - **Consumo de combustible.** Mide km por galón, litros y gasto por viaje, semana y mes, con OBD2 o con GPS. Se activa en Mi taller, con datos aproximados de más de 200 vehículos que se ajustan al registrar tanques llenos.
 - **Cámaras 360°.** Abre el programa de cámaras de tu radio con un icono en todos los estilos. Necesita un kit de cámaras ya instalado.
