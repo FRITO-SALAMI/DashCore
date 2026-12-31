@@ -6,8 +6,8 @@
 
 | Instalador | Para qué equipo |
 |---|---|
-| ⭐ [**Dashcore Car 1.12.12 · 32 bits (ARM32)**](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.12/DashCore-1.12.12-arm32.apk) | **Recomendada.** Casi todos los radios Android. 1,98 MB. |
-| [Dashcore Car 1.12.12 · 64 bits (ARM64)](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.12/DashCore-1.12.12-arm64.apk) | Solo si la de 32 bits no se instala. 1,98 MB. |
+| ⭐ [**Dashcore Car 1.12.13 · 32 bits (ARM32)**](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.13/DashCore-1.12.13-arm32.apk) | **Recomendada.** Casi todos los radios Android. 1,93 MB. |
+| [Dashcore Car 1.12.13 · 64 bits (ARM64)](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.13/DashCore-1.12.13-arm64.apk) | Solo si la de 32 bits no se instala. 1,93 MB. |
 
 Requiere **Android 6.0 o posterior**. Si Android muestra «aplicación no compatible» con una, prueba con la otra. Las notas y archivos oficiales están en [Releases](https://github.com/FRITO-SALAMI/DashCore/releases/latest).
 
@@ -34,7 +34,7 @@ Realiza estos pasos con el vehículo estacionado. [Continúa con la guía de uso
 
 ## Usarlo como pantalla de inicio
 
-Selecciona Dashcore Car como aplicación de inicio en los ajustes de Android. El nombre y la ubicación de esa opción dependen del fabricante de la radio. Si el menú de fábrica vuelve al encender, mira [estas soluciones](SOLUCIONES.md#al-encender-el-radio). Puedes volver a elegir el inicio anterior desde el mismo ajuste.
+Toca **Ajustes → Inicio y bienvenida → Pantalla de inicio del radio**, elige Dashcore Car y, si Android lo pregunta, «Siempre». Después concede los dos permisos que pide una sola vez: así se abre al encender. Si tu radio no muestra esa pantalla, busca «Launcher» o «Inicio» en sus ajustes de fábrica. Si el menú de fábrica vuelve al encender, mira [estas soluciones](SOLUCIONES.md#al-encender-el-radio). Puedes volver a elegir el inicio anterior desde el mismo ajuste.
 
 ## Actualizar sin empezar de cero
 
@@ -48,7 +48,7 @@ Los mapas, GIFs y complementos se administran dentro de la app y se descargan po
 
 ## DashCore Link, en tu teléfono
 
-**[Descargar DashCore Link 1.3.0](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.12/DashCore-Link-1.3.0.apk)** · Android 7 o posterior · 8,06 MB
+**[Descargar DashCore Link 1.3.0](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.13/DashCore-Link-1.3.0.apk)** · Android 7 o posterior · 8,06 MB
 
 1. Descárgala en el teléfono, ábrela y permite instalar desde ese origen. Si tienes la 1.2.0, instálala encima.
 2. Usa Dashcore Car 1.12.11 o posterior en el radio.

@@ -4,7 +4,7 @@
 
 DashCore Link es la app gratuita que acompaña a Dashcore Car. Se instala en tu **teléfono Android 7 o posterior**. Encuentra tu carro estacionado, controla el radio, lleva el mantenimiento y muestra la pantalla del teléfono en el radio.
 
-**[⬇️ Descargar DashCore Link 1.3.0](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.12/DashCore-Link-1.3.0.apk)** · 8,06 MB · Funciona junto a **Dashcore Car 1.12.11 o posterior** en el radio.
+**[⬇️ Descargar DashCore Link 1.3.0](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.13/DashCore-Link-1.3.0.apk)** · 8,06 MB · Funciona junto a **Dashcore Car 1.12.11 o posterior** en el radio.
 
 **Contenido:** [Instalar](#1-instala-las-dos-apps) · [Enlazar](#2-enlaza-el-radio-una-sola-vez) · [Encontrar tu carro](#encontrar-tu-carro) · [Controlar el radio](#controlar-el-radio) · [Mi vehículo](#mi-vehículo) · [Pantalla](#ver-tu-celular-en-el-radio) · [Si algo no sale](#si-algo-no-sale)
 

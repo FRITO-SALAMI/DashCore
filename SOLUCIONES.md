@@ -8,7 +8,7 @@ Lo que más les pasa a los radios Android y cómo salir de ello. Dentro de la ap
 
 <details><summary><b>Sale el menú de fábrica y no Dashcore Car</b></summary>
 
-- Pulsa el botón Inicio del radio, elige Dashcore Car y después «Siempre».
+- Toca **Ajustes → Inicio y bienvenida → Pantalla de inicio del radio**, elige Dashcore Car y después «Siempre».
 - Si el radio vuelve a su menú cada vez, activa también «Inicio y persistencia» en Ajustes → Inicio y bienvenida.
 - Algunos radios solo obedecen la app de inicio marcada en sus ajustes de fábrica: búscala allí como «Launcher» o «Inicio».
 

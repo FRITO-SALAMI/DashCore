@@ -162,6 +162,28 @@ El tablero avisa cuando uno se acerca y cuando ya toca. **Más tarde** lo pospon
 
 Se hace una sola vez. Con ese mismo enlace también encuentras tu carro y controlas el radio: [así se usa DashCore Link](DASHCORE_LINK.md).
 
+## Consumo de combustible
+
+En **Mi taller → Consumo de combustible**, activa **Calcular el consumo**.
+
+1. Toca **Descargar los datos** y elige tu motor. Si tu vehículo no aparece, escríbelos a mano: tipo de vehículo, motor y combustible.
+2. Pon el precio por galón o por litro.
+3. Cada vez que llenes el tanque, toca **Cargué combustible**. Con dos tanques llenos el cálculo se ajusta a tu forma de conducir.
+
+Con OBD2 usa lo que mide el motor. Sin OBD2 calcula con la velocidad del GPS y los datos de tu vehículo, así que la cifra es aproximada. En todos los estilos aparece un icono de combustible: dos toques abren tus promedios.
+
+## Cámaras 360°
+
+En **Mi taller → Cámaras 360°**, actívalas y elige el programa de cámaras de tu radio. Un toque en el icono del tablero lo abre; mantenlo pulsado para moverlo. La vista 360° la arma tu kit de cámaras, no DashCore.
+
+## Colecciones y medidores
+
+En **Tienda → Colecciones** están Avenida, Nocturna, Travesía y Onda. En **Editar**, toca una pieza para cambiar su diseño o poner otra, y arrástrala para moverla: las demás se apartan.
+
+## PIDs propios y listas de Torque
+
+En **Diagnóstico** puedes escribir un PID con su fórmula o importar una lista .csv de Torque Pro. Usa solo los que correspondan a tu vehículo.
+
 ## Abrir Waze o Google Maps
 
 En **Ajustes → Mapas y navegación** elige el motor. El widget conserva su tamaño y muestra la vista web del proveedor elegido si hay conexión y un WebView compatible. Dos toques abren el mapa elegido. Para navegar sin conexión usa el mapa de DashCore y descarga tu región.

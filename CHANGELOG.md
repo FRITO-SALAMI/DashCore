@@ -1,5 +1,18 @@
 # Novedades de Dashcore Car
 
+## 1.12.13
+
+- **Cuatro estilos nuevos en Colecciones:** Avenida, Nocturna, Travesía y Onda. Mueve, cambia, agranda o quita cada pieza.
+- **Consumo de combustible.** Mide km por galón, litros y gasto por viaje, semana y mes, con OBD2 o con GPS. Se activa en Mi taller, con datos aproximados de más de 200 vehículos que se ajustan al registrar tanques llenos.
+- **Cámaras 360°.** Abre el programa de cámaras de tu radio con un icono en todos los estilos. Necesita un kit de cámaras ya instalado.
+- **Pantalla de inicio del radio.** Una sola opción en Ajustes. Pide cada permiso una vez y DashCore se abre al encender. Algunos radios solo obedecen el ajuste de fábrica.
+- **Botón Inicio.** Vuelve al tablero como estaba, sin recargar la app. Cuatro toques seguidos la reinician.
+- **Editar.** También en Dash Smash y los demás estilos clásicos puedes añadir, mover, cambiar y quitar widgets. Hay nueve medidores de velocidad y seis diseños de música.
+- **OBD2.** Reconexión más firme, detección de lecturas congeladas, PIDs propios y listas .csv de Torque Pro.
+- **Clima.** El tablero y el pronóstico muestran la misma temperatura. Con OBD2 usa el sensor del vehículo si lo tiene.
+- **Conexión y música.** Pantalla completa para OBD2, GPS, USB y CAN, y búsqueda por canción, artista, álbum o carpeta en el radio y la memoria USB.
+- **Instalador más pequeño y correcciones** de sesión, copias de seguridad, descargas y avisos de temperatura.
+
 ## 1.12.12
 
 - **Más de 200 vehículos en 3D** en el catálogo en línea. Descarga solo el tuyo, cambia la pintura y úsalo en el mapa.
