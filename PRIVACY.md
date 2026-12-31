@@ -9,9 +9,11 @@ Los permisos se utilizan según las funciones que configures en Dashcore Car.
 | **Música** | Información y controles de los reproductores a los que autorices acceso. El acceso a notificaciones es opcional: la app se fija en los avisos de reproductores y no guarda ni envía los demás. |
 | **Archivos elegidos por ti** | Fotos del vehículo, logos, fondos, GIFs y recursos que importes. |
 | **Aplicaciones instaladas** | Elegir qué app abre cada acceso: música, archivos o Bluetooth. |
+| **Cámara** | Solo si añades una cámara conectada al radio. La imagen se muestra y no se guarda ni se envía. |
+| **Mostrar sobre otras apps** | Volver al tablero, ventanas y bloqueo del modo robo. |
 | **Cuenta** | Inicio de sesión y guardado o recuperación de preferencias compatibles y recursos asociados. |
 
-**No pide** SMS, llamadas, contactos, cámara, micrófono, accesibilidad ni root. [Cuándo pide cada permiso](README.md#permisos-y-avisos-al-instalar).
+**No pide** SMS, llamadas, contactos, micrófono, accesibilidad ni root. [Cuándo pide cada permiso](README.md#permisos-y-avisos-al-instalar).
 
 ## Conexiones a Internet
 
@@ -36,6 +38,22 @@ Al abrir ese mapa, el teléfono pide las imágenes de la zona a **OpenFreeMap**.
 El control del radio desde el teléfono viaja por tu Wi-Fi o por Bluetooth, cifrado con una clave que se crea al aceptar el código. **Desvincular** la borra en los dos aparatos.
 
 El archivo de **copia de seguridad** del radio no lleva tu contraseña ni tu sesión, pero sí tus lugares guardados, sin cifrar. No lo compartas.
+
+## CONTROL CAR
+
+Viene apagado. Si lo activas, tu radio y tu teléfono se dejan mensajes en nuestro servidor (Supabase): encendidos, apagados, ubicación del vehículo, intentos de contraseña y órdenes como el modo robo. Van cifrados con una clave que se crea en tu radio y pasa al teléfono por su enlace directo. Nosotros no la tenemos y no podemos leerlos.
+
+El servidor sí guarda un número al azar que identifica la pareja, la última conexión de cada aparato y una huella de la dirección de red que cambia cada día, para evitar abusos. No guarda tu nombre, tu cuenta ni tu vehículo.
+
+Cada mensaje se borra cuando el otro aparato confirma que lo recibió. Los que nadie recoge se borran a partir de los 30 días, y las parejas sin uso, a partir de los 180. **Desactivar CONTROL CAR** borra la tuya del servidor. El historial queda en tu teléfono.
+
+## WhatsApp, Spotify y iPhone
+
+Los tres vienen apagados.
+
+- **WhatsApp:** DashCore Link lee los avisos de WhatsApp de las personas que elijas y los pasa al radio, cifrados, por tu red o por Bluetooth. El radio no los guarda y no pasan por nuestros servidores. Para contestar por voz se usa el reconocimiento de voz instalado en el radio.
+- **Spotify:** se usa la sesión de música que Spotify comparte con Android. No pedimos tu usuario ni tu contraseña. Para mostrar el nombre y la portada de una lista que añades, se consulta open.spotify.com.
+- **iPhone:** el radio abre una página en tu red local, protegida con la clave del código QR. Esa conexión no va cifrada: úsala en una red de confianza. Por ella no pasan mensajes ni contraseñas.
 
 ## DashLeague
 

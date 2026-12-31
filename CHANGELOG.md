@@ -1,5 +1,21 @@
 # Novedades de Dashcore Car
 
+## 1.12.14
+
+- **CONTROL CAR.** En Mi taller, apagado hasta que lo actives. Desde DashCore Link pones el modo robo, que bloquea el radio con tu contraseña, y tu teléfono avisa cuando el radio se enciende o el vehículo se mueve. Necesita Internet en el radio; sin él, guarda el historial y lo envía al volver. No apaga el motor.
+- **DashCore Link 1.5.0, por secciones.** En vivo, Historial, Control remoto, Estacionado, Mi vehículo y Ajustes. Más opciones de avisos, hora e idioma. Al girar el teléfono mientras compartes la pantalla, el radio pasa a pantalla completa.
+- **Mensajes de WhatsApp.** Con DashCore Link en tu Android, escúchalos en el tablero y contesta con una frase lista, por voz o escribiendo. En marcha no se muestra el texto.
+- **Spotify en el reproductor.** Portada, color, controles, cola, búsqueda y tus listas, con Spotify en el radio o en el celular enlazado. Sin escribir tu usuario ni tu contraseña.
+- **iPhone sin instalar nada.** Escanea un código QR y controla el radio desde Safari en la misma red. Viene apagado.
+- **Cuatro estilos nuevos.** Consola, para radios, y Clásica, Dúo y Alas, para motos.
+- **Dial de radio antiguo y más FM.** Cuando suena la radio, la línea de la canción es un dial iluminado con tu emisora. Se reconocen más sintonizadores: FYT, Microntek, QF, TopWay y otros.
+- **Hora, clima y combustible en su sitio.** Mantén pulsada cada pieza para moverla, cambiar su tamaño u ocultarla. Formato de 12 o 24 horas en Ajustes, igual en todos los estilos.
+- **Mapa.** Gasolineras con su marca en 22 ciudades de Latinoamérica, también sin Internet. Mantén presionado un lugar para ir hasta él.
+- **Más fluida en radios con poca memoria.** La velocidad se ajusta sola a lo que tu radio sostiene y las animaciones son más ligeras.
+- **Mantenimiento, gomas y consumo.** Próxima parada con fecha calculada según lo que recorres, gomas sobre un carro visto desde arriba y tu moneda.
+- **Foto y piso del estacionamiento.** Al apagar el carro, el teléfono te ofrece guardar una foto y el piso. Se quedan en el teléfono.
+- **Tienda de mapas** más ágil durante las descargas.
+
 ## 1.12.13
 
 - **224 vehículos en 3D.** Se suman veintitrés a la biblioteca: Seat Altea, Volkswagen Golf GTI (Design Vision y Pandem), Beetle 1957 y GRC, Polo 2021, Opel Astra 1998, Astra L y Zafira 2012, Kia Seltos 2021 y 2024, Forte 2022, Sonet y K3 Hatchback, Chevrolet HHR, Cavalier y Aveo 5, Ford Focus RS 2009, Hyundai Grand i10 sedán, Nissan Almera, Peugeot 5008, Renault Kardian y Daewoo Matiz. Además se corrigieron ocho que ya estaban: Volkswagen Fox, Hyundai i10, Suzuki Grand Vitara, Subaru Crosstrek, Kia Rio, Kia K3, Toyota Hilux 2022 y Chevrolet Cobalt SS. Aparecen en la app sin actualizarla.

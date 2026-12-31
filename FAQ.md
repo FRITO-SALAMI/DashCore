@@ -2,7 +2,13 @@
 
 <details><summary><b>¿Por qué Android dice que puede ser peligrosa?</b></summary>
 
-Porque se descarga fuera de Play Store y puede pedir acceso a notificaciones, que usa para controlar la música de otras apps. Google trata esa combinación como riesgo en algunos países. **No pide** SMS, llamadas, contactos, cámara, micrófono, accesibilidad ni root. [Todos los permisos y qué hacer](README.md#permisos-y-avisos-al-instalar).
+Porque se descarga fuera de Play Store y puede pedir acceso a notificaciones, que usa para controlar la música de otras apps. Google trata esa combinación como riesgo en algunos países. **No pide** SMS, llamadas, contactos, micrófono, accesibilidad ni root. [Todos los permisos y qué hacer](README.md#permisos-y-avisos-al-instalar).
+
+</details>
+
+<details><summary><b>¿El modo robo apaga el carro?</b></summary>
+
+No. Bloquea el radio con tu contraseña y te avisa; no toca el motor. Necesita Internet en el radio. [Cómo se activa](DASHCORE_LINK.md#control-car).
 
 </details>
 
@@ -14,13 +20,13 @@ No para usar el tablero, la música y la ubicación GPS. Los datos del motor y e
 
 <details><summary><b>¿Qué APK debo descargar?</b></summary>
 
-Para radios Android chinos, **la de [32 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.13/DashCore-1.12.13-arm32.apk)**. Casi todos traen un Android de 32 bits aunque el procesador sea de 64. Si Android dice que no es compatible, usa la de [64 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.13/DashCore-1.12.13-arm64.apk).
+Para radios Android chinos, **la de [32 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.14/DashCore-1.12.14-arm32.apk)**. Casi todos traen un Android de 32 bits aunque el procesador sea de 64. Si Android dice que no es compatible, usa la de [64 bits](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.14/DashCore-1.12.14-arm64.apk).
 
 </details>
 
 <details><summary><b>¿Por qué la APK pesa poco y después hay descargas?</b></summary>
 
-El instalador de la 1.12.13 pesa 1.93 MB. Las fotos de la biblioteca, tu vehículo, los mapas y los GIFs se descargan cuando los eliges y ocupan espacio adicional. Una vez descargados funcionan sin Internet.
+El instalador de la 1.12.14 pesa 2.00 MB. Las fotos de la biblioteca, tu vehículo, los mapas y los GIFs se descargan cuando los eliges y ocupan espacio adicional. Una vez descargados funcionan sin Internet.
 
 </details>
 

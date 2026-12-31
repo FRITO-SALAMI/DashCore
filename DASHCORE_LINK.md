@@ -2,11 +2,15 @@
 
 <img src="assets/link-logo.webp" alt="Logo de DashCore Link" width="104" align="right">
 
-DashCore Link es la app gratuita que acompaña a Dashcore Car. Se instala en tu **teléfono Android 7 o posterior**. Encuentra tu carro estacionado, controla el radio, lleva el mantenimiento y muestra la pantalla del teléfono en el radio.
+DashCore Link es la app gratuita que acompaña a Dashcore Car. Se instala en tu **teléfono Android 7 o posterior**. Encuentra tu carro estacionado, controla el radio, te avisa cuando se enciende, lleva el mantenimiento y muestra la pantalla del teléfono en el radio.
 
-**[⬇️ Descargar DashCore Link 1.3.0](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.13/DashCore-Link-1.3.0.apk)** · 8,06 MB · Funciona junto a **Dashcore Car 1.12.11 o posterior** en el radio.
+**[⬇️ Descargar DashCore Link 1.5.0](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.14/DashCore-Link-1.5.0.apk)** · 8,12 MB · Funciona junto a **Dashcore Car 1.12.11 o posterior** en el radio. CONTROL CAR, WhatsApp y Spotify necesitan la **1.12.14**.
 
-**Contenido:** [Instalar](#1-instala-las-dos-apps) · [Enlazar](#2-enlaza-el-radio-una-sola-vez) · [Encontrar tu carro](#encontrar-tu-carro) · [Controlar el radio](#controlar-el-radio) · [Mi vehículo](#mi-vehículo) · [Pantalla](#ver-tu-celular-en-el-radio) · [Si algo no sale](#si-algo-no-sale)
+![En vivo, Historial y Ajustes](docs/assets/link-1214.webp)
+
+Imagen con datos y mapa de ejemplo.
+
+**Contenido:** [Instalar](#1-instala-las-dos-apps) · [Enlazar](#2-enlaza-el-radio-una-sola-vez) · [Secciones](#las-secciones) · [CONTROL CAR](#control-car) · [Encontrar tu carro](#encontrar-tu-carro) · [Controlar el radio](#controlar-el-radio) · [Mi vehículo](#mi-vehículo) · [WhatsApp y Spotify](#whatsapp-y-spotify) · [Pantalla](#ver-tu-celular-en-el-radio) · [Si algo no sale](#si-algo-no-sale)
 
 > [!TIP]
 > Dentro de la app, toca cualquier **?** para ver consejos de esa parte, o **Cómo usar esta pantalla** arriba.
@@ -15,9 +19,9 @@ DashCore Link es la app gratuita que acompaña a Dashcore Car. Se instala en tu 
 
 1. En el radio, instala o actualiza [Dashcore Car](INSTALLATION.md).
 2. En el teléfono, descarga DashCore Link, abre el archivo y permite instalar desde ese origen.
-3. ¿Ya tenías la 1.2.0? Instala la nueva encima.
+3. ¿Ya tenías la 1.2.0 o la 1.3.0? Instala la nueva encima.
 
-El idioma sale solo según tu teléfono. Para cambiarlo, toca el botón con las letras (**ES**) arriba. Hay siete.
+El idioma sale solo según tu teléfono. Para cambiarlo, abre **Ajustes**. Hay siete.
 
 ## 2. Enlaza el radio, una sola vez
 
@@ -26,7 +30,38 @@ El idioma sale solo según tu teléfono. Para cambiarlo, toca el botón con las 
 3. En el radio, abre **Cuidado vehicular → Editar desde el celular → Conectar**.
 4. Aparece un código en los dos. Si es el mismo, acéptalo.
 
-Desde ese momento se buscan solos por Wi-Fi o Bluetooth cuando están cerca. Para borrar el enlace, usa **Control → Desvincular**.
+Desde ese momento se buscan solos por Wi-Fi o Bluetooth cuando están cerca. Para borrar el enlace, usa **Control remoto → Desvincular**.
+
+## Las secciones
+
+| Sección | Qué tiene |
+|---|---|
+| **En vivo** | Modo robo, vigilancia, compartir pantalla y ubicación, el mapa y el estado del radio |
+| **Historial** | Recorridos y bitácora de encendidos, apagados y avisos |
+| **Control remoto** | Música, estilos, widgets, accesos y perfiles del radio |
+| **Estacionado** | La flecha y el mapa que te llevan a tu carro |
+| **Mi vehículo** | Mantenimiento y datos de tu taller |
+| **Ajustes** | CONTROL CAR, avisos, frecuencia de revisión, formato de 12 o 24 horas, idioma y pantalla al abrir |
+
+## CONTROL CAR
+
+Vigila tu vehículo y bloquea el radio aunque estés lejos. Viene apagado.
+
+1. En el radio, abre **Mi taller → CONTROL CAR** y actívalo. Elige una contraseña de 4 a 10 números.
+2. **Guarda el código de rescate fuera del vehículo.** Desbloquea el radio si pierdes el teléfono y la contraseña.
+3. Da los permisos que te pida. Sin **Mostrar sobre otras apps**, el modo robo solo tapa DashCore.
+4. Abre DashCore Link cerca del radio, con los dos enlazados. La clave pasa sola.
+
+Desde ese momento, en **En vivo**:
+
+- **Modo robo** bloquea el radio hasta que alguien escriba la contraseña. También puedes quitarlo desde el teléfono.
+- **Vigilancia** te avisa cuando el radio se enciende, el vehículo se mueve o alguien falla la contraseña.
+- **Historial** guarda encendidos, apagados y recorridos.
+
+> [!IMPORTANT]
+> El radio necesita Internet: un módem, una SIM o un Wi-Fi que siga en el carro. Sin él, guarda el historial y lo envía al volver, y el modo robo se aplica cuando recupere la conexión. Bloquea el radio, **no apaga el motor**, y no sustituye a una alarma ni a un rastreador: quien restablezca el radio de fábrica o le corte la corriente se salta el bloqueo. Pruébalo primero con el carro estacionado.
+
+El aviso puede tardar unos minutos: depende de la frecuencia de revisión que elijas y del ahorro de batería de tu teléfono.
 
 ## Encontrar tu carro
 
@@ -49,7 +84,7 @@ Mientras están enlazados, el radio envía su ubicación cada cierto tiempo y el
 
 ## Controlar el radio
 
-En **Control**, con el radio encendido y enlazado:
+En **Control remoto**, con el radio encendido y enlazado:
 
 - **Música:** pausa, cambia de canción y ajusta el volumen del radio.
 - **Vehículo en vivo:** velocidad y, si tienes OBD2 o sensores en las gomas, motor, batería y presión.
@@ -68,11 +103,19 @@ Verde está al día, amarillo se acerca y rojo ya toca. El teléfono te avisa au
 
 Puedes editar lejos del radio: los cambios pasan cuando vuelvan a estar en la misma red. Manda siempre el manual de tu vehículo.
 
+## WhatsApp y Spotify
+
+En **Control remoto**, activa **Mensajes** o **Spotify** y permite el acceso a notificaciones. Los dos vienen apagados.
+
+- **WhatsApp:** los mensajes nuevos salen en el tablero. Escúchalos y contesta. Tú eliges quién aparece, y en marcha no se muestra el texto.
+- **Spotify:** el radio muestra la portada, los controles y tus listas. Para agregar una, compártela desde Spotify con DashCore Link.
+
 ## Ver tu celular en el radio
 
-1. En **Pantalla**, sigue los tres pasos: punto Wi-Fi, conectar el radio y **Empezar**.
+1. En **En vivo**, toca **Compartir pantalla** y sigue los tres pasos: punto Wi-Fi, conectar el radio y **Empezar**.
 2. Acepta que Android comparta la pantalla.
 3. En el radio, elige el estilo **DashCore Link**. La primera vez, compara el código.
+4. Gira el teléfono: el radio pasa a pantalla completa, y vuelve al enderezarlo. Se apaga en **Ajustes**.
 
 Algunas apps, como las de películas, prohíben compartir su pantalla y se ven en negro. Mientras conduces, úsala solo para mapas, música y llamadas.
 
@@ -85,12 +128,14 @@ Algunas apps, como las de películas, prohíben compartir su pantalla y se ven e
 | **La flecha apunta mal** | Mueve el teléfono en forma de 8 y aléjate de objetos de metal. |
 | **La música no responde** | Abre primero el reproductor en el radio. |
 | **No hay datos del motor** | Hace falta un adaptador OBD2 en el radio. |
-| **Quiero empezar de cero** | **Control → Desvincular**, y enlázalos otra vez. |
+| **No llegan los avisos** | Comprueba que el radio tenga Internet y quita el ahorro de batería a DashCore Link en los ajustes de Android. |
+| **Olvidé la contraseña del modo robo** | Quita el bloqueo desde el teléfono o escribe el código de rescate en el radio. |
+| **Quiero empezar de cero** | **Control remoto → Desvincular**, y enlázalos otra vez. |
 
 ¿Sigue igual? [Cuéntanoslo](https://github.com/FRITO-SALAMI/DashCore/issues/new/choose) con el modelo del teléfono y del radio.
 
 ## Tu privacidad
 
-Sin cuenta y sin anuncios. El teléfono y el radio hablan entre ellos, cifrados, por tu red o por Bluetooth. Tus lugares, notas y fotos se quedan en el teléfono. Con Internet, el mapa y el camino a pie se piden a servicios basados en OpenStreetMap. [Todos los detalles](PRIVACY.md#dashcore-link-y-tu-carro-estacionado)
+Sin cuenta y sin anuncios. El teléfono y el radio hablan entre ellos, cifrados, por tu red o por Bluetooth. **CONTROL CAR** es la excepción: usa Internet y sus mensajes pasan por nuestro servidor, cifrados con una clave que solo tienen tus dos aparatos. Tus lugares, notas y fotos se quedan en el teléfono. Con Internet, el mapa y el camino a pie se piden a servicios basados en OpenStreetMap. [Todos los detalles](PRIVACY.md#dashcore-link-y-tu-carro-estacionado)
 
 [Volver a Dashcore Car](README.md) · [Guía de uso](USER_GUIDE.md) · [Preguntas](FAQ.md)
