@@ -1,40 +1,51 @@
 {
-    "version":  "1.12.15",
-    "releaseTag":  "v1.12.15",
+    "version":  "1.12.16",
+    "releaseTag":  "v1.12.16",
     "date":  "2027-01-01",
     "downloads":  [
                       {
-                          "file":  "DashCore-1.12.15-arm32.apk",
+                          "file":  "DashCore-1.12.16-arm32.apk",
                           "app":  "DashCore",
-                          "version":  "1.12.15",
+                          "version":  "1.12.16",
                           "abi":  "armeabi-v7a",
                           "minimumAndroid":  "6.0",
-                          "bytes":  1761703,
-                          "sha256":  "ea751420f9a0c1538fd424113702898a4c377f9fb6820d744c780e501920557e",
-                          "url":  "https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.15/DashCore-1.12.15-arm32.apk",
-                          "versionCode":  112950
+                          "bytes":  1819187,
+                          "sha256":  "fb9695cbe744a4bf3cb014e1b77dae62f92eb1c267d5d55b367dfa817c6d1eff",
+                          "url":  "https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-1.12.16-arm32.apk",
+                          "versionCode":  112960
                       },
                       {
-                          "file":  "DashCore-1.12.15-arm64.apk",
+                          "file":  "DashCore-1.12.16-arm64.apk",
                           "app":  "DashCore",
-                          "version":  "1.12.15",
+                          "version":  "1.12.16",
                           "abi":  "arm64-v8a",
                           "minimumAndroid":  "6.0",
-                          "bytes":  1761701,
-                          "sha256":  "c7f133d90ea4e14f8807fb36a73260acac26a1678832a0e55e52bba4164a661c",
-                          "url":  "https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.15/DashCore-1.12.15-arm64.apk",
-                          "versionCode":  112950
+                          "bytes":  1819185,
+                          "sha256":  "88c7b074a05bb6da36a72df2e7bcb45baa42eeb84f2ca5988a7fa9c5632d9e98",
+                          "url":  "https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-1.12.16-arm64.apk",
+                          "versionCode":  112960
                       },
                       {
-                          "file":  "DashCore-Link-1.5.1.apk",
+                          "file":  "DashCore-Link-1.5.2.apk",
                           "app":  "DashCore Link",
-                          "version":  "1.5.1",
+                          "version":  "1.5.2",
                           "abi":  "universal",
                           "minimumAndroid":  "7.0",
-                          "bytes":  7707665,
-                          "sha256":  "8803de8e4b486a49a4d22bd1a2b79516dd14234ead514691087997231d69db9e",
-                          "url":  "https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.15/DashCore-Link-1.5.1.apk",
-                          "versionCode":  150100
+                          "bytes":  7715857,
+                          "sha256":  "8ece7aff8c3d14740e95defc754a953967d7768dc5a2386cd365c98f1dd1bf6b",
+                          "url":  "https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-Link-1.5.2.apk",
+                          "versionCode":  150200
+                      },
+                      {
+                          "file":  "DashCore-Toque-1.0.0.apk",
+                          "app":  "DashCore Toque",
+                          "version":  "1.0.0",
+                          "abi":  "universal",
+                          "minimumAndroid":  "7.0",
+                          "bytes":  29207,
+                          "sha256":  "1af5f2207eceed9c026c8edb79c27154ab62e69ffb70129e1644ffd6861e1118",
+                          "url":  "https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-Toque-1.0.0.apk",
+                          "versionCode":  100
                       }
                   ]
 }

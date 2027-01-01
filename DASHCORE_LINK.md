@@ -4,13 +4,13 @@
 
 DashCore Link es la app gratuita que acompaña a Dashcore Car. Se instala en tu **teléfono Android 7 o posterior**. Encuentra tu carro estacionado, controla el radio, te avisa cuando se enciende, lleva el mantenimiento y muestra la pantalla del teléfono en el radio.
 
-**[⬇️ Descargar DashCore Link 1.5.1](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.15/DashCore-Link-1.5.1.apk)** · 7,71 MB · Funciona junto a **Dashcore Car 1.12.11 o posterior** en el radio. CONTROL CAR, WhatsApp y Spotify necesitan la **1.12.14**.
+**[⬇️ Descargar DashCore Link 1.5.2](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-Link-1.5.2.apk)** · 7,72 MB · Funciona junto a **Dashcore Car 1.12.11 o posterior** en el radio. CONTROL CAR, WhatsApp y Spotify necesitan la **1.12.14**. El control desde el radio y las demás apps de Música Online, la **1.12.16**.
 
 ![En vivo, Historial y Ajustes](docs/assets/link-1214.webp)
 
 Imagen con datos y mapa de ejemplo.
 
-**Contenido:** [Instalar](#1-instala-las-dos-apps) · [Enlazar](#2-enlaza-el-radio-una-sola-vez) · [Secciones](#las-secciones) · [CONTROL CAR](#control-car) · [Encontrar tu carro](#encontrar-tu-carro) · [Controlar el radio](#controlar-el-radio) · [Mi vehículo](#mi-vehículo) · [WhatsApp y Spotify](#whatsapp-y-spotify) · [Pantalla](#ver-tu-celular-en-el-radio) · [Si algo no sale](#si-algo-no-sale)
+**Contenido:** [Instalar](#1-instala-las-dos-apps) · [Enlazar](#2-enlaza-el-radio-una-sola-vez) · [Secciones](#las-secciones) · [CONTROL CAR](#control-car) · [Encontrar tu carro](#encontrar-tu-carro) · [Controlar el radio](#controlar-el-radio) · [Mi vehículo](#mi-vehículo) · [WhatsApp y Música Online](#whatsapp-y-música-online) · [Pantalla](#ver-tu-celular-en-el-radio) · [Si algo no sale](#si-algo-no-sale)
 
 > [!TIP]
 > Dentro de la app, toca cualquier **?** para ver consejos de esa parte, o **Cómo usar esta pantalla** arriba.
@@ -103,12 +103,12 @@ Verde está al día, amarillo se acerca y rojo ya toca. El teléfono te avisa au
 
 Puedes editar lejos del radio: los cambios pasan cuando vuelvan a estar en la misma red. Manda siempre el manual de tu vehículo.
 
-## WhatsApp y Spotify
+## WhatsApp y Música Online
 
-En **Control remoto**, activa **Mensajes** o **Spotify** y permite el acceso a notificaciones. Los dos vienen apagados.
+En **Control remoto**, activa **Mensajes** o **Música Online** y permite el acceso a notificaciones. Los dos vienen apagados.
 
 - **WhatsApp:** los mensajes nuevos salen en el tablero. Escúchalos y contesta. Tú eliges quién aparece, y en marcha no se muestra el texto.
-- **Spotify:** el radio muestra la portada, los controles y tus listas. Para agregar una, compártela desde Spotify con DashCore Link.
+- **Música Online:** el radio muestra la portada, los controles y la cola de la app que suena: Spotify, YT Music, Deezer, Apple Music y otras. Para agregar una lista de Spotify o YT Music, compártela desde su app con DashCore Link.
 
 ## Ver tu celular en el radio
 
@@ -116,6 +116,20 @@ En **Control remoto**, activa **Mensajes** o **Spotify** y permite el acceso a n
 2. Acepta que Android comparta la pantalla.
 3. En el radio, elige el estilo **DashCore Link**. La primera vez, compara el código.
 4. Gira el teléfono: el radio pasa a pantalla completa, y vuelve al enderezarlo. Se apaga en **Ajustes**.
+
+### Tocarlo desde el radio
+
+![La pantalla del teléfono en el radio, con sus teclas](docs/assets/toque-1216.webp)
+
+Es opcional y usa **[DashCore Toque](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-Toque-1.0.0.apk)**, una app de 30 KB. Va aparte porque Android vigila más a las apps que pueden tocar la pantalla: así DashCore Link no pide ese permiso.
+
+1. En el teléfono, abre **Compartir pantalla → Control desde el radio** y toca **Activar**.
+2. Toca **Descargar DashCore Toque**, instálala y vuelve.
+3. Toca **Abrir el permiso**. En **Accesibilidad**, busca **DashCore Toque** en las apps descargadas y enciéndelo.
+4. ¿Android no te deja? Toca **¿Android no te deja encenderlo?** y sigue los cuatro pasos: pasa con las apps que no vienen de una tienda.
+5. Comparte la pantalla y tócala en el radio. Abajo, o en la pestaña del borde si está a pantalla completa, tienes **atrás**, **inicio** y **apps recientes**.
+
+Solo puede tocarlo el radio que aprobaste, y solo mientras compartes la pantalla. Con el teléfono bloqueado no se puede: desbloquéalo con tu mano. No lee lo que aparece en la pantalla y no tiene permiso de Internet. Si Play Protect avisa al instalarla, es por ese permiso de Accesibilidad; si prefieres no usarla, todo lo demás funciona igual. Android 7 reconoce los gestos al levantar el dedo; desde Android 8 siguen tu dedo.
 
 Algunas apps, como las de películas, prohíben compartir su pantalla y se ven en negro. Mientras conduces, úsala solo para mapas, música y llamadas.
 
@@ -126,6 +140,7 @@ Algunas apps, como las de películas, prohíben compartir su pantalla y se ven e
 | **El radio no aparece** | Comprueba que los dos estén en la misma red. Apaga y enciende el punto Wi-Fi y abre Dashcore Car en el radio. |
 | **No guarda dónde estacioné** | Permite la ubicación, activa **Guardar con la app cerrada** y quita el ahorro de batería a DashCore Link en los ajustes de Android. |
 | **La flecha apunta mal** | Mueve el teléfono en forma de 8 y aléjate de objetos de metal. |
+| **Toco y no pasa nada** | Comprueba que **Control desde el radio** diga **Activado** en el teléfono y que no esté bloqueado. |
 | **La música no responde** | Abre primero el reproductor en el radio. |
 | **No hay datos del motor** | Hace falta un adaptador OBD2 en el radio. |
 | **No llegan los avisos** | Comprueba que el radio tenga Internet y quita el ahorro de batería a DashCore Link en los ajustes de Android. |

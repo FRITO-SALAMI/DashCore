@@ -9,7 +9,7 @@ Los permisos se utilizan según las funciones que configures en Dashcore Car.
 | **Música** | Información y controles de los reproductores a los que autorices acceso. El acceso a notificaciones es opcional: la app se fija en los avisos de reproductores y no guarda ni envía los demás. |
 | **Archivos elegidos por ti** | Fotos del vehículo, logos, fondos, GIFs y recursos que importes. |
 | **Aplicaciones instaladas** | Elegir qué app abre cada acceso: música, archivos o Bluetooth. |
-| **Cámara** | Solo si añades una cámara conectada al radio. La imagen se muestra y no se guarda ni se envía. |
+| **Cámara** | Solo si añades una cámara conectada al radio. La imagen se muestra y no se envía. Solo se guarda si usas la Grabadora. |
 | **Mostrar sobre otras apps** | Volver al tablero, ventanas y bloqueo del modo robo. |
 | **Cuenta** | Inicio de sesión y guardado o recuperación de preferencias compatibles y recursos asociados. |
 
@@ -20,6 +20,8 @@ Los permisos se utilizan según las funciones que configures en Dashcore Car.
 La app puede conectarse para iniciar sesión, guardar o recuperar datos de la cuenta, comprobar actualizaciones y descargar recursos.
 
 Al abrirla, y como mucho cada seis horas, DashCore Link consulta la página pública de versiones de **GitHub** para avisarte de una actualización. No envía datos tuyos ni de tu vehículo; GitHub recibe los habituales de una conexión.
+
+**Peajes:** con Internet, y como mucho una vez al día, DashCore Car descarga de GitHub la lista pública de tarifas de peaje. Tu ruta no se envía: la cuenta se hace en el radio.
 
 Al consultar el clima, **Open-Meteo** recibe las coordenadas de la zona consultada y los datos habituales de una conexión a su servicio. Al abrir el mapa de Internet, el proveedor recibe las solicitudes de las teselas de la zona visible. Al abrir la pestaña **Radio**, el directorio público de emisoras recibe tu país y una posición redondeada a unos 11 km para ordenar las cercanas; al escuchar una emisora, te conectas a su servidor como en cualquier navegador. Si abres enlaces o aplicaciones externas, se aplican también sus condiciones y políticas.
 
@@ -49,13 +51,18 @@ El servidor sí guarda un número al azar que identifica la pareja, la última c
 
 Cada mensaje se borra cuando el otro aparato confirma que lo recibió. Los que nadie recoge se borran a partir de los 30 días, y las parejas sin uso, a partir de los 180. **Desactivar CONTROL CAR** borra la tuya del servidor. El historial queda en tu teléfono.
 
-## WhatsApp, Spotify y iPhone
+## WhatsApp, Música Online y iPhone
 
 Los tres vienen apagados.
 
 - **WhatsApp:** DashCore Link lee los avisos de WhatsApp de las personas que elijas y los pasa al radio, cifrados, por tu red o por Bluetooth. El radio no los guarda y no pasan por nuestros servidores. Para contestar por voz se usa el reconocimiento de voz instalado en el radio.
-- **Spotify:** se usa la sesión de música que Spotify comparte con Android. No pedimos tu usuario ni tu contraseña. Para mostrar el nombre y la portada de una lista que añades, se consulta open.spotify.com.
+- **Control desde el radio:** es opcional y usa **DashCore Toque**, una app aparte que necesita el permiso de **Accesibilidad** de Android. Sirve para tocar la pantalla del teléfono donde tú la tocas en el radio, mientras la compartes y solo con el radio que aprobaste. No recibe ni lee lo que aparece en la pantalla, no guarda tus toques, no tiene permiso de Internet y no funciona con el teléfono bloqueado. Solo atiende a DashCore Link. Los toques viajan cifrados por tu red local. Se apaga en DashCore Link, en los ajustes de Android o desinstalándola.
+- **Música Online:** se usa la sesión de música que cada app comparte con Android. No pedimos tu usuario ni tu contraseña. Para mostrar el nombre y la portada de una lista que añades, se consulta open.spotify.com o youtube.com.
 - **iPhone:** el radio abre una página en tu red local, protegida con la clave del código QR. Esa conexión no va cifrada: úsala en una red de confianza. Por ella no pasan mensajes ni contraseñas.
+
+## Grabadora
+
+Viene apagada. Si la activas, guarda en la memoria del radio, o en la memoria externa que conectes, videos de la cámara que elijas, sin sonido, con la hora y la velocidad en un archivo aparte. No se envían a ningún sitio. Los más viejos se borran solos y puedes borrarlos todos desde la app.
 
 ## DashLeague
 

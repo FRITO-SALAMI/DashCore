@@ -225,3 +225,7 @@ Modelos adaptados a la escala y orientación del tablero, con materiales, másca
 - [Kia Sonet](https://sketchfab.com/3d-models/kia-sonet-8c89dba49fed4457839a434480f57c03) — geyges (https://sketchfab.com/geyges) · SKETCHFAB Standard (https://sketchfab.com/licenses)
 - [Kia K3 Hatchback (2024)](https://sketchfab.com/3d-models/kia-k3-hatchback-2024-39a5751740be463fa699493a80ce9530) — geyges (https://sketchfab.com/geyges) · SKETCHFAB Standard (https://sketchfab.com/licenses)
 - [RENAULT KARDIAN](https://sketchfab.com/3d-models/renault-kardian-cb027bec432a48e5af8cd7d629a951fb) — GARAGISTA (https://sketchfab.com/-garagista1753d1) · CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+
+## OBDb
+
+La tabla que dice dónde guarda cada marca la presión de sus gomas (`tpms-fabrica.tsv`, dentro de la app) está adaptada de [OBDb](https://github.com/OBDb), con licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Esa tabla se comparte con la misma licencia.

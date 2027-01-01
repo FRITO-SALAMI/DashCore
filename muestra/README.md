@@ -4,14 +4,10 @@
 
 Empieza por [`DashcoreCar.kt`](DashcoreCar.kt): es Kotlin de verdad y se puede ejecutar.
 
-| Lenguaje | Parte del código original | Para qué se usa |
+| Lenguaje | Parte del código | Para qué se usa |
 |---|---:|---|
-| Kotlin | 86 % | La app del radio y DashCore Link |
-| Python | 6,7 % | Preparar vehículos 3D, mapas e imágenes |
-| PowerShell | 3,2 % | Probar, compilar y publicar |
-| Java | 2,5 % | Herramientas y piezas para las pruebas |
-| Batchfile | 0,5 % | Abrir cada tarea con doble clic |
-| PLpgSQL | 0,5 % | La base de datos |
-| Otros | 0,6 % | Páginas y piezas pequeñas |
+| Kotlin | 98 % | La app del radio y DashCore Link, la del teléfono |
+| PLpgSQL | 1,6 % | La base de datos: cuentas, consumo y CONTROL CAR |
+| TypeScript | 0,4 % | El servidor: iniciar sesión y borrar la cuenta |
 
-Son los porcentajes que GitHub calcula en el repositorio privado el 31 de diciembre de 2026. Los archivos de aquí tienen un tamaño proporcional, y por eso la barra de lenguajes de este repositorio se parece a la original.
+Cuenta solo lo que forma parte de Dashcore Car el 1 de enero de 2027: las dos apps y su servidor, sin pruebas ni herramientas de trabajo. Los archivos de aquí tienen un tamaño proporcional, y por eso la barra de lenguajes de este repositorio se parece a la original.

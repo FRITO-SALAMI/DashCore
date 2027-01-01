@@ -1,5 +1,19 @@
 # Novedades de Dashcore Car
 
+## 1.12.16
+
+- **Toca tu teléfono desde el radio.** Cuando DashCore Link muestra la pantalla de tu teléfono, tócala en el radio: abre apps, desliza y escribe. También hay teclas de atrás, inicio y apps recientes. Empieza apagado: se activa en DashCore Link → Compartir pantalla → Control desde el radio, que instala **DashCore Toque**, una app pequeña y opcional. Va aparte porque Android vigila más a las apps que pueden tocar la pantalla; así DashCore Link no pide ese permiso. Solo funciona con el radio que aprobaste y mientras compartes la pantalla, no lee lo que aparece en ella y no toca un teléfono bloqueado.
+- **Música Online.** El reproductor tiene una sola pestaña para tus apps de música: Spotify, YT Music, Deezer, Apple Music, Amazon Music, TIDAL, SoundCloud, Pandora, Audiomack y YouTube. Salen las que DashCore encuentra en el radio o en tu teléfono, eliges una con un toque y ves su canción, su portada y su cola. En Spotify y YT Music también quedan tus listas. Si empieza a sonar otra, cambia sola.
+- **El reproductor toma el color de la app que suena:** verde con Spotify, rojo con YT Music, y también con Deezer, Apple Music, Amazon Music, SoundCloud y Pandora. El tablero cambia con él.
+- **Tiendas conocidas en el mapa** de 19 países de Latinoamérica: La Sirena, Jumbo, Bravo, Olé, Ágora Mall y Galería 360 en RD, OXXO en México y muchas más. Salen al acercar el mapa y se quitan en Capas.
+- **Aviso de peajes.** Al empezar una ruta, DashCore dice cuántos peajes hay y cuánto suman, y lo muestra en un cartel pequeño que se va solo. La tarifa de los peajes de RD viene completa; en Ecuador, Honduras, Uruguay y Costa Rica, la de sus vías principales. En los demás países dice cuántos hay. Son tarifas para automóviles y se actualizan solas con Internet.
+- **Radio FM en equipos NWD y Hengchen.** DashCore muestra la emisora, cambia a otra y enciende la radio sin abrir su app. Se suman a FYT, Microntek, QF y TopWay (TS10 y TS18). En Jancar y Autochips, los controles funcionan cuando su app de radio los comparte con Android. NWD y Hengchen todavía no se han probado en un equipo real: si tienes uno, cuéntanos cómo te va.
+- **Sonido de fábrica en radios NWD.** Ecualizador abre graves, medios, agudos, balance y refuerzo del amplificador del propio equipo. En los demás radios abre su pantalla original.
+- **Códigos de falla explicados.** El diccionario pasa de 119 a más de 400 códigos, sin Internet: dice qué pieza es, con su cilindro, banco o sensor, qué tan serio es, las causas y qué revisar. Diagnóstico los lee y los borra, con el carro parado y el motor apagado.
+- **Presión de las gomas sin comprar nada.** Muchos autos ya la miden. En Mi taller → TPMS, **Leer los del auto por OBD2** la busca en Hyundai, Kia, Toyota, Lexus, Nissan, Mitsubishi, Ford, Chevrolet, Mazda, Subaru, Jeep, Dodge y RAM, y la actualiza cada dos minutos. Solo lee. Depende del modelo y del adaptador: la primera vez, compárala con un medidor.
+- **Grabadora.** Mi taller → Grabadora graba la cámara USB del carro en videos cortos. Cuando se llena el espacio que elijas, borra los más viejos. Cada video lleva la hora y la velocidad como subtítulos, y **Guardar este momento** protege el que necesites. No graba sonido y nada sale de tu radio. Si tu radio trae su propia DVR, la abre desde ahí.
+- **DashCore Link 1.5.2:** control desde el radio, Música Online y acceso a la política de privacidad.
+
 ## 1.12.15
 
 - **Tablero mucho más ligero.** Los paneles, los fondos y las esferas se pintan una vez y se reutilizan. En nuestras mediciones, sumando los 40 estilos, cada imagen cuesta casi la mitad que en la 1.12.14, también en los radios de poca memoria.

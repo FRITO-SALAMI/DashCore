@@ -6,18 +6,18 @@
   <a href="#-compatibilidad"><img src="https://img.shields.io/badge/Android-6.0%2B-08b9ca?labelColor=16202a&amp;logo=android&amp;logoColor=white" alt="Android 6.0 o posterior"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-propietaria-08b9ca?labelColor=16202a" alt="Todos los derechos reservados"></a>
   <br><br>
-  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.15/DashCore-1.12.15-arm32.apk"><img src="https://img.shields.io/badge/DESCARGAR_PARA_MI_RADIO-32_BITS-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar Dashcore Car, 32 bits" height="42"></a>
+  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-1.12.16-arm32.apk"><img src="https://img.shields.io/badge/DESCARGAR_PARA_MI_RADIO-32_BITS-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar Dashcore Car, 32 bits" height="42"></a>
   &nbsp;
-  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.15/DashCore-1.12.15-arm64.apk"><img src="https://img.shields.io/badge/64_BITS-142c3b?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar Dashcore Car, 64 bits" height="42"></a>
+  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-1.12.16-arm64.apk"><img src="https://img.shields.io/badge/64_BITS-142c3b?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar Dashcore Car, 64 bits" height="42"></a>
   <br>
-  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.15/DashCore-Link-1.5.1.apk"><img src="https://img.shields.io/badge/DASHCORE_LINK-PARA_TU_CELULAR-ffc31f?style=for-the-badge&amp;logo=android&amp;logoColor=white&amp;labelColor=142c3b" alt="Descargar DashCore Link para tu celular" height="42"></a>
+  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-Link-1.5.2.apk"><img src="https://img.shields.io/badge/DASHCORE_LINK-PARA_TU_CELULAR-ffc31f?style=for-the-badge&amp;logo=android&amp;logoColor=white&amp;labelColor=142c3b" alt="Descargar DashCore Link para tu celular" height="42"></a>
   &nbsp;
   <a href="https://dashapk.vercel.app/"><img src="https://img.shields.io/badge/P%C3%81GINA_OFICIAL-142c3b?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="Página oficial" height="42"></a>
   <br><br>
   <b>Español</b> · <a href="README.en.md">English</a> · <a href="#português">Português</a> &nbsp;|&nbsp; <a href="INSTALLATION.md">Instalar</a> · <a href="USER_GUIDE.md">Guía</a> · <a href="DASHCORE_LINK.md">DashCore Link</a> · <a href="SOLUCIONES.md">Soluciones</a> · <a href="FAQ.md">Preguntas</a> · <a href="CHANGELOG.md">Novedades</a>
 </div>
 
-**DashCore Car** convierte tu radio Android en un tablero personalizable. Elige entre **224 vehículos en 3D**, prueba el mapa Neón inspirado en GTA 6 y escucha música sin salir de tu estilo. El instalador pesa 1,76 MB.
+**DashCore Car** convierte tu radio Android en un tablero personalizable. Elige entre **224 vehículos en 3D**, prueba el mapa Neón inspirado en GTA 6 y escucha música sin salir de tu estilo. El instalador pesa 1,82 MB.
 
 <div align="center">
 
@@ -25,16 +25,25 @@
 
 </div>
 
-### Nuevo en la 1.12.15
+### Nuevo en la 1.12.16
 
-[![Cuatro arranques: Última luz, Ciudad bajo la lluvia, Boxes y Desierto](docs/assets/arranques-1215.webp)](docs/assets/arranques-1215.webp)
-
-**Arranques que combinan con su fondo.** Al encender, tu vehículo recibe la luz de la escena que elijas: el atardecer, el neón, las lámparas del taller o el polvo del desierto.
-
-| **Pruebas de taller por OBD2** | **Fondos nuevos en la tienda** |
+| **Peajes y tiendas en el mapa** | **Toca tu teléfono desde el radio** |
 |:---|:---|
-| [![Pruebas de taller en Diagnóstico](docs/assets/pruebas-1215.webp)](docs/assets/pruebas-1215.webp) | [![Carbono, Humo, Titanio y Ciudad bajo la lluvia](docs/assets/fondos-1215.webp)](docs/assets/fondos-1215.webp) |
-| Inspección, autopruebas, módulos, mezcla, batería, aceleración y más. Solo leen. Imagen con datos de ejemplo. | Carbono, Humo, Titanio y Ciudad bajo la lluvia. Se descargan cuando los eliges. |
+| [![Ruta a San José de Ocoa con el aviso de dos peajes](docs/assets/peajes-1216.webp)](docs/assets/peajes-1216.webp) | [![La pantalla del teléfono en el radio, con sus teclas](docs/assets/toque-1216.webp)](docs/assets/toque-1216.webp) |
+| Al empezar la ruta te dice cuántos peajes hay y cuánto suman. El cartel se quita solo. | Abre apps, desliza y escribe en tu teléfono desde la pantalla del radio. Es opcional. Imagen con un teléfono de ejemplo. |
+
+[![El reproductor en verde con Spotify y en rojo con YT Music](docs/assets/reproductor-1216.webp)](docs/assets/reproductor-1216.webp)
+
+**Música Online.** Tus apps de música en una sola pestaña. Eliges una y el reproductor se viste de su color. Imágenes con datos de ejemplo.
+
+[![La grabadora con sus videos](docs/assets/grabadora-1216.webp)](docs/assets/grabadora-1216.webp)
+
+**Grabadora.** Tu cámara USB, en videos cortos que se borran solos cuando falta espacio. Imagen con datos de ejemplo.
+
+| **Arranques que combinan con su fondo** | **Pruebas de taller por OBD2** |
+|:---|:---|
+| [![Cuatro arranques: Última luz, Ciudad bajo la lluvia, Boxes y Desierto](docs/assets/arranques-1215.webp)](docs/assets/arranques-1215.webp) | [![Pruebas de taller en Diagnóstico](docs/assets/pruebas-1215.webp)](docs/assets/pruebas-1215.webp) |
+| Tu vehículo recibe la luz de la escena que elijas: el atardecer, el neón o las lámparas del taller. | Inspección, autopruebas, módulos, mezcla, batería, aceleración y más. Solo leen. Imagen con datos de ejemplo. |
 
 | **Inicio de sesión nuevo** | **Consumo de combustible** |
 |:---|:---|
@@ -77,6 +86,8 @@
 
 - 🧭 **83 países sin conexión.** Busca, traza la ruta y síguela sin Internet. Si falta mapa para llegar, lo descarga y empieza solo.
 - 🏙️ **2D y 3D** con dos toques, estilo Neon, límite de la calle, radares, pare y peajes, según los datos de cada zona.
+- 💵 **Cuánto pagarás de peaje** antes de salir, con tarifas de RD y de las vías principales de otros cuatro países.
+- 🛒 **Gasolineras y tiendas conocidas** de Latinoamérica, con su marca.
 - 🗣️ **Voz de navegación** en cinco idiomas.
 
 **Música y radio**
@@ -93,7 +104,8 @@
 - ⛽ **Consumo de combustible:** km por galón, litros y gasto de cada viaje, de la semana y del mes, con OBD2 o con GPS.
 - 🎥 **Cámaras 360°:** un icono en el tablero abre el programa de cámaras de tu radio. *Necesita un kit instalado.*
 - 🧪 **PIDs propios** y listas .csv de Torque Pro para leer sensores que no son estándar.
-- 🛞 **Presión y temperatura de cada goma** con receptor TPMS por USB o Bluetooth.
+- 🛞 **Presión de cada goma** desde tu propio auto por OBD2, si la mide, o con un receptor TPMS por USB o Bluetooth.
+- ⏺️ **Grabadora** para tu cámara USB, con hora y velocidad.
 - 🧰 **Mantenimiento** por distancia o por tiempo, con historial completo del vehículo.
 - ↕️ **Suspensión de aire** por Bluetooth. *Función en pruebas.*
 
@@ -141,7 +153,7 @@ De noche una pantalla clara molesta, y de día una oscura no se ve. Dashcore Car
 
 ## 📱 DashCore Link, tu celular
 
-La app gratuita para tu teléfono Android. **[Descárgala](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.15/DashCore-Link-1.5.1.apk)** y sigue la **[guía paso a paso](DASHCORE_LINK.md)**. Se enlaza con el radio por **Wi-Fi local o Bluetooth, cifrado y sin cuenta**.
+La app gratuita para tu teléfono Android. **[Descárgala](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-Link-1.5.2.apk)** y sigue la **[guía paso a paso](DASHCORE_LINK.md)**. Se enlaza con el radio por **Wi-Fi local o Bluetooth, cifrado y sin cuenta**.
 
 <img src="docs/assets/link-vivo-1214.webp" alt="DashCore Link, sección En vivo, con datos de ejemplo" width="30%" align="right">
 
@@ -151,7 +163,8 @@ La app gratuita para tu teléfono Android. **[Descárgala](https://github.com/FR
 - 👤 **Perfiles:** guarda el tablero completo y aplícalo cuando quieras.
 - 📊 **Vehículo en vivo** e historial de mantenimientos, viajes, diagnósticos y gomas.
 - 🛡️ **CONTROL CAR:** modo robo con contraseña, aviso de encendido y de movimiento, y recorridos, aunque estés lejos. Se activa en **Mi taller** y necesita Internet en el radio.
-- 💬 **WhatsApp y Spotify** en el tablero, desde tu teléfono Android.
+- 💬 **WhatsApp y Música Online** (Spotify, YT Music, Deezer y más) en el tablero, desde tu teléfono Android.
+- 👆 **Toca tu teléfono desde el radio** mientras compartes la pantalla.
 - 🔄 **Avisa cuando sale una versión nueva** y te lleva a la descarga.
 - 🖥️ **Tu pantalla en el radio**, completa al girar el teléfono. Mientras conduces, úsala solo para mapas, música y llamadas.
 
@@ -161,16 +174,15 @@ La app gratuita para tu teléfono Android. **[Descárgala](https://github.com/FR
 
 ## 🆕 Lo nuevo
 
-- **Mucho más fluida.** Los paneles, los fondos y las esferas se pintan una vez y se reutilizan. En nuestras mediciones, dibujar el tablero cuesta casi la mitad que en la 1.12.14, también en radios con poca memoria.
-- **El mapa se desliza.** Ya no avanza a pequeños saltos. En radios normales, los estilos con mapa grande usan menos memoria, y el nombre de la calle no queda debajo del combustible ni del clima.
-- **Arranques que combinan con su fondo.** Tu vehículo recibe la luz de cada escena: el sol, el neón de la ciudad o las lámparas de Boxes. Salida de circuito y Puerto de montaña estrenan paisaje.
-- **Pruebas de taller por OBD2,** en Diagnóstico → Pruebas: preparación para la inspección, autopruebas, módulos y sus códigos, mezcla, batería y alternador, aceleración y frenada, ficha con el VIN, grabación de sensores y consola. Solo leen, no cambian nada en el carro. Lo que aparece depende de tu vehículo y de tu adaptador.
-- **Hubs con acabados de verdad.** Cristal con borde de luz, Espejo y Esmerilado nuevos, y carbono, madera, aluminio, cuero y mármol con su propio brillo. Están en Editar → Acabado.
-- **Inicio de sesión nuevo,** con una carretera de noche de fondo y un botón para ver la contraseña mientras la escribes.
-- **Cuatro fondos nuevos en la tienda:** Carbono, Humo, Titanio y Ciudad bajo la lluvia. El aviso «Nuevo» de cada sección se quita al entrar una vez.
-- **DashCore Link 1.5.1** avisa en pantalla cuando sale una versión nueva, con un botón para descargarla. También se busca a mano en Ajustes.
-- **Instaladores más pequeños.** El del radio baja de 2,00 a 1,76 MB. Las portadas de la tienda y algunos sonidos y letras se descargan la primera vez.
-- **Seguridad.** Tu sesión no pasa a otro equipo al copiar los datos de Android, y el control para iPhone corta las conexiones que intentan bloquearlo.
+- **Toca tu teléfono desde el radio.** Cuando compartes la pantalla con DashCore Link, tócala en el radio: abre apps, desliza y escribe. Se activa en DashCore Link con DashCore Toque, una app pequeña y opcional, y solo funciona con el radio que aprobaste.
+- **Música Online.** El reproductor reúne en una pestaña Spotify, YT Music, Deezer, Apple Music, Amazon Music y otras. Salen las que tengas en el radio o en tu teléfono, eliges una y todo toma su color.
+- **Tiendas conocidas en el mapa** de 19 países de Latinoamérica: La Sirena, Jumbo, Bravo, Olé, Ágora Mall y Galería 360 en RD, OXXO en México y muchas más. Salen al acercar el mapa.
+- **Aviso de peajes.** Al empezar la ruta, DashCore dice cuántos peajes hay y cuánto suman. Las tarifas de República Dominicana vienen completas; en Ecuador, Honduras, Uruguay y Costa Rica, las de sus vías principales. En los demás países dice cuántos hay.
+- **Presión de las gomas sin comprar nada.** Muchos autos ya la miden. Con tu adaptador OBD2, DashCore la busca en Hyundai, Kia, Toyota, Nissan, Ford, Chevrolet, Mazda, Subaru, Jeep y otras marcas. Depende del modelo.
+- **Grabadora.** Graba la cámara USB del carro en videos cortos, con la hora y la velocidad como subtítulos. Borra los viejos sola y guarda los momentos que elijas. Sin sonido, y nada sale de tu radio.
+- **Más de 400 códigos de falla explicados** sin Internet: qué pieza es, qué tan serio es, sus causas y qué revisar. También los borra, con el carro parado.
+- **Radio FM en equipos NWD y Hengchen,** que se suman a FYT, Microntek, QF y TopWay. En los NWD también ajustas el sonido del propio radio. Todavía no los hemos probado en un equipo real: si tienes uno, cuéntanos cómo te va.
+- **DashCore Link 1.5.2** trae Música Online y prepara el control desde el radio.
 
 La lista completa está en [Novedades](CHANGELOG.md).
 
@@ -178,9 +190,10 @@ La lista completa está en [Novedades](CHANGELOG.md).
 
 | | Para quién | Descarga |
 |---|---|---|
-| ⭐ **32 bits** | Casi todos los radios Android chinos, aunque el anuncio diga 64 | [DashCore-1.12.15-arm32.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.15/DashCore-1.12.15-arm32.apk) |
-| **64 bits** | Solo si la anterior dice «no compatible» | [DashCore-1.12.15-arm64.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.15/DashCore-1.12.15-arm64.apk) |
-| 📱 **DashCore Link** | Tu teléfono, Android 7 o posterior | [DashCore-Link-1.5.1.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.15/DashCore-Link-1.5.1.apk) |
+| ⭐ **32 bits** | Casi todos los radios Android chinos, aunque el anuncio diga 64 | [DashCore-1.12.16-arm32.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-1.12.16-arm32.apk) |
+| **64 bits** | Solo si la anterior dice «no compatible» | [DashCore-1.12.16-arm64.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-1.12.16-arm64.apk) |
+| 📱 **DashCore Link** | Tu teléfono, Android 7 o posterior | [DashCore-Link-1.5.2.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-Link-1.5.2.apk) |
+| 👆 **DashCore Toque** | Opcional, para tocar tu teléfono desde el radio | [DashCore-Toque-1.0.0.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-Toque-1.0.0.apk) |
 
 1. **Descarga la APK** en el radio, o en el teléfono y pásala en una memoria USB.
 2. **Ábrela en el radio** y permite instalar desde ese origen.
@@ -199,7 +212,7 @@ La lista completa está en [Novedades](CHANGELOG.md).
 | **Memoria** | 1 GB de RAM | En nuestras pruebas con Android 6 usa entre 60 y 90 MB |
 | **Pantalla** | 800×480 o 600×1024 | También anchas y cuadradas |
 | **Motor** | Adaptador ELM327 | Bluetooth. También USB y Wi-Fi. Cada carro entrega unos datos y otros no |
-| **Gomas** | Receptor TPMS | USB serie o sensores Bluetooth compatibles |
+| **Gomas** | Tu propio auto por OBD2, o un receptor TPMS | Depende del modelo; receptor USB serie o sensores Bluetooth compatibles |
 | **Android Auto / CarPlay** | Receptor instalado | El que trae tu radio o un adaptador |
 | **Suspensión** | Módulo compatible | En pruebas: todavía no la hemos probado en carros reales |
 | **DashCore Link** | Android 7 | En el teléfono |
@@ -232,7 +245,7 @@ Más respuestas en [Soluciones](SOLUCIONES.md) y [Preguntas frecuentes](FAQ.md).
 | **Notificaciones** | Avisos de mantenimiento y de la guía | Al usar la función |
 | **Acceso a notificaciones** | Ver la canción que suena en otras apps y controlarla | Solo si lo activas tú |
 | **Mostrar sobre otras apps** | Volver al tablero, ventanas y bloqueo del modo robo | Al activar la función |
-| **Cámara** | Ver una cámara conectada al radio | Solo si la añades en Cámaras 360° |
+| **Cámara** | Ver o grabar una cámara conectada al radio | Solo si la añades en Cámaras 360° o en la Grabadora |
 | **Internet e inicio con el radio** | Descargas, radio por Internet y abrir al encender | Android los concede al instalar |
 
 Puedes negar cualquiera: solo deja de funcionar lo que depende de él. El tablero **no pide** SMS, llamadas, contactos, micrófono, accesibilidad ni root. DashCore Link pide la ubicación para encontrar tu carro, y el acceso a notificaciones solo si activas WhatsApp o Spotify.

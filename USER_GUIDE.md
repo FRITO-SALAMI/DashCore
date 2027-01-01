@@ -79,7 +79,9 @@ Si faltan título, artista o carátula con Bluetooth, revisa la fuente y los per
 
 ## Presión de gomas
 
-En **Mi taller → TPMS**, conecta el receptor USB o busca los sensores Bluetooth y asigna cada uno a su rueda. Activa **Mostrar TPMS en el inicio** y las lecturas aparecen en los bordes del vehículo.
+Muchos autos ya miden la presión de sus gomas. Con tu adaptador OBD2 conectado y el carro parado, entra en **Mi taller → TPMS** y pulsa **Leer los del auto por OBD2**. DashCore solo lee, y repite la lectura cada dos minutos. La primera vez, compara cada goma con un medidor: si alguna sale cambiada, arrastra una lectura sobre la otra. Si tu auto no entrega el dato, usa un receptor aparte.
+
+Con receptor, en **Mi taller → TPMS**, conecta el receptor USB o busca los sensores Bluetooth y asigna cada uno a su rueda. Activa **Mostrar TPMS en el inicio** y las lecturas aparecen en los bordes del vehículo.
 
 ## Accesos rápidos
 
@@ -171,6 +173,12 @@ En **Mi taller → Consumo de combustible**, activa **Calcular el consumo**.
 3. Cada vez que llenes el tanque, toca **Cargué combustible**. Con dos tanques llenos el cálculo se ajusta a tu forma de conducir.
 
 Con OBD2 usa lo que mide el motor. Sin OBD2 calcula con la velocidad del GPS y los datos de tu vehículo, así que la cifra es aproximada. En todos los estilos aparece un icono de combustible: dos toques abren tus promedios.
+
+## Grabadora
+
+En **Mi taller → Grabadora**, elige la cámara y pulsa **Grabar**. Cada video dura de 1 a 5 minutos y, al llenarse el espacio que elijas, se borran los más viejos. **Guardar este momento** protege el video actual y el anterior. Conviene usar una memoria USB o una tarjeta: escribir tanto desgasta la memoria del radio.
+
+Sirve con las cámaras que Android muestra a las apps, como muchas USB. Si tu radio trae su propia DVR, aparece ahí para abrirla. Si se corta la corriente mientras graba, puede perderse el último video.
 
 ## Cámaras 360°
 

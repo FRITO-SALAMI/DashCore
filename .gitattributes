@@ -2,4 +2,3 @@
 docs/** linguist-documentation
 muestra/** linguist-detectable
 muestra/*.sql linguist-language=PLpgSQL
-muestra/*.cmd text eol=crlf
