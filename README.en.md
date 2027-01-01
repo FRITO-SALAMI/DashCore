@@ -1,32 +1,31 @@
 <div align="center">
   <a href="https://dashapk.vercel.app/"><img src="docs/assets/compartir-1212.png" alt="Dashcore Car on an Android car radio" width="100%"></a>
   <br><br>
-  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.14/DashCore-1.12.14-arm32.apk"><img src="https://img.shields.io/badge/DOWNLOAD_FOR_MY_RADIO-32--BIT-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download Dashcore Car, 32-bit" height="42"></a>
+  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.15/DashCore-1.12.15-arm32.apk"><img src="https://img.shields.io/badge/DOWNLOAD_FOR_MY_RADIO-32--BIT-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download Dashcore Car, 32-bit" height="42"></a>
   <br><br>
   <a href="README.md">Español</a> · <b>English</b>
 </div>
 
-**Dashcore Car** turns your car's Android screen into a real dashboard: speed, music, offline maps, engine data and your own car in 3D. **The whole installer is 2.00 MB**, smaller than a photo from your phone, and every style is free. It is built for head units with 1 GB of RAM or less. If you don't like it, remove it and your radio stays as it was.
+**Dashcore Car** turns your car's Android screen into a real dashboard: speed, music, offline maps, engine data and your own car in 3D. **The whole installer is 1.76 MB**, smaller than a photo from your phone, and every style is free. It is built for head units with 1 GB of RAM or less. If you don't like it, remove it and your radio stays as it was.
 
-## New in 1.12.14
+## New in 1.12.15
 
-- **CONTROL CAR.** Off until you turn it on in My garage. From DashCore Link you can lock the radio with a password, and your phone tells you when the radio turns on or the car moves. The radio needs Internet; without it, the log is kept and sent later. It does not stop the engine.
-- **DashCore Link 1.5.0**, now in sections: Live, History, Remote control, Parked, My car and Settings.
-- **WhatsApp messages** on the dashboard from your Android phone: listen, then answer by voice, typing or with a ready phrase.
-- **Spotify in the player**, with cover, queue, search and your playlists.
-- **iPhone, nothing to install:** scan a QR code and control the radio from Safari on the same network.
-- **Four new styles:** Consola for radios, and Clásica, Dúo and Alas for motorcycles.
-- **Old radio dial** while the radio plays, and more FM tuners recognized.
-- Clock, weather and fuel pieces can be moved, resized and hidden. 12 or 24-hour clock in Settings.
-- Petrol stations on the map in 22 Latin American cities, also offline.
-- Smoother on head units with little memory.
+- **Much smoother.** Panels, backgrounds and dials are painted once and reused. In our measurements, drawing the dashboard costs almost half of what it did in 1.12.14, also on head units with little memory.
+- **The map glides** instead of moving in small steps, and large maps use less memory on regular units.
+- **Startup scenes that match their background.** Your car takes the light of each scene: sunset, neon or the garage lamps.
+- **Workshop tests over OBD2:** inspection readiness, self-tests, modules and their codes, fuel mixture, battery and alternator, acceleration and braking, VIN, sensor recording and a console. They only read. What you see depends on your car and adapter.
+- **Real finishes for the panels:** glass with a light edge, new Mirror and Frosted, and better carbon, wood, aluminum, leather and marble.
+- **New sign-in screen.** The account is still optional.
+- **Four new wallpapers:** Carbon, Smoke, Titanium and City in the rain.
+- **DashCore Link 1.5.1** tells you on the screen when a new version is out.
+- **Smaller installers.** The one for the radio goes from 2.00 to 1.76 MB.
 - Some of the new texts are in Spanish for now.
 
-![DashCore Link 1.5.0, with sample data](docs/assets/link-1214.webp)
+![Startup scenes](docs/assets/arranques-1215.webp)
 
-| Radio dial | Theft mode |
+| Workshop tests, with sample data | New wallpapers |
 |:---|:---|
-| ![Radio dial](docs/assets/dial-1214.webp) | ![Theft mode](docs/assets/robo-1214.webp) |
+| ![Workshop tests](docs/assets/pruebas-1215.webp) | ![New wallpapers](docs/assets/fondos-1215.webp) |
 
 ## What it does
 
@@ -37,7 +36,7 @@
 | 📻 **Internet radio** | Stations sorted by distance, with frequency, current song and favorites. |
 | 🎵 **Your music** | Follows whatever is playing: Bluetooth, Android Auto or the apps on the unit. USB drives get their own player. |
 | ⏱️ **Speed and engine** | Speed by GPS. With an OBD2 adapter, also temperature, voltage and RPM. |
-| 🔧 **Diagnostics** | Reads trouble codes and explains 119 of them offline. |
+| 🔧 **Diagnostics** | Reads trouble codes and explains 119 of them offline, with read-only workshop tests and a report. |
 | 🛞 **Tire pressure** | With a USB or Bluetooth TPMS receiver, next to each wheel. |
 | ↕️ **Air suspension** | Raise or lower each corner over Bluetooth, from a panel in any style. *In testing.* |
 | 🌗 **Day and night** | Light, dark or automatic by the time, and a screen brightness schedule. |
@@ -47,7 +46,7 @@
 | 🏍️ **Motorcycles** | Editable dashboards: trips, chain and oil care, compass and shift lights. |
 | 🔔 **Speed alert** | Sounds over 120 km/h, or when the engine reaches 94 °C. You set the limits. |
 | 🧰 **Vehicle care** | Reminders for oil, filters, plugs, brakes, tires and more, by distance or time. |
-| 📱 **[DashCore Link](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.14/DashCore-Link-1.5.0.apk)** | The free phone app: finds your parked car, controls the radio, keeps the maintenance and shows your phone on the radio. With CONTROL CAR it also locks the radio from afar. Encrypted, with no account. |
+| 📱 **[DashCore Link](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.15/DashCore-Link-1.5.1.apk)** | The free phone app: finds your parked car, controls the radio, keeps the maintenance and shows your phone on the radio. With CONTROL CAR it also locks the radio from afar. Encrypted, with no account. |
 | 🏆 **DashLeague** | An optional driver ranking based on the distance you cover. |
 | 🌍 **7 languages** | Spanish, English, Portuguese, French, Italian, German and Russian. |
 
@@ -57,14 +56,14 @@
 
 ## Install
 
-1. Download the **[32-bit APK](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.14/DashCore-1.12.14-arm32.apk)**, the one most Chinese head units use. If Android says it is not compatible, try the [64-bit APK](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.14/DashCore-1.12.14-arm64.apk).
+1. Download the **[32-bit APK](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.15/DashCore-1.12.15-arm32.apk)**, the one most Chinese head units use. If Android says it is not compatible, try the [64-bit APK](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.15/DashCore-1.12.15-arm64.apk).
 2. Open it on the head unit and allow installing from that source.
 3. Follow the setup: language, car, and GPS or OBD2.
 4. Set Dashcore Car as the home screen.
 
 ### Add your phone
 
-1. Install **[DashCore Link](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.14/DashCore-Link-1.5.0.apk)** on your Android 7+ phone.
+1. Install **[DashCore Link](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.15/DashCore-Link-1.5.1.apk)** on your Android 7+ phone.
 2. Put both on the same Wi-Fi; your phone's hotspot works. Open **My car** on the phone.
 3. On the radio, open **Vehicle care → Edit from the phone → Connect** and accept the matching code. It is only done once.
 4. In **Parked**, turn on **Save with the app closed**. When you come back, tap **Take me to my car** and follow the arrow.

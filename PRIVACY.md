@@ -19,6 +19,8 @@ Los permisos se utilizan según las funciones que configures en Dashcore Car.
 
 La app puede conectarse para iniciar sesión, guardar o recuperar datos de la cuenta, comprobar actualizaciones y descargar recursos.
 
+Al abrirla, y como mucho cada seis horas, DashCore Link consulta la página pública de versiones de **GitHub** para avisarte de una actualización. No envía datos tuyos ni de tu vehículo; GitHub recibe los habituales de una conexión.
+
 Al consultar el clima, **Open-Meteo** recibe las coordenadas de la zona consultada y los datos habituales de una conexión a su servicio. Al abrir el mapa de Internet, el proveedor recibe las solicitudes de las teselas de la zona visible. Al abrir la pestaña **Radio**, el directorio público de emisoras recibe tu país y una posición redondeada a unos 11 km para ordenar las cercanas; al escuchar una emisora, te conectas a su servidor como en cualquier navegador. Si abres enlaces o aplicaciones externas, se aplican también sus condiciones y políticas.
 
 Los contadores de la moto (kilómetros, cadena y aceite) se guardan en tu equipo.

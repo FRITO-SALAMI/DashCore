@@ -1,5 +1,21 @@
 # Novedades de Dashcore Car
 
+## 1.12.15
+
+- **Tablero mucho más ligero.** Los paneles, los fondos y las esferas se pintan una vez y se reutilizan. En nuestras mediciones, sumando los 40 estilos, cada imagen cuesta casi la mitad que en la 1.12.14, también en los radios de poca memoria.
+- **El mapa se desliza.** En los estilos con mapa, antes avanzaba a pequeños saltos. Ahora se mueve seguido con el carro y se vuelve a pintar unas pocas veces por minuto. El nombre de la calle ya no queda debajo del combustible o del clima.
+- **Los mapas grandes ocupan menos memoria.** Las calles se guardan con la mitad de peso sin perder detalle, y se sueltan las copias que no hacen falta. En nuestras mediciones, los estilos con mapa grande usan entre un 13 y un 46 % menos de memoria de imágenes en radios normales. En los de poca memoria usan más o menos la misma que antes, y se dibujan más rápido.
+- **Inicio de sesión nuevo**, con una carretera de noche de fondo. El formulario cabe entero en pantallas pequeñas, apaisadas o verticales, y un botón deja ver la contraseña mientras la escribes.
+- **Arranques que combinan con su fondo.** Tu vehículo recibe la luz de cada escena: el sol en Última luz y en el desierto, el neón en la ciudad, las lámparas al encenderse en Boxes. Ya no aparece transparente, y en el escáner el color llega por donde pasa la luz. Salida de circuito y Puerto de montaña estrenan pista y paisaje.
+- **Cuatro fondos nuevos en la tienda:** Carbono, Humo, Titanio y Ciudad bajo la lluvia.
+- **Hubs con acabados de verdad.** Cristal con borde de luz, dos acabados nuevos, Espejo y Esmerilado, y carbono, madera, aluminio, cuero y mármol con su propio brillo y grosor. Están en Editar → Acabado.
+- **Pruebas de taller**, en Diagnóstico → Pruebas. Preparado para la inspección, que también avisa si borraron los códigos hace poco; autopruebas del carro con fallos por cilindro; módulos y sus códigos; mezcla de combustible; batería y alternador al arrancar; aceleración y frenada; ficha del vehículo con el VIN; grabación de doce sensores en un archivo .csv, y una consola para preguntar cualquier PID. Todas solo leen: no cambian nada en el carro. Se guardan en un informe.
+- **Tienda:** «Nuevo» aparece en todas las secciones menos Donar y se quita al entrar una vez. Vuelve solo cuando llega contenido nuevo a esa sección.
+- **Instalador más pequeño:** de 2,00 a 1,76 MB. Las portadas de la tienda, dos sonidos de arranque y tres pesos de letra se descargan la primera vez y quedan en el radio. Hasta entonces, cada estilo muestra una portada dibujada.
+- **Estilos renovados:** Multimedia, Mi estilo, EV y Cabina cian. En Multimedia la música ya no tapa la temperatura y la batería.
+- **Seguridad:** la sesión y las claves no pasan a otro equipo al copiar los datos de Android, el control para iPhone corta las conexiones que intentan bloquearlo, y los mensajes internos ya no salen en el registro del sistema.
+- **DashCore Link 1.5.1:** avisa en pantalla cuando sale una versión nueva, con un botón para descargarla. También se busca a mano en Ajustes. Instalador más pequeño y las mismas mejoras de seguridad.
+
 ## 1.12.14
 
 - **CONTROL CAR.** En Mi taller, apagado hasta que lo actives. Desde DashCore Link pones el modo robo, que bloquea el radio con tu contraseña, y tu teléfono avisa cuando el radio se enciende o el vehículo se mueve. Necesita Internet en el radio; sin él, guarda el historial y lo envía al volver. No apaga el motor.
