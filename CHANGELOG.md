@@ -1,5 +1,17 @@
 # Novedades de Dashcore Car
 
+## 1.12.17
+
+- **Zafiro, un estilo nuevo en RADIOS.** Hora, fecha y clima arriba; Música, Taller, Apps y Ajustes a la izquierda con su nombre, y un **+** para la app que quieras. El mapa lleva el buscador y tu velocidad en números. En **CONEXIÓN**, un botón abre la configuración de Android Auto y las flechas lo cambian por CarPlay, DashCore Link, iPhone o Bluetooth. Sin OBD2, la temperatura desaparece y el voltaje ocupa su lugar. Sus piezas nuevas sirven también en los demás estilos.
+- **Al editar un estilo, cada ajuste hace lo que dice.** El grosor del contorno se nota aunque no cambies el color, Ancho y Alto muestran el tamaño real de la pieza, Números % solo sale donde hay cifras y Restablecer apariencia la deja como vino en el estilo.
+- **Ultra rendimiento**, en Ajustes → Calidad y fluidez, para radios lentos o con poca memoria. Quita las animaciones, baja las imágenes por segundo, aligera el vehículo y el mapa y enciende directo en el tablero. Tu estilo, la música, los avisos y todas las lecturas siguen igual. Al apagarlo vuelve todo como lo tenías.
+- **Cada ajuste te dice lo que hace.** Al cambiarlo sale un aviso corto abajo con el resultado. También en los ajustes del mapa.
+- **Avisos claros de lo que DashCore no es.** El bloqueo del radio no es una alarma, un rastreador GPS ni un sistema de seguridad: no protege tu vehículo y necesita corriente, Internet y señal. También el mapa, el diagnóstico, las gomas, la grabadora, las cámaras, la suspensión y el mantenimiento dicen sus límites, una vez, antes de usarlos y nunca en marcha. Están todos en Ajustes → Sistema y soporte → **Avisos importantes**, y en DashCore Link.
+- **El reproductor ya no se traba ni mezcla carátulas.** Abrir, cerrar y buscar la portada van por separado, así una canción lenta no detiene a la siguiente. Al cambiar, la portada anterior se quita, y primero se usa la que trae la música: la del archivo, la de la app o la de su aviso. Solo si no hay ninguna se busca por Internet.
+- **Letras para más canciones.** DashCore limpia el título y el artista antes de buscar, prueba varias versiones y elige la que mejor encaja. Lee también el archivo .lrc que esté junto a la canción. Si solo existe la letra sin tiempos, la reparte durante la canción y lo dice. Con − y + la adelantas o la atrasas, y recuerda tu ajuste.
+- **Control desde el radio, sin otra app.** Ya va dentro de DashCore Link y viene apagado: Android no lo muestra hasta que lo activas en Compartir pantalla → Control desde el radio. Si instalaste DashCore Toque, puedes quitarla.
+- **DashCore Link 1.5.3:** lleva el control desde el radio.
+
 ## 1.12.16
 
 - **Toca tu teléfono desde el radio.** Cuando DashCore Link muestra la pantalla de tu teléfono, tócala en el radio: abre apps, desliza y escribe. También hay teclas de atrás, inicio y apps recientes. Empieza apagado: se activa en DashCore Link → Compartir pantalla → Control desde el radio, que instala **DashCore Toque**, una app pequeña y opcional. Va aparte porque Android vigila más a las apps que pueden tocar la pantalla; así DashCore Link no pide ese permiso. Solo funciona con el radio que aprobaste y mientras compartes la pantalla, no lee lo que aparece en ella y no toca un teléfono bloqueado.

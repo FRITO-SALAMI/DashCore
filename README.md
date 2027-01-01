@@ -6,18 +6,18 @@
   <a href="#-compatibilidad"><img src="https://img.shields.io/badge/Android-6.0%2B-08b9ca?labelColor=16202a&amp;logo=android&amp;logoColor=white" alt="Android 6.0 o posterior"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-propietaria-08b9ca?labelColor=16202a" alt="Todos los derechos reservados"></a>
   <br><br>
-  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-1.12.16-arm32.apk"><img src="https://img.shields.io/badge/DESCARGAR_PARA_MI_RADIO-32_BITS-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar Dashcore Car, 32 bits" height="42"></a>
+  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.17/DashCore-1.12.17-arm32.apk"><img src="https://img.shields.io/badge/DESCARGAR_PARA_MI_RADIO-32_BITS-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar Dashcore Car, 32 bits" height="42"></a>
   &nbsp;
-  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-1.12.16-arm64.apk"><img src="https://img.shields.io/badge/64_BITS-142c3b?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar Dashcore Car, 64 bits" height="42"></a>
+  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.17/DashCore-1.12.17-arm64.apk"><img src="https://img.shields.io/badge/64_BITS-142c3b?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar Dashcore Car, 64 bits" height="42"></a>
   <br>
-  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-Link-1.5.2.apk"><img src="https://img.shields.io/badge/DASHCORE_LINK-PARA_TU_CELULAR-ffc31f?style=for-the-badge&amp;logo=android&amp;logoColor=white&amp;labelColor=142c3b" alt="Descargar DashCore Link para tu celular" height="42"></a>
+  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.17/DashCore-Link-1.5.3.apk"><img src="https://img.shields.io/badge/DASHCORE_LINK-PARA_TU_CELULAR-ffc31f?style=for-the-badge&amp;logo=android&amp;logoColor=white&amp;labelColor=142c3b" alt="Descargar DashCore Link para tu celular" height="42"></a>
   &nbsp;
   <a href="https://dashapk.vercel.app/"><img src="https://img.shields.io/badge/P%C3%81GINA_OFICIAL-142c3b?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="Página oficial" height="42"></a>
   <br><br>
   <b>Español</b> · <a href="README.en.md">English</a> · <a href="#português">Português</a> &nbsp;|&nbsp; <a href="INSTALLATION.md">Instalar</a> · <a href="USER_GUIDE.md">Guía</a> · <a href="DASHCORE_LINK.md">DashCore Link</a> · <a href="SOLUCIONES.md">Soluciones</a> · <a href="FAQ.md">Preguntas</a> · <a href="CHANGELOG.md">Novedades</a>
 </div>
 
-**DashCore Car** convierte tu radio Android en un tablero personalizable. Elige entre **224 vehículos en 3D**, prueba el mapa Neón inspirado en GTA 6 y escucha música sin salir de tu estilo. El instalador pesa 1,82 MB.
+**DashCore Car** convierte tu radio Android en un tablero personalizable. Elige entre **224 vehículos en 3D**, prueba el mapa Neón inspirado en GTA 6 y escucha música sin salir de tu estilo. El instalador pesa 1,85 MB.
 
 <div align="center">
 
@@ -25,7 +25,23 @@
 
 </div>
 
-### Nuevo en la 1.12.16
+### Nuevo en la 1.12.17
+
+[![Zafiro: accesos con nombre, mapa con velocidad, Android Auto, lecturas, vehículo y música](docs/assets/zafiro-1217.webp)](docs/assets/zafiro-1217.webp)
+
+**Zafiro**, en la sección RADIOS. Cada botón dice a dónde va y el **+** espera la app que tú quieras. Imagen con datos de ejemplo.
+
+[![Ultra rendimiento activado, con su aviso](docs/assets/ultra-1217.webp)](docs/assets/ultra-1217.webp)
+
+**Ultra rendimiento.** Para radios que se quedan cortos: lo mismo, sin lo que solo adorna. Cada ajuste te dice lo que hace.
+
+| Ajuste nuevo | Dónde está | Qué hace |
+|:---|:---|:---|
+| **Ultra rendimiento** | Ajustes → Calidad y fluidez | Quita las animaciones y aligera el mapa y el vehículo. Al apagarlo vuelve lo que tenías |
+| **Zafiro** | Estilos → RADIOS | El **+** guarda la app que quieras. Mantén pulsado un acceso para cambiarlo |
+| **Cambiar la conexión** | Las flechas de CONEXIÓN, en Zafiro | Android Auto, CarPlay, DashCore Link, iPhone o Bluetooth; el botón abre su configuración |
+| **Adelantar o atrasar la letra** | **−** y **+** bajo la letra, en SplitLyrics | De medio en medio segundo, y lo recuerda en cada canción |
+| **Control desde el radio** | DashCore Link → Compartir pantalla | Apagado hasta que lo actives. Ya no necesita otra app |
 
 | **Peajes y tiendas en el mapa** | **Toca tu teléfono desde el radio** |
 |:---|:---|
@@ -68,7 +84,7 @@
 | **Radio por Internet y FM** | **Calidad y fluidez** |
 |:---|:---|
 | [![Radio por Internet y FM](docs/assets/radio-1212.png)](docs/assets/radio-1212.png) | [![Calidad y fluidez](docs/assets/calidad-1212.png)](docs/assets/calidad-1212.png) |
-| Conserva tus favoritas y abre la radio del dispositivo con un toque. Los controles dependen del equipo. | Ajusta el límite del tablero entre 20 y 75 FPS. Elige el detalle del vehículo y uno de cinco filtros de color. |
+| Conserva tus favoritas y abre la radio del dispositivo con un toque. Los controles dependen del equipo. | Elige los FPS que admite tu pantalla o activa Ultra rendimiento. Elige el detalle del vehículo y uno de cinco filtros de color. |
 
 **Contenido:** [Qué trae](#-qué-trae) · [224 vehículos](#-224-vehículos-en-3d) · [Día y noche](#-día-y-noche) · [Tu radio](#-hecha-para-tu-radio) · [DashCore Link](#-dashcore-link-tu-celular) · [Novedades](#-lo-nuevo) · [Instalación](#-instalación) · [Compatibilidad](#-compatibilidad) · [Preguntas](#-preguntas-frecuentes) · [Permisos](#permisos-y-avisos-al-instalar) · [Privacidad](#-privacidad)
 
@@ -94,6 +110,7 @@
 
 - 🎵 Controla lo que suena: Bluetooth, apps del radio, Android Auto o CarPlay a través de tu receptor.
 - 💾 **Reproductor local** para tu memoria USB: álbumes, carpetas, favoritas y **tus propias listas**. Al encender vuelve a la misma canción.
+- 🎤 **Letras sincronizadas** para las canciones que la tienen publicada, o desde tu archivo .lrc.
 - 📻 **Radio por Internet** ordenada por cercanía, y la **radio FM de fábrica** a un botón.
 
 **Tu vehículo**
@@ -113,6 +130,7 @@
 
 - 🧩 **Todo se edita:** mueve, agranda, quita o añade widgets; cambia colores, fondos, fuentes y acabados.
 - 🎨 **Ocho juegos de iconos con figuras propias** y siete paquetes que combinan iconos, colores y bordes con un toque.
+- 🪶 **Ultra rendimiento** para radios lentos, y un aviso que explica cada ajuste al cambiarlo.
 - 🎡 **Botones del volante:** dales otra función desde una pantalla sencilla.
 - ⚡ **Accesos directos** al ecualizador, Bluetooth, FM y otras pantallas internas de tu radio.
 - 💼 **Copia de seguridad en un archivo:** guárdalo en una memoria USB y recupera todo como lo dejaste, aquí o en otro radio.
@@ -153,7 +171,7 @@ De noche una pantalla clara molesta, y de día una oscura no se ve. Dashcore Car
 
 ## 📱 DashCore Link, tu celular
 
-La app gratuita para tu teléfono Android. **[Descárgala](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-Link-1.5.2.apk)** y sigue la **[guía paso a paso](DASHCORE_LINK.md)**. Se enlaza con el radio por **Wi-Fi local o Bluetooth, cifrado y sin cuenta**.
+La app gratuita para tu teléfono Android. **[Descárgala](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.17/DashCore-Link-1.5.3.apk)** y sigue la **[guía paso a paso](DASHCORE_LINK.md)**. Se enlaza con el radio por **Wi-Fi local o Bluetooth, cifrado y sin cuenta**.
 
 <img src="docs/assets/link-vivo-1214.webp" alt="DashCore Link, sección En vivo, con datos de ejemplo" width="30%" align="right">
 
@@ -174,7 +192,21 @@ La app gratuita para tu teléfono Android. **[Descárgala](https://github.com/FR
 
 ## 🆕 Lo nuevo
 
-- **Toca tu teléfono desde el radio.** Cuando compartes la pantalla con DashCore Link, tócala en el radio: abre apps, desliza y escribe. Se activa en DashCore Link con DashCore Toque, una app pequeña y opcional, y solo funciona con el radio que aprobaste.
+**En la 1.12.17**
+
+- **Zafiro, un estilo nuevo en RADIOS.** Accesos con su nombre y un + para tu app, un mapa amplio con buscador y tu velocidad en números, y CONEXIÓN, que abre la configuración de Android Auto, CarPlay, DashCore Link, iPhone o Bluetooth. Sin OBD2, el voltaje ocupa el lugar de la temperatura.
+- **Al editar, cada ajuste hace lo que dice:** los colores, el contorno, la opacidad, las esquinas y los números llegan a cada pieza, y Restablecer la deja como vino en el estilo.
+- **Ultra rendimiento.** Para radios lentos o con poca memoria: quita las animaciones y aligera el mapa y el vehículo. Tu estilo, la música, los avisos y las lecturas siguen igual, y al apagarlo vuelve todo.
+- **Cada ajuste te dice lo que hace.** Al cambiarlo sale un aviso corto con el resultado, también en los ajustes del mapa.
+- **El reproductor ya no se traba ni mezcla carátulas.** Al cambiar de canción se quita la portada anterior y se usa primero la que trae la música.
+- **Letras para más canciones,** al ritmo de la música. Busca mejor cada título, lee tus archivos .lrc y puedes adelantarlas o atrasarlas.
+- **Toca tu teléfono desde el radio, ahora sin otra app.** La función va dentro de DashCore Link y viene apagada. Si instalaste DashCore Toque, puedes quitarla.
+- **Avisos claros de lo que no es:** el bloqueo del radio no es una alarma ni un rastreador GPS, y el mapa, el diagnóstico, las gomas y la grabadora tienen sus límites. Se muestran antes de usarlos.
+- **DashCore Link 1.5.3** lleva el control desde el radio.
+
+**En la 1.12.16**
+
+- **Toca tu teléfono desde el radio.** Cuando compartes la pantalla con DashCore Link, tócala en el radio: abre apps, desliza y escribe. Se activa en DashCore Link y solo funciona con el radio que aprobaste.
 - **Música Online.** El reproductor reúne en una pestaña Spotify, YT Music, Deezer, Apple Music, Amazon Music y otras. Salen las que tengas en el radio o en tu teléfono, eliges una y todo toma su color.
 - **Tiendas conocidas en el mapa** de 19 países de Latinoamérica: La Sirena, Jumbo, Bravo, Olé, Ágora Mall y Galería 360 en RD, OXXO en México y muchas más. Salen al acercar el mapa.
 - **Aviso de peajes.** Al empezar la ruta, DashCore dice cuántos peajes hay y cuánto suman. Las tarifas de República Dominicana vienen completas; en Ecuador, Honduras, Uruguay y Costa Rica, las de sus vías principales. En los demás países dice cuántos hay.
@@ -190,10 +222,9 @@ La lista completa está en [Novedades](CHANGELOG.md).
 
 | | Para quién | Descarga |
 |---|---|---|
-| ⭐ **32 bits** | Casi todos los radios Android chinos, aunque el anuncio diga 64 | [DashCore-1.12.16-arm32.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-1.12.16-arm32.apk) |
-| **64 bits** | Solo si la anterior dice «no compatible» | [DashCore-1.12.16-arm64.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-1.12.16-arm64.apk) |
-| 📱 **DashCore Link** | Tu teléfono, Android 7 o posterior | [DashCore-Link-1.5.2.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-Link-1.5.2.apk) |
-| 👆 **DashCore Toque** | Opcional, para tocar tu teléfono desde el radio | [DashCore-Toque-1.0.0.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-Toque-1.0.0.apk) |
+| ⭐ **32 bits** | Casi todos los radios Android chinos, aunque el anuncio diga 64 | [DashCore-1.12.17-arm32.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.17/DashCore-1.12.17-arm32.apk) |
+| **64 bits** | Solo si la anterior dice «no compatible» | [DashCore-1.12.17-arm64.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.17/DashCore-1.12.17-arm64.apk) |
+| 📱 **DashCore Link** | Tu teléfono, Android 7 o posterior | [DashCore-Link-1.5.3.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.17/DashCore-Link-1.5.3.apk) |
 
 1. **Descarga la APK** en el radio, o en el teléfono y pásala en una memoria USB.
 2. **Ábrela en el radio** y permite instalar desde ese origen.
@@ -235,6 +266,17 @@ La lista completa está en [Novedades](CHANGELOG.md).
 
 Más respuestas en [Soluciones](SOLUCIONES.md) y [Preguntas frecuentes](FAQ.md).
 
+## ⚠️ Lo que DashCore no es
+
+- **No es una alarma, un rastreador GPS ni un sistema de seguridad.** CONTROL CAR bloquea la pantalla del radio y te avisa. No apaga el motor, no cierra las puertas y no evita un robo. Necesita que el radio tenga corriente, Internet y señal; si falta algo, los avisos llegan tarde o no llegan. No sustituye una alarma, un rastreador ni un seguro.
+- **La ubicación es la última conocida** y puede fallar por varios metros. No es un servicio de rastreo ni de emergencia.
+- **El mapa es una ayuda.** Límites, radares, altos y peajes salen de datos públicos y pueden faltar o estar viejos. Manda la señal de la vía.
+- **El diagnóstico y las gomas orientan.** No sustituyen a tu mecánico, a un medidor de presión ni a las luces de tu tablero. Borrar un código no arregla la falla.
+- **La grabadora y las cámaras pueden fallar.** No cuentes con un video como única prueba, y mira siempre por los espejos.
+- **Es una app independiente:** no la hacen ni la respaldan las marcas que aparecen en ella, y se usa bajo tu responsabilidad.
+
+Cada aviso sale en la app antes de usar la función, y todos están en **Ajustes → Sistema y soporte → Avisos importantes**.
+
 ## Permisos y avisos al instalar
 
 | Permiso | Para qué | Cuándo lo pide |
@@ -274,7 +316,7 @@ Deja una ⭐, [propón una idea o avisa de un fallo](https://github.com/FRITO-SA
 
 ## 📄 Licencia y créditos
 
-Dashcore Car mantiene las condiciones de su [licencia](LICENSE): **todos los derechos reservados**. Este repositorio publica los instaladores y las guías, no el código. Puedes ver [una muestra](muestra/README.md) de con qué está hecha. Las bibliotecas y los datos de terceros conservan [sus propias licencias](THIRD_PARTY_NOTICES.md).
+Dashcore Car mantiene las condiciones de su [licencia](LICENSE): **todos los derechos reservados**. Este repositorio publica los instaladores y las guías, no el código. Puedes ver [una muestra](muestra/README.md) que explica, con código que se ejecuta, cómo funciona por dentro. Las bibliotecas y los datos de terceros conservan [sus propias licencias](THIRD_PARTY_NOTICES.md).
 
 Mapas © [colaboradores de OpenStreetMap](https://www.openstreetmap.org/copyright). Clima de [Open-Meteo](https://open-meteo.com/). Las marcas de vehículos, Android, Android Auto, CarPlay, Waze, Google Maps y Spotify pertenecen a sus titulares. Dashcore Car es un proyecto independiente, sin relación con ellos ni con ningún fabricante.
 

@@ -1,51 +1,40 @@
 {
-    "version":  "1.12.16",
-    "releaseTag":  "v1.12.16",
+    "version":  "1.12.17",
+    "releaseTag":  "v1.12.17",
     "date":  "2027-01-01",
     "downloads":  [
                       {
-                          "file":  "DashCore-1.12.16-arm32.apk",
+                          "file":  "DashCore-1.12.17-arm32.apk",
                           "app":  "DashCore",
-                          "version":  "1.12.16",
+                          "version":  "1.12.17",
                           "abi":  "armeabi-v7a",
                           "minimumAndroid":  "6.0",
-                          "bytes":  1819187,
-                          "sha256":  "fb9695cbe744a4bf3cb014e1b77dae62f92eb1c267d5d55b367dfa817c6d1eff",
-                          "url":  "https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-1.12.16-arm32.apk",
-                          "versionCode":  112960
+                          "bytes":  1851955,
+                          "sha256":  "c6f5d3d15777650e90789d4cdd7d7a965b23789700ade4db905ff84ea5a15f03",
+                          "url":  "https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.17/DashCore-1.12.17-arm32.apk",
+                          "versionCode":  112970
                       },
                       {
-                          "file":  "DashCore-1.12.16-arm64.apk",
+                          "file":  "DashCore-1.12.17-arm64.apk",
                           "app":  "DashCore",
-                          "version":  "1.12.16",
+                          "version":  "1.12.17",
                           "abi":  "arm64-v8a",
                           "minimumAndroid":  "6.0",
-                          "bytes":  1819185,
-                          "sha256":  "88c7b074a05bb6da36a72df2e7bcb45baa42eeb84f2ca5988a7fa9c5632d9e98",
-                          "url":  "https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-1.12.16-arm64.apk",
-                          "versionCode":  112960
+                          "bytes":  1851953,
+                          "sha256":  "8489f3abdc3d753c616e2080494d3f3b216acc74be65b957e908ce8e8ee60b21",
+                          "url":  "https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.17/DashCore-1.12.17-arm64.apk",
+                          "versionCode":  112970
                       },
                       {
-                          "file":  "DashCore-Link-1.5.2.apk",
+                          "file":  "DashCore-Link-1.5.3.apk",
                           "app":  "DashCore Link",
-                          "version":  "1.5.2",
+                          "version":  "1.5.3",
                           "abi":  "universal",
                           "minimumAndroid":  "7.0",
-                          "bytes":  7715857,
-                          "sha256":  "8ece7aff8c3d14740e95defc754a953967d7768dc5a2386cd365c98f1dd1bf6b",
-                          "url":  "https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-Link-1.5.2.apk",
-                          "versionCode":  150200
-                      },
-                      {
-                          "file":  "DashCore-Toque-1.0.0.apk",
-                          "app":  "DashCore Toque",
-                          "version":  "1.0.0",
-                          "abi":  "universal",
-                          "minimumAndroid":  "7.0",
-                          "bytes":  29207,
-                          "sha256":  "1af5f2207eceed9c026c8edb79c27154ab62e69ffb70129e1644ffd6861e1118",
-                          "url":  "https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-Toque-1.0.0.apk",
-                          "versionCode":  100
+                          "bytes":  7728201,
+                          "sha256":  "af7efd1f713b127fa702b6ef4f169f49845fce2abc533e76d497c2a1e7e2fd3f",
+                          "url":  "https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.17/DashCore-Link-1.5.3.apk",
+                          "versionCode":  150300
                       }
                   ]
 }

@@ -101,6 +101,22 @@ En **Ajustes → Sistema y soporte → Copia de seguridad**, pulsa **Guardar cop
 
 En **Ajustes → Sistema y soporte → Modo ligero**. En **Automático**, el fondo de estrellas queda quieto y los adornos descansan cuando hay muchos datos en pantalla. Las cifras, el mapa y tu vehículo no cambian.
 
+## Ultra rendimiento
+
+Para radios lentos o con poca memoria, en **Ajustes → Calidad y fluidez**. Antes de activarlo te enseña lo que cambia: sin animaciones, menos imágenes por segundo, mapa sin edificios en relieve, vehículo en detalle de ahorro y arranque directo en el tablero. Tu estilo, la música, los avisos y las lecturas siguen igual. Lo demás que elijas mientras está activo se guarda para cuando lo apagues.
+
+Cada ajuste muestra abajo un aviso con lo que hace. Se va solo, o con un toque.
+
+## Zafiro
+
+En **Estilos → RADIOS**. Los accesos de la izquierda dicen a dónde van, y el **+** espera la app que tú quieras: mantén pulsado cualquiera para cambiarlo. En **CONEXIÓN**, el botón abre la configuración de Android Auto y las flechas pasan a CarPlay, DashCore Link, iPhone o Bluetooth. Con OBD2 ves la temperatura del motor; sin él, el voltaje ocupa su lugar.
+
+Mantén pulsada una pieza para editarla. Todo lo que cambies le llega: colores, contorno, opacidad, esquinas, números, tamaño y posición.
+
+## Letras
+
+El estilo **SplitLyrics** muestra la letra al ritmo de la canción. Si hay un archivo .lrc con el mismo nombre junto a la música, usa ese. Con **−** y **+** la acomodas medio segundo cada vez. Si solo existe la letra sin tiempos, la reparte durante la canción y lo avisa.
+
 ## Volver al tablero
 
 **Atrás** vuelve un paso. Dos toques seguidos te llevan al tablero desde cualquier pantalla.

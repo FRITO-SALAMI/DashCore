@@ -1,16 +1,29 @@
 <div align="center">
   <a href="https://dashapk.vercel.app/"><img src="docs/assets/compartir-1212.png" alt="Dashcore Car on an Android car radio" width="100%"></a>
   <br><br>
-  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-1.12.16-arm32.apk"><img src="https://img.shields.io/badge/DOWNLOAD_FOR_MY_RADIO-32--BIT-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download Dashcore Car, 32-bit" height="42"></a>
+  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.17/DashCore-1.12.17-arm32.apk"><img src="https://img.shields.io/badge/DOWNLOAD_FOR_MY_RADIO-32--BIT-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Download Dashcore Car, 32-bit" height="42"></a>
   <br><br>
   <a href="README.md">Español</a> · <b>English</b>
 </div>
 
-**Dashcore Car** turns your car's Android screen into a real dashboard: speed, music, offline maps, engine data and your own car in 3D. **The whole installer is 1.82 MB**, smaller than a photo from your phone, and every style is free. It is built for head units with 1 GB of RAM or less. If you don't like it, remove it and your radio stays as it was.
+**Dashcore Car** turns your car's Android screen into a real dashboard: speed, music, offline maps, engine data and your own car in 3D. **The whole installer is 1.85 MB**, smaller than a photo from your phone, and every style is free. It is built for head units with 1 GB of RAM or less. If you don't like it, remove it and your radio stays as it was.
+
+## New in 1.12.17
+
+- **Zafiro, a new style in RADIOS.** Named shortcuts plus a **+** for the app you want, a map with search and your speed in numbers, the setup of Android Auto, CarPlay, DashCore Link, iPhone or Bluetooth one tap away, and your music. Without OBD2, the voltage takes the place of the engine temperature.
+- **Ultra performance.** For slow head units or little memory: it removes the animations and lightens the map and the vehicle. Your style, music, alerts and readings stay the same, and turning it off brings everything back.
+- **Every setting tells you what it does.** A short notice appears when you change it.
+- **The player no longer stalls or mixes covers.** The cover that comes with the music goes first.
+- **Lyrics for more songs**, in time with the music. It also reads your .lrc files, and you can move them earlier or later.
+- **Touch your phone from the head unit, now without another app.** It is part of DashCore Link and comes turned off. If you installed DashCore Toque, you can remove it.
+- **DashCore Link 1.5.3** brings the touch control.
+- Some of the new texts are in Spanish for now.
+
+![Zafiro style](docs/assets/zafiro-1217.webp)
 
 ## New in 1.12.16
 
-- **Touch your phone from the head unit.** While DashCore Link shares your screen, tap it on the head unit: open apps, swipe and type. It needs DashCore Toque, a small optional app, and only works with the head unit you approved.
+- **Touch your phone from the head unit.** While DashCore Link shares your screen, tap it on the head unit: open apps, swipe and type. It only works with the head unit you approved.
 - **Online music in one tab.** Spotify, YT Music, Deezer, Apple Music, Amazon Music and others: pick one and the player takes its color, whether it plays on the head unit or on your phone.
 - **Well-known stores on the map** in 19 Latin American countries.
 - **Toll notice.** When a route starts, DashCore tells you how many tolls there are and what they add up to. Prices are complete for the Dominican Republic and cover the main roads of Ecuador, Honduras, Uruguay and Costa Rica. In other countries it tells you how many there are.
@@ -46,7 +59,7 @@
 | 🏍️ **Motorcycles** | Editable dashboards: trips, chain and oil care, compass and shift lights. |
 | 🔔 **Speed alert** | Sounds over 120 km/h, or when the engine reaches 94 °C. You set the limits. |
 | 🧰 **Vehicle care** | Reminders for oil, filters, plugs, brakes, tires and more, by distance or time. |
-| 📱 **[DashCore Link](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-Link-1.5.2.apk)** | The free phone app: finds your parked car, controls the radio, keeps the maintenance and shows your phone on the radio. With CONTROL CAR it also locks the radio from afar. Encrypted, with no account. |
+| 📱 **[DashCore Link](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.17/DashCore-Link-1.5.3.apk)** | The free phone app: finds your parked car, controls the radio, keeps the maintenance and shows your phone on the radio. With CONTROL CAR it also locks the radio from afar. Encrypted, with no account. |
 | 🏆 **DashLeague** | An optional driver ranking based on the distance you cover. |
 | 🌍 **7 languages** | Spanish, English, Portuguese, French, Italian, German and Russian. |
 
@@ -54,16 +67,20 @@
 <tr><td width="33%"><img src="assets/detalles/mapa.webp" alt="Map detail"></td><td width="33%"><img src="assets/detalles/vehiculo.webp" alt="Car detail"></td><td width="33%"><img src="assets/detalles/graficas.webp" alt="Live graph detail"></td></tr>
 </table>
 
+## What DashCore is not
+
+It is **not an alarm, a GPS tracker or a security system**. CONTROL CAR locks the head unit's screen and alerts you; it does not stop the engine or prevent a theft, and it needs power, Internet and signal on the head unit. The map, the diagnosis, the tire readings and the dashcam are an aid: road signs, your car's own dashboard and your mechanic come first. DashCore is an independent app, not made or endorsed by the brands shown in it, and you use it at your own responsibility.
+
 ## Install
 
-1. Download the **[32-bit APK](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-1.12.16-arm32.apk)**, the one most Chinese head units use. If Android says it is not compatible, try the [64-bit APK](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-1.12.16-arm64.apk).
+1. Download the **[32-bit APK](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.17/DashCore-1.12.17-arm32.apk)**, the one most Chinese head units use. If Android says it is not compatible, try the [64-bit APK](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.17/DashCore-1.12.17-arm64.apk).
 2. Open it on the head unit and allow installing from that source.
 3. Follow the setup: language, car, and GPS or OBD2.
 4. Set Dashcore Car as the home screen.
 
 ### Add your phone
 
-1. Install **[DashCore Link](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-Link-1.5.2.apk)** on your Android 7+ phone.
+1. Install **[DashCore Link](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.17/DashCore-Link-1.5.3.apk)** on your Android 7+ phone.
 2. Put both on the same Wi-Fi; your phone's hotspot works. Open **My car** on the phone.
 3. On the radio, open **Vehicle care → Edit from the phone → Connect** and accept the matching code. It is only done once.
 4. In **Parked**, turn on **Save with the app closed**. When you come back, tap **Take me to my car** and follow the arrow.

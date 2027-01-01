@@ -4,7 +4,7 @@
 
 DashCore Link es la app gratuita que acompaña a Dashcore Car. Se instala en tu **teléfono Android 7 o posterior**. Encuentra tu carro estacionado, controla el radio, te avisa cuando se enciende, lleva el mantenimiento y muestra la pantalla del teléfono en el radio.
 
-**[⬇️ Descargar DashCore Link 1.5.2](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-Link-1.5.2.apk)** · 7,72 MB · Funciona junto a **Dashcore Car 1.12.11 o posterior** en el radio. CONTROL CAR, WhatsApp y Spotify necesitan la **1.12.14**. El control desde el radio y las demás apps de Música Online, la **1.12.16**.
+**[⬇️ Descargar DashCore Link 1.5.3](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.17/DashCore-Link-1.5.3.apk)** · 7,73 MB · Funciona junto a **Dashcore Car 1.12.11 o posterior** en el radio. CONTROL CAR, WhatsApp y Spotify necesitan la **1.12.14**. El control desde el radio y las demás apps de Música Online, la **1.12.16**.
 
 ![En vivo, Historial y Ajustes](docs/assets/link-1214.webp)
 
@@ -44,6 +44,8 @@ Desde ese momento se buscan solos por Wi-Fi o Bluetooth cuando están cerca. Par
 | **Ajustes** | CONTROL CAR, avisos, frecuencia de revisión, formato de 12 o 24 horas, idioma y pantalla al abrir |
 
 ## CONTROL CAR
+
+> **No es una alarma ni un rastreador GPS, y no protege tu vehículo.** Bloquea la pantalla del radio y te avisa. No apaga el motor ni evita un robo. Si el radio se queda sin corriente, Internet o señal, los avisos llegan tarde o no llegan. No sustituye una alarma, un rastreador ni un seguro. Si te roban el vehículo, avisa a la policía y no lo persigas.
 
 Vigila tu vehículo y bloquea el radio aunque estés lejos. Viene apagado.
 
@@ -121,15 +123,14 @@ En **Control remoto**, activa **Mensajes** o **Música Online** y permite el acc
 
 ![La pantalla del teléfono en el radio, con sus teclas](docs/assets/toque-1216.webp)
 
-Es opcional y usa **[DashCore Toque](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.16/DashCore-Toque-1.0.0.apk)**, una app de 30 KB. Va aparte porque Android vigila más a las apps que pueden tocar la pantalla: así DashCore Link no pide ese permiso.
+Es opcional y viene apagado: hasta que lo actives, Android ni siquiera lo muestra en su lista. Desde DashCore Link 1.5.3 no necesita otra app; si instalaste DashCore Toque, puedes quitarla.
 
 1. En el teléfono, abre **Compartir pantalla → Control desde el radio** y toca **Activar**.
-2. Toca **Descargar DashCore Toque**, instálala y vuelve.
-3. Toca **Abrir el permiso**. En **Accesibilidad**, busca **DashCore Toque** en las apps descargadas y enciéndelo.
-4. ¿Android no te deja? Toca **¿Android no te deja encenderlo?** y sigue los cuatro pasos: pasa con las apps que no vienen de una tienda.
-5. Comparte la pantalla y tócala en el radio. Abajo, o en la pestaña del borde si está a pantalla completa, tienes **atrás**, **inicio** y **apps recientes**.
+2. Toca **Abrir el permiso**. En **Accesibilidad**, busca **DashCore Link** en las apps descargadas y enciéndelo.
+3. ¿Android no te deja? Toca **¿Android no te deja encenderlo?** y sigue los cuatro pasos: pasa con las apps que no vienen de una tienda.
+4. Comparte la pantalla y tócala en el radio. Abajo, o en la pestaña del borde si está a pantalla completa, tienes **atrás**, **inicio** y **apps recientes**.
 
-Solo puede tocarlo el radio que aprobaste, y solo mientras compartes la pantalla. Con el teléfono bloqueado no se puede: desbloquéalo con tu mano. No lee lo que aparece en la pantalla y no tiene permiso de Internet. Si Play Protect avisa al instalarla, es por ese permiso de Accesibilidad; si prefieres no usarla, todo lo demás funciona igual. Android 7 reconoce los gestos al levantar el dedo; desde Android 8 siguen tu dedo.
+Solo puede tocarlo el radio que aprobaste, y solo mientras compartes la pantalla. Con el teléfono bloqueado no se puede: desbloquéalo con tu mano. No lee lo que aparece en la pantalla. Al desactivarlo, el permiso se quita solo. Si Play Protect o la app de tu banco avisan, es por ese permiso de Accesibilidad; sin activarlo, todo lo demás funciona igual. Android 7 reconoce los gestos al levantar el dedo; desde Android 8 siguen tu dedo.
 
 Algunas apps, como las de películas, prohíben compartir su pantalla y se ven en negro. Mientras conduces, úsala solo para mapas, música y llamadas.
 
