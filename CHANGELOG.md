@@ -1,5 +1,13 @@
 # Novedades de Dashcore Car
 
+## 1.12.18
+
+- **¿Quién está manejando?** Hasta cinco personas pueden compartir el radio, cada una con lo suyo: estilo, widgets, colores, fondo, mapa, voz, idioma, aviso de velocidad, Casa y emisoras favoritas. Después de la animación de arranque eliges quién va al volante; si nadie toca, a los 15 segundos sigue el último, y en marcha no pregunta. El vehículo, los kilómetros, el combustible, el mantenimiento y tu cuenta son los mismos para todos. También hay un **Invitado**, que empieza con el diseño de fábrica y no deja nada guardado.
+- **Solo yo manejo este vehículo.** Márcalo ahí mismo y no vuelve a preguntar. Para cambiar de persona o añadir a otra: Ajustes → Inicio → ¿Quién está manejando?, o el nombre que sale arriba en el menú.
+- **Ruta Boreal y Vía Alta, mucho más cerca.** Las calles tienen su ancho en metros y se trazan con sus bordes y sus líneas, así que se ven nítidas junto al vehículo. La ruta ocupa un carril, el mapa enseña más camino por delante y se aleja un poco al ir rápido. Con + y − lo pones como te guste. Las líneas indican el tipo de vía: el mapa no dice cuántos carriles tiene cada calle.
+- **El mapa de esos dos estilos cambia de color.** Lavanda, Ciudad, Grafito, Bosque, Cobre, Océano, Vino, el color que tú elijas o el mismo de los demás mapas. En el botón de capas o en Editar → Color del mapa. Cada estilo y cada conductor guardan el suyo.
+- **Bluetooth y FM sin salir del tablero.** Muchos radios solo suenan si su propia app está abierta. Ahora DashCore puede abrirla y volver sola al tablero, con la música sonando detrás. Lo activas la primera vez que tocas Bluetooth o en Ajustes → Música: al elegir la fuente, también al encender, qué app y cuántos segundos espera. Viene apagado. Desde Android 10 hace falta permitir que DashCore se muestre sobre otras apps.
+
 ## 1.12.17
 
 - **Zafiro, un estilo nuevo en RADIOS.** Hora, fecha y clima arriba; Música, Taller, Apps y Ajustes a la izquierda con su nombre, y un **+** para la app que quieras. El mapa lleva el buscador y tu velocidad en números. En **CONEXIÓN**, un botón abre la configuración de Android Auto y las flechas lo cambian por CarPlay, DashCore Link, iPhone o Bluetooth. Sin OBD2, la temperatura desaparece y el voltaje ocupa su lugar. Sus piezas nuevas sirven también en los demás estilos.

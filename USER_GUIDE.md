@@ -101,6 +101,30 @@ En **Ajustes → Sistema y soporte → Copia de seguridad**, pulsa **Guardar cop
 
 En **Ajustes → Sistema y soporte → Modo ligero**. En **Automático**, el fondo de estrellas queda quieto y los adornos descansan cuando hay muchos datos en pantalla. Las cifras, el mapa y tu vehículo no cambian.
 
+## ¿Quién está manejando?
+
+Al encender, después de la animación, eliges quién va al volante. Si nadie toca la pantalla, a los 15 segundos sigue el último; si el vehículo ya va en marcha, no pregunta.
+
+- **Añadir:** toca **+**, escribe el nombre y elige un color. Puede empezar como está ahora el radio o desde cero.
+- **Cambiar en cualquier momento:** el nombre que sale arriba en el menú, o **Ajustes → Inicio → ¿Quién está manejando?**
+- **Solo yo manejo este vehículo:** márcalo y no vuelve a preguntar. Se desmarca en el mismo sitio.
+- **Editar o quitar:** mantén pulsado a la persona.
+- **Invitado:** empieza con el diseño de fábrica y no deja nada guardado.
+
+Cada persona tiene su estilo, widgets, colores, fondo, mapa, voz, idioma, aviso de velocidad, Casa y emisoras favoritas. El vehículo, los kilómetros, el combustible, el mantenimiento, los viajes, el Bluetooth y la cuenta son de todos. Los conductores se guardan en el radio y van en la copia de seguridad; en tu cuenta se respalda el diseño del primero de la lista.
+
+## Ruta Boreal y Vía Alta
+
+El mapa va cerca del vehículo, con las calles a su tamaño. Con **+** y **−** lo acercas o lo alejas, y al ir rápido se aleja un poco solo. Las líneas indican el tipo de vía, no cuántos carriles tiene: el mapa no lo dice. Mandan las señales.
+
+Para cambiar el color, toca el botón de capas del mapa, o mantén pulsado el mapa y entra en **Editar → Color del mapa**.
+
+## Bluetooth o FM que solo suenan con su app
+
+Muchos radios necesitan que su propia app de Bluetooth o de radio esté abierta. En **Ajustes → Música → Abrir sola la app de Bluetooth** elige **Al elegir la fuente** o **También al encender**, la app y los segundos que espera. DashCore la abre, espera y vuelve al tablero con la música sonando. Para la radio hay un ajuste igual.
+
+Si no suena, dale más segundos. Desde Android 10 hace falta permitir que DashCore se muestre sobre otras apps; lo pide al activarlo. Algunos radios cortan el sonido al salir de su app: en ese caso, déjalo apagado.
+
 ## Ultra rendimiento
 
 Para radios lentos o con poca memoria, en **Ajustes → Calidad y fluidez**. Antes de activarlo te enseña lo que cambia: sin animaciones, menos imágenes por segundo, mapa sin edificios en relieve, vehículo en detalle de ahorro y arranque directo en el tablero. Tu estilo, la música, los avisos y las lecturas siguen igual. Lo demás que elijas mientras está activo se guarda para cuando lo apagues.

@@ -6,18 +6,18 @@
   <a href="#-compatibilidad"><img src="https://img.shields.io/badge/Android-6.0%2B-08b9ca?labelColor=16202a&amp;logo=android&amp;logoColor=white" alt="Android 6.0 o posterior"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-propietaria-08b9ca?labelColor=16202a" alt="Todos los derechos reservados"></a>
   <br><br>
-  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.17/DashCore-1.12.17-arm32.apk"><img src="https://img.shields.io/badge/DESCARGAR_PARA_MI_RADIO-32_BITS-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar Dashcore Car, 32 bits" height="42"></a>
+  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.18/DashCore-1.12.18-arm32.apk"><img src="https://img.shields.io/badge/DESCARGAR_PARA_MI_RADIO-32_BITS-08b9ca?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar Dashcore Car, 32 bits" height="42"></a>
   &nbsp;
-  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.17/DashCore-1.12.17-arm64.apk"><img src="https://img.shields.io/badge/64_BITS-142c3b?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar Dashcore Car, 64 bits" height="42"></a>
+  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.18/DashCore-1.12.18-arm64.apk"><img src="https://img.shields.io/badge/64_BITS-142c3b?style=for-the-badge&amp;logo=android&amp;logoColor=white" alt="Descargar Dashcore Car, 64 bits" height="42"></a>
   <br>
-  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.17/DashCore-Link-1.5.3.apk"><img src="https://img.shields.io/badge/DASHCORE_LINK-PARA_TU_CELULAR-ffc31f?style=for-the-badge&amp;logo=android&amp;logoColor=white&amp;labelColor=142c3b" alt="Descargar DashCore Link para tu celular" height="42"></a>
+  <a href="https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.18/DashCore-Link-1.5.3.apk"><img src="https://img.shields.io/badge/DASHCORE_LINK-PARA_TU_CELULAR-ffc31f?style=for-the-badge&amp;logo=android&amp;logoColor=white&amp;labelColor=142c3b" alt="Descargar DashCore Link para tu celular" height="42"></a>
   &nbsp;
   <a href="https://dashapk.vercel.app/"><img src="https://img.shields.io/badge/P%C3%81GINA_OFICIAL-142c3b?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" alt="Página oficial" height="42"></a>
   <br><br>
   <b>Español</b> · <a href="README.en.md">English</a> · <a href="#português">Português</a> &nbsp;|&nbsp; <a href="INSTALLATION.md">Instalar</a> · <a href="USER_GUIDE.md">Guía</a> · <a href="DASHCORE_LINK.md">DashCore Link</a> · <a href="SOLUCIONES.md">Soluciones</a> · <a href="FAQ.md">Preguntas</a> · <a href="CHANGELOG.md">Novedades</a>
 </div>
 
-**DashCore Car** convierte tu radio Android en un tablero personalizable. Elige entre **224 vehículos en 3D**, prueba el mapa Neón inspirado en GTA 6 y escucha música sin salir de tu estilo. El instalador pesa 1,85 MB.
+**DashCore Car** convierte tu radio Android en un tablero personalizable. Elige entre **224 vehículos en 3D**, prueba el mapa Neón inspirado en GTA 6 y escucha música sin salir de tu estilo. El instalador pesa 1,88 MB.
 
 <div align="center">
 
@@ -25,7 +25,30 @@
 
 </div>
 
-### Nuevo en la 1.12.17
+### Nuevo en la 1.12.18
+
+[![Pantalla de conductores: Conductor 1, Ana, Invitado y Añadir, con la casilla Solo yo manejo este vehículo](docs/assets/conductores-1218.webp)](docs/assets/conductores-1218.webp)
+
+**¿Quién está manejando?** Un radio, varias personas, cada una con su tablero. Si nadie toca, sigue el último; en marcha no pregunta.
+
+| **Ruta Boreal** | **Vía Alta 3D** |
+|:---:|:---:|
+| [![Ruta Boreal: el vehículo sobre la calle, con la ruta en su carril](docs/assets/boreal-1218.webp)](docs/assets/boreal-1218.webp) | [![Vía Alta 3D de noche, con las calles a tamaño real](docs/assets/via-alta-1218.webp)](docs/assets/via-alta-1218.webp) |
+| Más cerca, con las calles a su tamaño | El mismo mapa, al lado de tu música |
+
+[![El mapa en cuatro colores: bosque, cobre, océano y vino](docs/assets/colores-1218.webp)](docs/assets/colores-1218.webp)
+
+**El mapa, de tu color.** Siete tonos, más el que tú elijas. Imágenes con una ciudad y datos de ejemplo.
+
+| Ajuste nuevo | Dónde está | Qué hace |
+|:---|:---|:---|
+| **¿Quién está manejando?** | Ajustes → Inicio, o el nombre en el menú | Añade, cambia o quita personas. Hasta cinco, más un **Invitado** que no deja nada guardado |
+| **Solo yo manejo este vehículo** | En esa misma pantalla | No vuelve a preguntar al encender |
+| **Color del mapa** | Capas, o Editar, en Ruta Boreal y Vía Alta | Lavanda, Ciudad, Grafito, Bosque, Cobre, Océano, Vino, tu color o el de los demás mapas |
+| **Abrir sola la app de Bluetooth** | Ajustes → Música | Abre la app del radio y vuelve al tablero, al elegir la fuente o también al encender |
+| **Abrir sola la app de FM** | Ajustes → Música | Lo mismo con la app de radio del equipo |
+
+### En la 1.12.17
 
 [![Zafiro: accesos con nombre, mapa con velocidad, Android Auto, lecturas, vehículo y música](docs/assets/zafiro-1217.webp)](docs/assets/zafiro-1217.webp)
 
@@ -131,6 +154,7 @@
 - 🧩 **Todo se edita:** mueve, agranda, quita o añade widgets; cambia colores, fondos, fuentes y acabados.
 - 🎨 **Ocho juegos de iconos con figuras propias** y siete paquetes que combinan iconos, colores y bordes con un toque.
 - 🪶 **Ultra rendimiento** para radios lentos, y un aviso que explica cada ajuste al cambiarlo.
+- 👥 **Varios conductores** en el mismo radio, cada uno con sus ajustes.
 - 🎡 **Botones del volante:** dales otra función desde una pantalla sencilla.
 - ⚡ **Accesos directos** al ecualizador, Bluetooth, FM y otras pantallas internas de tu radio.
 - 💼 **Copia de seguridad en un archivo:** guárdalo en una memoria USB y recupera todo como lo dejaste, aquí o en otro radio.
@@ -171,7 +195,7 @@ De noche una pantalla clara molesta, y de día una oscura no se ve. Dashcore Car
 
 ## 📱 DashCore Link, tu celular
 
-La app gratuita para tu teléfono Android. **[Descárgala](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.17/DashCore-Link-1.5.3.apk)** y sigue la **[guía paso a paso](DASHCORE_LINK.md)**. Se enlaza con el radio por **Wi-Fi local o Bluetooth, cifrado y sin cuenta**.
+La app gratuita para tu teléfono Android. **[Descárgala](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.18/DashCore-Link-1.5.3.apk)** y sigue la **[guía paso a paso](DASHCORE_LINK.md)**. Se enlaza con el radio por **Wi-Fi local o Bluetooth, cifrado y sin cuenta**.
 
 <img src="docs/assets/link-vivo-1214.webp" alt="DashCore Link, sección En vivo, con datos de ejemplo" width="30%" align="right">
 
@@ -191,6 +215,14 @@ La app gratuita para tu teléfono Android. **[Descárgala](https://github.com/FR
 **Para empezar:** pon los dos en la misma red, abre **Mi vehículo** en el teléfono y, en el radio, **Cuidado vehicular → Editar desde el celular → Conectar**. Se hace una sola vez. Dentro de la app, cada **?** te da consejos.
 
 ## 🆕 Lo nuevo
+
+**En la 1.12.18**
+
+- **¿Quién está manejando?** Hasta cinco personas comparten el radio, cada una con su estilo, sus colores, su mapa, su voz y sus avisos. Lo eliges después de la animación de arranque. El vehículo, los kilómetros y el mantenimiento son los mismos para todos.
+- **Solo yo manejo este vehículo.** Márcalo y no vuelve a preguntar. Para cambiar de persona, toca su nombre en el menú o entra en Ajustes.
+- **Ruta Boreal y Vía Alta, mucho más cerca.** Las calles tienen su ancho en metros, con bordes y líneas nítidas, y la ruta ocupa un carril.
+- **Su mapa cambia de color:** lavanda, ciudad, grafito, bosque, cobre, océano, vino o el color que tú elijas.
+- **Bluetooth y FM sin salir del tablero.** Si tu radio necesita abrir su propia app para sonar, DashCore la abre y vuelve sola. Tú eliges cuál, cuándo y cuántos segundos espera.
 
 **En la 1.12.17**
 
@@ -222,9 +254,9 @@ La lista completa está en [Novedades](CHANGELOG.md).
 
 | | Para quién | Descarga |
 |---|---|---|
-| ⭐ **32 bits** | Casi todos los radios Android chinos, aunque el anuncio diga 64 | [DashCore-1.12.17-arm32.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.17/DashCore-1.12.17-arm32.apk) |
-| **64 bits** | Solo si la anterior dice «no compatible» | [DashCore-1.12.17-arm64.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.17/DashCore-1.12.17-arm64.apk) |
-| 📱 **DashCore Link** | Tu teléfono, Android 7 o posterior | [DashCore-Link-1.5.3.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.17/DashCore-Link-1.5.3.apk) |
+| ⭐ **32 bits** | Casi todos los radios Android chinos, aunque el anuncio diga 64 | [DashCore-1.12.18-arm32.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.18/DashCore-1.12.18-arm32.apk) |
+| **64 bits** | Solo si la anterior dice «no compatible» | [DashCore-1.12.18-arm64.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.18/DashCore-1.12.18-arm64.apk) |
+| 📱 **DashCore Link** | Tu teléfono, Android 7 o posterior | [DashCore-Link-1.5.3.apk](https://github.com/FRITO-SALAMI/DashCore/releases/download/v1.12.18/DashCore-Link-1.5.3.apk) |
 
 1. **Descarga la APK** en el radio, o en el teléfono y pásala en una memoria USB.
 2. **Ábrela en el radio** y permite instalar desde ese origen.
